@@ -19,7 +19,7 @@ Obsidian은 이 위키 폴더를 **읽기 좋게 보여 주는 무료 노트 앱
 
 Obsidian은 폴더 하나를 **보관함**(영어 화면: vault)이라고 부릅니다. 이 위키 폴더를 보관함으로 한 번 열어 두면, 다음부터는 Obsidian을 켤 때 바로 열립니다.
 
-설치 스크립트에서 Obsidian 질문에 "예"라고 답했고 그때 Obsidian이 꺼져 있었다면, 이미 등록되어 있습니다. 왼쪽 아래 보관함 이름을 눌러 목록에서 위키 폴더 이름(`LLM-Wiki` 또는 `Study-Wiki`)을 고르면 됩니다.
+설치 스크립트에서 Obsidian 질문에 "예"라고 답했고 그때 Obsidian이 꺼져 있었다면, 이미 등록되어 있습니다. 왼쪽 아래 보관함 이름을 눌러 목록에서 위키 폴더 이름(`PriorMap-Wiki`)을 고르면 됩니다.
 
 직접 여는 방법 (괄호 안은 영어 화면의 이름):
 
@@ -31,8 +31,8 @@ Obsidian은 폴더 하나를 **보관함**(영어 화면: vault)이라고 부릅
 3. 보관함 창에서 **"보관함 폴더 열기"**(Open folder as vault) 줄의 **[열기]**(Open) 버튼을 누릅니다.
    - "새 보관함 생성"(Create new vault)이 아닙니다. 새로 만들면 빈 폴더가 생깁니다.
 4. 폴더 선택 창에서 **위키 폴더 자체**를 고릅니다. 설치가 끝날 때 화면에 나온 경로입니다. 기본 위치:
-   - Windows: `C:\Users\<사용자 이름>\Study-Wiki` (연구자용은 `LLM-Wiki`)
-   - macOS: `/Users/<사용자 이름>/Study-Wiki`
+   - Windows: `C:\Users\<사용자 이름>\PriorMap-Wiki`
+   - macOS: `/Users/<사용자 이름>/PriorMap-Wiki`
    - 경로를 아는 경우 빠르게 가는 법: Windows는 창 위쪽 주소창을 클릭하고 경로를 붙여넣은 뒤 Enter, macOS는 Cmd+Shift+G 후 경로를 붙여넣고 Enter, Linux는 Ctrl+L 후 경로 입력.
    - 폴더 **안으로 들어간 상태**에서 **[폴더 선택]**(Mac은 [열기])을 누릅니다. 안에 있는 `wiki`나 `raw` 폴더를 고르면 안 됩니다.
 5. **"이 보관함의 작성자를 신뢰하시나요?"**(Do you trust the author of this vault?) 창이 뜨면 어느 버튼을 눌러도 됩니다. 이 템플릿은 커뮤니티 플러그인을 쓰지 않습니다. 잘 모르겠으면 **"보관함을 제한 모드로 탐색하기"**(Browse vault in Restricted Mode)를 누르세요.

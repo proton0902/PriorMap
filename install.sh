@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
-# LLM Wiki Kit 설치 스크립트 (macOS / Linux)
+# PriorMap 설치 스크립트 (macOS / Linux)
 #
-#   연구자용:  curl -fsSL https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.sh | bash
-#   학습용:    curl -fsSL https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.sh | bash -s -- --study
+#   curl -fsSL https://raw.githubusercontent.com/proton0902/PriorMap/main/install.sh | bash
 #
-# 옵션:  --research | --study      어떤 판을 설치할지 (안 쓰면 물어봄, 물어볼 수 없으면 연구자용)
+# PriorMap은 Karpathy의 LLM Wiki 방식으로 논문을 위키로 정리하고, 그 위에 비교표·Pareto 지도를 그립니다.
+# 옵션:  --research                연구자용 위키 (기본값)
 #        --with-obsidian           Obsidian 설치(가능하면)와 보관함 등록까지
 #        환경 변수 LLM_WIKI_INSTALL_DEPS=yes|no (Python·pypdf 자동 설치), LLM_WIKI_EXAMPLES=yes|no (예시 자료)
 #        --no-obsidian             Obsidian 관련 질문 생략
-#        경로                       설치 위치 (기본: ~/LLM-Wiki 또는 ~/Study-Wiki)
+#        경로                       설치 위치 (기본: ~/PriorMap-Wiki)
 set -euo pipefail
 
 OWNER="proton0902"
-REPO="llm-wiki-kit-ChatGPT-Edu"
+REPO="PriorMap"
 BRANCH="main"
 RAW_URL="https://raw.githubusercontent.com/$OWNER/$REPO/$BRANCH/install.sh"
 
@@ -43,19 +43,12 @@ ask()  {
 }
 
 say ""
-say "LLM Wiki Kit 설치를 시작합니다."
+say "PriorMap 설치를 시작합니다. (논문 위키 + 비교표·Pareto 지도)"
 
-if [ -z "$EDITION" ]; then
-  say ""
-  say "  1) 연구자용 - 논문 정리, 선행연구 비교, 연구 동향"
-  say "  2) 학습용   - 강의자료·교재 정리, 개념 카드, 퀴즈, 시험 대비"
-  case "$(ask '어떤 판을 설치할까요? [1/2, 기본 1]: ' 1)" in
-    2|s|study|학습*) EDITION="study" ;;
-    *) EDITION="research" ;;
-  esac
-fi
+# 학습용(--study)은 숨은 옵션으로만 남겨 둔다. 기본은 연구자용.
+EDITION="${EDITION:-research}"
 case "$EDITION" in research|study) ;; *) fail "판 이름은 research 또는 study 입니다." ;; esac
-if [ "$EDITION" = "study" ]; then LABEL="학습용"; DEFAULT_DEST="$HOME/Study-Wiki"; else LABEL="연구자용"; DEFAULT_DEST="$HOME/LLM-Wiki"; fi
+if [ "$EDITION" = "study" ]; then LABEL="학습용"; DEFAULT_DEST="$HOME/Study-Wiki"; else LABEL="연구자용"; DEFAULT_DEST="$HOME/PriorMap-Wiki"; fi
 DEST="${DEST:-$DEFAULT_DEST}"
 case "$DEST" in "~"*) DEST="$HOME${DEST#\~}" ;; esac
 
@@ -256,7 +249,7 @@ if [ "$OBSIDIAN" = "yes" ]; then
   fi
 fi
 
-# 6. 예시 자료 (선택). 파일은 이 키트에 들어 있지 않고, 원 출처(arXiv, MIT OpenCourseWare)에서 이 PC로 직접 받는다.
+# 6. 예시 자료 (선택). 파일은 이 템플릿에 들어 있지 않고, 목록(examples/*.tsv)의 주소에서 이 PC로 직접 받는다.
 #    목록은 위키 폴더의 examples/*.tsv 에 함께 복사되므로, 나중에 Codex에서 $wiki-examples 로도 받을 수 있다.
 GOT_EXAMPLES=0
 CREDITS="$TMP/credits.md"
@@ -266,7 +259,7 @@ fetch_manifest() {  # $1 = 목록 파일
   while IFS="$(printf '\t')" read -r dir file url title credit license; do
     case "$dir" in ''|'#'*) continue ;; esac
     mkdir -p "$DEST/$dir"
-    if curl -fsSL -A "llm-wiki-kit-installer" "$url" -o "$DEST/$dir/$file" 2>/dev/null \
+    if curl -fsSL -A "priormap-installer" "$url" -o "$DEST/$dir/$file" 2>/dev/null \
        && [ "$(wc -c < "$DEST/$dir/$file")" -gt 10000 ]; then
       say "  [OK] $dir/$file"
       GOT_EXAMPLES=$((GOT_EXAMPLES + 1))
@@ -281,7 +274,7 @@ fetch_manifest() {  # $1 = 목록 파일
 MANIFEST="$SRC/editions/$EDITION/examples/basic.tsv"
 if [ -f "$MANIFEST" ]; then
   N="$(grep -c '^raw' "$MANIFEST" || true)"
-  if [ "$EDITION" = "study" ]; then WHAT="MIT OpenCourseWare 인공지능 강의자료 ${N}개"; else WHAT="검색 증강 생성(RAG) 분야 공개 논문 ${N}편"; fi
+  if [ "$EDITION" = "study" ]; then WHAT="MIT OpenCourseWare 인공지능 강의자료 ${N}개"; else WHAT="인체 통신(HBC) Open Access 논문 ${N}편"; fi
   say ""
   say "예시 자료"
   if ask_yes "  바로 시험해 볼 수 있게 예시 자료(${WHAT}, 약 10MB)를 받아 둘까요?" "${LLM_WIKI_EXAMPLES:-}"; then
@@ -292,19 +285,19 @@ BENCH="$SRC/editions/$EDITION/examples/benchmark.tsv"
 if [ -f "$BENCH" ]; then
   N="$(grep -c '^raw' "$BENCH" || true)"
   say ""
-  say "벤치마크 자료 (선택): RAG 대표 논문 ${N}편, 약 60MB, 2~3분"
-  say "  한 채팅에 다 담기 어려운 양의 논문에서 위키가 얼마나 정확한지 직접 비교해 볼 때 씁니다."
+  say "추가 예시 (선택): 같은 분야 Open Access 논문 ${N}편 더, 약 37MB"
+  say "  기본 3편과 합치면 PriorMap 예시 지도에 쓴 공개 논문 8편 전체입니다."
   WANT_BENCH=""
   if [ -n "${LLM_WIKI_BENCHMARK:-}" ]; then
     case "$LLM_WIKI_BENCHMARK" in y|Y|yes|1|true) WANT_BENCH="yes" ;; esac
   elif [ -r /dev/tty ] && [ -z "${LLM_WIKI_NONINTERACTIVE:-}" ]; then
-    case "$(ask "  벤치마크 논문도 받을까요? (나중에 Codex에서 \$wiki-examples 로도 받을 수 있습니다) [y/N]: " n)" in y|Y|yes|예|ㅇ) WANT_BENCH="yes" ;; esac
+    case "$(ask "  추가 예시 논문도 받을까요? (나중에 Codex에서 \$wiki-examples 로도 받을 수 있습니다) [y/N]: " n)" in y|Y|yes|예|ㅇ) WANT_BENCH="yes" ;; esac
   fi
   [ -n "$WANT_BENCH" ] && fetch_manifest "$BENCH"
 fi
 [ "$GOT_EXAMPLES" -gt 0 ] && cp "$CREDITS" "$DEST/예시 자료 출처.md"
 
-SITE="https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/#after"
+SITE="https://proton0902.github.io/PriorMap/install.html#after"
 DEST="$(cd "$DEST" && pwd)"
 if [ "$EDITION" = "study" ]; then
   PUT="강의자료는 $DEST/raw/lectures/<과목>/ , 교재는 $DEST/raw/textbooks/ 에 넣고 다시 \$wiki-ingest"
@@ -315,10 +308,10 @@ if [ "$EDITION" = "study" ]; then
   else ASK_EX='예) "3주차 테브난 등가회로 쉽게 설명해줘"'; fi
 else
   PUT="논문 PDF는 $DEST/raw/papers/ 에 넣고 다시 \$wiki-ingest"
-  if [ "$GOT_EXAMPLES" -gt 0 ]; then SETUP_SAY='예) "분야는 RAG(검색 증강 생성)"'
-  else SETUP_SAY='예) "분야는 저전력 무선 송수신기"'; fi
-  USE='$wiki-compare (선행연구 비교표), $wiki-novelty (아이디어 중복 확인), 또는 그냥 질문'
-  if [ "$GOT_EXAMPLES" -gt 0 ]; then ASK_EX='예) "세 서베이가 RAG를 어떻게 분류하는지 비교해줘"'
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then SETUP_SAY='예) "분야는 인체 통신(HBC) 송수신기, 지표는 pJ/b와 전송률"'
+  else SETUP_SAY='예) "분야는 저전력 무선 송수신기, 지표는 pJ/b와 전송률"'; fi
+  USE='$wiki-fom (FoM 추천), $wiki-novelty (아이디어 중복 확인)'
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then ASK_EX='예) "이 논문들의 TX pJ/b와 전송률을 쪽 번호와 함께 표로 정리해줘"'
   else ASK_EX='예) "전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘"'; fi
 fi
 if [ "$GOT_EXAMPLES" -gt 0 ]; then INGEST="raw 폴더의 예시 자료를 읽어 wiki 폴더에 페이지를 만듭니다 (몇 분 걸림)"
@@ -359,7 +352,9 @@ $OBS_STEPS
      \$wiki-setup     처음 한 번. 묻는 말에 답합니다. $SETUP_SAY
      \$wiki-ingest    $INGEST
   4. Obsidian에서 결과 보기: 왼쪽 wiki 폴더 → index.md, Cmd+G(Windows·Linux는 Ctrl+G)로 그래프 뷰
-  5. 공부·연구하기: $USE
+  5. 선행연구 지도 만들기: \$wiki-map 을 입력한 뒤, 아래 사이트 7번 탭에서 위키 폴더를 연결하면
+     비교표·Pareto 지도·원문 쪽이 내 논문으로 그려집니다.  https://proton0902.github.io/PriorMap/
+     그 밖에: $USE
      $ASK_EX
   자료 추가: $PUT
 

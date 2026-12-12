@@ -4,7 +4,7 @@
 사용법 (위키 폴더에서):
     python3 scripts/get_examples.py            # 받을 수 있는 세트 목록 보기
     python3 scripts/get_examples.py basic      # 기본 예시 받기
-    python3 scripts/get_examples.py benchmark  # 벤치마크 세트 받기 (연구자용)
+    python3 scripts/get_examples.py benchmark  # 추가 예시 받기 (연구자용)
 
 목록은 examples/<세트>.tsv 에 있다. 이미 있는 파일은 건너뛰고, 받은 파일의
 저자·원본·라이선스는 '예시 자료 출처.md'에 덧붙인다. 표준 라이브러리만 쓴다.
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EX = ROOT / "examples"
 CREDITS = ROOT / "예시 자료 출처.md"
-UA = "llm-wiki-kit-examples"
+UA = "priormap-examples"
 
 
 def read_set(name):
