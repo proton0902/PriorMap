@@ -31,5 +31,16 @@
   "f0": "sub-10",
   "f1": "within 80 ms",
   "f2": "Implemented in 65 nm CMOS"
+ },
+ "sen-ncomeng2025": {
+  "f0": "20 dB higher channel gain",
+  "f1": "low-loss (~40"
+ },
+ "sen-scirep2019": {
+  "f0": "leaks only up to",
+  "f1": "detection range for on-body"
+ },
+ "sen-scirep2021": {
+  "f0": "15 cm from an EQS-HBC device"
  }
 }

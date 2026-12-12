@@ -519,7 +519,7 @@
 "group": "sen",
 "doi": "10.1038/s44172-025-00533-z",
 "access": "CC BY 4.0",
-"pdf": "",
+"pdf": "sen-ncomeng2025.pdf",
 "summary": "EQS 대역(≤30 Mbps)을 넘어 몸 공진 대역에서 수백 Mbps를 노리는 채널 연구 (p.1).",
 "nums": [
 {
@@ -578,7 +578,7 @@
 "group": "sen",
 "doi": "10.1038/s41598-018-38303-x",
 "access": "CC BY 4.0",
-"pdf": "",
+"pdf": "sen-scirep2019.pdf",
 "summary": "EQS-HBC 신호가 몸 밖으로 거의 새지 않음을 보인 보안 연구 (p.1).",
 "nums": [
 {
@@ -587,7 +587,7 @@
 "src": "p.1"
 },
 {
-"label": "일반 무선 대비",
+"label": "몸 위 일반 무선 감지 거리",
 "v": "> 5 m",
 "src": "p.1"
 }
@@ -603,9 +603,15 @@
 "group": "sen",
 "doi": "10.1038/s41598-020-79788-9",
 "access": "CC BY 4.0",
-"pdf": "",
+"pdf": "sen-scirep2021.pdf",
 "summary": "두 사람 몸 사이 결합으로 생기는 간섭과 도청 가능성 분석 (p.1).",
-"nums": []
+"nums": [
+{
+"label": "이전 실험의 도청 실패 거리",
+"v": "몸 표면 1 cm, 기기 15 cm 밖",
+"src": "p.1"
+}
+]
 },
 {
 "id": "sen-tbe2019",
