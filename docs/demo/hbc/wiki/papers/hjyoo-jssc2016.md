@@ -1,0 +1,33 @@
+---
+type: paper
+title: "A 79 pJ/b 80 Mb/s Full-Duplex Transceiver and a 42.5-µW 100-kb/s Super-Regenerative Transceiver for Body Channel Communication"
+year: 2016
+venue: JSSC
+doi: 10.1109/JSSC.2015.2498761
+access: 구독
+group: "[[groups/hjyoo]]"
+tags: [paper, communication]
+relation: prior-art
+---
+# Dual-band full-duplex (JSSC 2016)
+
+**H. Cho et al., JSSC 2016** · **A 79 pJ/b 80 Mb/s Full-Duplex Transceiver and a 42.5-µW 100-kb/s Super-Regenerative Transceiver for Body Channel Communication** · JSSC 2016 · [doi:10.1109/JSSC.2015.2498761](https://doi.org/10.1109/JSSC.2015.2498761) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+
+## 주요 수치 (PriorMap 비교표의 근거)
+| 항목 | 값 | 근거 |
+| --- | --- | --- |
+| 공정 | 65 nm | p.1 |
+| 데이터 전송률 | 80 Mb/s | p.1 |
+| 에너지/비트 · TRX/시스템 | 79 pJ/b | p.6 |
+| 반송파/대역 | 40 + 160 MHz | p.1 |
+| 변조 | BPSK (40 MHz sine + 160 MHz rect.) | p.1 |
+
+`계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
+
+> [!note] 비교할 때 주의
+> 제목의 79 pJ/b는 ET 모드 전체 에너지(p.6). 다른 논문은 이 값을 RX 효율로 인용(BodyWire p.2) → 정의 불일치.
+
+## 관련 페이지
+- [[concepts/energy-per-bit-scope]]
+- [[metrics/energy-per-bit]]
+- [[groups/hjyoo]] : 소속 연구 그룹

@@ -193,13 +193,14 @@ mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
   <div class="actions">
     <button class="btn primary" id="openBtn" type="button">위키 폴더 열기</button>
     <button class="btn" id="resumeBtn" type="button" hidden></button>
-    <button class="btn" id="demoRBtn" type="button">예시 보기: AI 논문 24편 위키</button>
+    <button class="btn" id="demoHBtn" type="button">예시 보기: 회로 논문 23편 (PriorMap)</button>
+    <button class="btn" id="demoRBtn" type="button">다른 분야 예시: AI 논문 24편</button>
     <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
   </div>
   <p class="hint">설치할 때 만든 폴더(예: <code>LLM-Wiki</code>, <code>Study-Wiki</code>)를 고르세요. 학습용 예시는 <a href="#" id="demoBtn">여기</a>에 있습니다.</p>
   <div id="loadErr"></div>
   <div class="trust"><span>파일은 PC 밖으로 나가지 않습니다</span><span>읽기 전용</span><span><code>wiki/</code> 폴더의 마크다운만 읽습니다</span></div>
-  <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: AI 논문 24편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
+  <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: HBC 회로 논문 23편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
 </div>
 
 <div id="home" class="home" hidden>
@@ -415,19 +416,20 @@ function loadDemo(){
 
 
 /* ---------- research demo: real papers, loaded from demo/research/ ---------- */
-var demoCache = null;
-async function fetchDemoResearch(){
-  if (demoCache) return demoCache;
-  var base = "demo/research/";
+var demoCache = {};
+async function fetchDemoResearch(which){
+  which = which || "research";
+  if (demoCache[which]) return demoCache[which];
+  var base = "demo/"+which+"/";
   var list = await (await fetch(base+"manifest.json", {cache:"no-cache"})).json();
   var texts = await Promise.all(list.map(function(p){ return fetch(base+"wiki/"+p.split("/").map(encodeURIComponent).join("/")).then(function(r){ if(!r.ok) throw new Error(p); return r.text(); }); }));
-  return (demoCache = { list:list, texts:texts });
+  return (demoCache[which] = { list:list, texts:texts });
 }
 var PV = null;
 async function initPreview(){
   if (PV || location.protocol==="file:") return;
   try {
-    var d = await fetchDemoResearch();
+    var d = await fetchDemoResearch("hbc");
     if ($("landing").hidden) return;
     var saved = W.files; W.files = new Map();
     d.list.forEach(function(p,i){ addFile(p, d.texts[i], 0); });
@@ -448,11 +450,24 @@ async function initPreview(){
       .enableZoomInteraction(false).enablePanInteraction(false).enableNodeDrag(false).enablePointerInteraction(false)
       .cooldownTicks(250).onEngineStop(function(){ PV && PV.zoomToFit(400, 30); });
     PV.d3Force("charge").strength(-160);
-    $("preview").onclick = function(){ $("demoRBtn").click(); };
+    $("preview").onclick = function(){ $("demoHBtn").click(); };
   } catch(e){ /* preview is optional */ }
 }
 window.LLMWikiViewer = { graph:function(){ return FG; } };
 function dropPreview(){ if (PV){ PV._destructor && PV._destructor(); PV = null; $("pgraph").innerHTML = ""; } $("preview").hidden = true; }
+/* HBC circuit survey demo (PriorMap): loaded from demo/hbc/ */
+async function loadDemoHBC(){
+  try {
+    var d = await fetchDemoResearch("hbc");
+    W.files = new Map();
+    var now = Date.now();
+    d.list.forEach(function(p,i){ addFile(p, d.texts[i], now - i*3600e3); });
+    W.name = "HBC 회로 선행연구 위키 (PriorMap 예시)"; W.demo = "hbc"; W.handle = null;
+    buildIndex(); showApp();
+  } catch(e){
+    showErr("예시 위키를 불러오지 못했습니다. 인터넷 주소(https://…/viewer.html?demo=hbc)로 열었는지 확인하세요. ("+(e && e.message || e)+")");
+  }
+}
 async function loadDemoResearch(){
   try {
     var d = await fetchDemoResearch(), list = d.list, texts = d.texts;
@@ -747,7 +762,7 @@ function showApp(){
   $("indexBtn").hidden = !W.files.has("index");
   $("reloadBtn").hidden = !W.handle;
   $("demoFlag").hidden = !W.demo;
-  $("demoFlag").textContent = W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
+  $("demoFlag").textContent = W.demo==="hbc" ? "예시 · HBC 회로 논문 23편" : W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
   $("vaultName").textContent = W.name;
   document.title = W.name + " · LLM Wiki 뷰어";
   hidden = {}; yearMode = false;
@@ -814,6 +829,7 @@ async function openPicker(){
 $("openBtn").addEventListener("click", openPicker);
 $("demoBtn").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null,"","?demo#/"); loadDemo(); });
 $("demoRBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=research#/"); loadDemoResearch(); });
+$("demoHBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=hbc#/"); loadDemoHBC(); });
 $("dirInput").addEventListener("change", async function(){ try{ W.handle=null; await loadFromInput(this.files); } catch(e){ showErr(e); } this.value=""; });
 $("reloadBtn").addEventListener("click", async function(){ if (!W.handle) return; var h = location.hash; try{ await loadFromHandle(W.handle); location.hash = h; route(); }catch(e){ alert("다시 읽지 못했습니다: "+(e&&e.message||e)); } });
 $("closeBtn").addEventListener("click", function(){
@@ -865,7 +881,7 @@ async function initResume(){
   };
 }
 initResume();
-if (/[?&]demo=research\b/.test(location.search)) loadDemoResearch(); else if (/[?&]demo\b/.test(location.search)) loadDemo(); else initPreview();
+if (/[?&]demo=hbc\b/.test(location.search)) loadDemoHBC(); else if (/[?&]demo=research\b/.test(location.search)) loadDemoResearch(); else if (/[?&]demo\b/.test(location.search)) loadDemo(); else initPreview();
 })();
 </script>
 </body>

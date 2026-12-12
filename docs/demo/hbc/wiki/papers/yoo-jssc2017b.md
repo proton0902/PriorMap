@@ -1,0 +1,34 @@
+---
+type: paper
+title: "A 1.1-mW Ground Effect-Resilient Body-Coupled Communication Transceiver With Pseudo OFDM for Head and Body Area Network"
+year: 2017
+venue: JSSC
+doi: 10.1109/JSSC.2017.2713522
+access: 구독
+group: "[[groups/yoo]]"
+tags: [paper, communication]
+relation: prior-art
+---
+# P-OFDM ground-effect (JSSC 2017)
+
+**W. Saadeh et al., JSSC Oct. 2017** · **A 1.1-mW Ground Effect-Resilient Body-Coupled Communication Transceiver With Pseudo OFDM for Head and Body Area Network** · JSSC 2017 · [doi:10.1109/JSSC.2017.2713522](https://doi.org/10.1109/JSSC.2017.2713522) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+
+## 주요 수치 (PriorMap 비교표의 근거)
+| 항목 | 값 | 근거 |
+| --- | --- | --- |
+| 공정 | 65 nm | p.1 |
+| 데이터 전송률 | 2 Mb/s | p.1 |
+| 에너지/비트 · TRX/시스템 | 550 pJ/b | 계산: 1.1 mW ÷ 2 Mb/s (p.1) |
+| 전력 (TRX) | 1100 µW | p.1 |
+| 변조 | P-OFDM (BPSK-OFDM + FSK) | p.1 |
+| 면적 | 0.54 mm² | p.1 |
+
+`계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
+
+> [!note] 비교할 때 주의
+> 전송률 200 kb/s–2 Mb/s 가변. pJ/b는 최대 전송률 기준 계산값.
+
+## 관련 페이지
+- [[concepts/p-ofdm]]
+- [[metrics/energy-per-bit]]
+- [[groups/yoo]] : 소속 연구 그룹

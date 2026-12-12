@@ -1,0 +1,32 @@
+---
+type: paper
+title: "A 65nm 63.3µW 15Mbps Transceiver with Switched-Capacitor Adiabatic Signaling and Combinatorial-Pulse-Position Modulation for Body-Worn Video-Sensing AR Nodes"
+year: 2022
+venue: ISSCC
+doi: 10.1109/ISSCC42614.2022.9731793
+access: 구독
+group: "[[groups/sen]]"
+tags: [paper, communication]
+relation: prior-art
+---
+# Adiabatic CPPM TRX (ISSCC 2022)
+
+**B. Chatterjee et al., ISSCC 2022** · **A 65nm 63.3µW 15Mbps Transceiver with Switched-Capacitor Adiabatic Signaling and Combinatorial-Pulse-Position Modulation for Body-Worn Video-Sensing AR Nodes** · ISSCC 2022 · [doi:10.1109/ISSCC42614.2022.9731793](https://doi.org/10.1109/ISSCC42614.2022.9731793) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+
+## 주요 수치 (PriorMap 비교표의 근거)
+| 항목 | 값 | 근거 |
+| --- | --- | --- |
+| 공정 | 65 nm | p.1 |
+| 데이터 전송률 | 15 Mb/s | p.1 |
+| 에너지/비트 · TX | 4.2 pJ/b | p.1 (클록 포함) |
+| 전력 (TRX) | 63.3 µW | p.1 (제목) |
+| 반송파/대역 | 20 MHz | p.1 |
+| 변조 | CPPM + adiabatic switching | p.1 |
+
+`계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
+
+## 관련 페이지
+- [[concepts/eqs-hbc]]
+- [[concepts/adiabatic-resonant-driving]]
+- [[metrics/energy-per-bit]]
+- [[groups/sen]] : 소속 연구 그룹
