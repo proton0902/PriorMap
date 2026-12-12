@@ -5,7 +5,7 @@
 #   학습용:    curl -fsSL https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.sh | bash -s -- --study
 #
 # 옵션:  --research | --study      어떤 판을 설치할지 (안 쓰면 물어봄, 물어볼 수 없으면 연구자용)
-#        --with-obsidian           Obsidian 설치(가능하면)와 보관소 등록까지
+#        --with-obsidian           Obsidian 설치(가능하면)와 보관함 등록까지
 #        환경 변수 LLM_WIKI_INSTALL_DEPS=yes|no (Python·pypdf 자동 설치), LLM_WIKI_EXAMPLES=yes|no (예시 자료)
 #        --no-obsidian             Obsidian 관련 질문 생략
 #        경로                       설치 위치 (기본: ~/LLM-Wiki 또는 ~/Study-Wiki)

@@ -2,10 +2,22 @@
 
 ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고, 서로 연결해 **내 PC 폴더 안에 위키**를 만들어 줍니다.
 질문하면 위키 목차에서 출발해 관련 페이지만 읽고 **쪽·슬라이드 번호 출처와 함께** 답합니다.
-[Andrej Karpathy의 LLM Wiki 아이디어](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)를 바로 쓸 수 있게 만든 템플릿입니다.
+> **OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 최신 아이디어 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)를, 학교 ChatGPT Edu 계정만 있으면 누구나 설치 한 번으로 쓸 수 있게 만든 키트입니다.**
 
 **👉 클릭해서 보는 안내 사이트: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/** (설치 명령 복사, 설치 후 할 일, 예시 대화, FAQ)
 **👉 내 위키를 브라우저에서 보기: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html** (폴더를 골라 읽기 전용으로 열기, 파일은 PC 밖으로 나가지 않음)
+
+## 그냥 ChatGPT 채팅과 무엇이 다른가
+
+| | 채팅에 파일 붙여 묻기 | LLM Wiki Kit |
+| --- | --- | --- |
+| 지식 | 대화가 끝나면 정리한 내용이 사라짐. 다음에 파일을 또 올려야 함 | 한 번 읽은 내용이 **위키 페이지로 남아** 다음 질문·자료·학기로 계속 쌓임 |
+| 출처 | 어느 슬라이드·쪽인지 흐릿함 | 답마다 **슬라이드·쪽·그림 번호** |
+| 자료 양 | 한 번에 담을 수 있는 파일·글자 수에 한계 | 수십 편 논문, 한 학기 강의자료도 위키 목차에서 필요한 페이지만 골라 읽음 |
+| 연결 | 질문마다 따로따로 | 강의·논문·개념 페이지가 링크로 이어지고 Obsidian 그래프로 한눈에 |
+| 활용 | 매번 직접 요청 | `$wiki-quiz` 퀴즈 복습, `$wiki-exam` 시험 요약, `$wiki-compare` 선행연구 비교표, `$wiki-novelty` 아이디어 중복 확인 |
+
+**이렇게 씁니다**: 학기 초에 강의자료를 넣고 `$wiki-ingest` → 매주 새 슬라이드 추가 → 시험 전 `$wiki-exam`, 틀린 문제는 오답 노트로 쌓기. 연구자는 읽은 논문을 계속 넣어 두고 "이 지표를 보고한 논문을 표로", "내 아이디어와 겹치는 선행연구 있어?"처럼 묻습니다.
 
 ## 두 가지 판
 
@@ -28,6 +40,35 @@ ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고
 - **Obsidian**(위키 그래프 보기): 없으면 설치(Windows는 winget 또는 공식 설치 파일, Mac은 Homebrew 또는 공식 dmg)하고 보관함으로 등록해 엽니다. Obsidian이 켜져 있으면 닫아 달라고 한 번 묻습니다.
 - **Python + pypdf**(PDF를 쪽 번호와 함께 읽기): 없으면 설치합니다. 거절해도 위키는 그대로 쓸 수 있습니다.
 - **예시 자료**: 빈 위키를 바로 시험해 볼 수 있게 공개 자료를 원 출처에서 받아 둡니다. ([목록과 라이선스](#예시-자료))
+
+### Codex에게 맡기기 (추천)
+
+ChatGPT 데스크톱 앱에 학교 ChatGPT Edu 계정으로 로그인하고, Codex에서 아무 폴더나 프로젝트로 연 뒤 아래 문장을 보내세요. 명령 실행 승인을 물으면 확인하고 허락하면 됩니다.
+
+```
+https://github.com/proton0902/llm-wiki-kit-ChatGPT-Edu 의 README를 읽고, 학습용 위키를 내 홈 폴더에 설치해줘.
+```
+(연구자용이면 "학습용"을 "연구자용"으로 바꾸세요.) 끝나면 새로 생긴 위키 폴더를 Codex 프로젝트로 다시 열고 [설치 후 처음 할 일](#설치-후-처음-할-일)로 넘어갑니다.
+
+<details><summary>Codex(AI 에이전트)가 이 README를 읽고 설치할 때</summary>
+
+설치 스크립트는 질문에 키보드로 답하는 방식이라, 에이전트가 실행할 때는 질문 없이 돌도록 환경 변수로 답을 미리 넘깁니다.
+
+1. 사용자에게 한 번에 묻습니다: 판(학습용/연구자용), Obsidian 설치·등록 여부, 예시 자료 받기 여부. 답이 없으면 학습용·예·예로 합니다.
+2. 운영체제에 맞게 실행합니다. 인터넷 접속과 홈 폴더 쓰기 승인이 필요합니다.
+   - Windows (PowerShell):
+     ```powershell
+     $env:LLM_WIKI_NONINTERACTIVE="1"; $env:LLM_WIKI_EDITION="study"; $env:LLM_WIKI_OBSIDIAN="yes"; $env:LLM_WIKI_INSTALL_DEPS="yes"; $env:LLM_WIKI_EXAMPLES="yes"; $env:LLM_WIKI_BENCHMARK="no"
+     irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.ps1 | iex
+     ```
+   - macOS / Linux:
+     ```bash
+     LLM_WIKI_NONINTERACTIVE=1 LLM_WIKI_INSTALL_DEPS=yes LLM_WIKI_EXAMPLES=yes LLM_WIKI_BENCHMARK=no \
+       bash -c "$(curl -fsSL https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.sh)" -- --study --with-obsidian
+     ```
+   연구자용은 `study`를 `research`로 바꿉니다.
+3. 끝에 출력되는 "다음 단계"를 사용자에게 그대로 보여 주고, 위키 폴더를 Codex 프로젝트로 다시 열라고 안내합니다.
+</details>
 
 ### macOS / Linux (터미널)
 
@@ -54,11 +95,6 @@ irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/i
 ### 터미널 없이
 1. [ZIP 다운로드](https://github.com/proton0902/llm-wiki-kit-ChatGPT-Edu/archive/refs/heads/main.zip) 후 압축을 풉니다.
 2. `editions/research`(연구자용) 또는 `editions/study`(학습용) 폴더를 원하는 곳에 복사하고 이름을 바꿉니다. 그 폴더가 위키입니다.
-
-### Codex에게 맡기기
-```
-https://github.com/proton0902/llm-wiki-kit-ChatGPT-Edu 의 README를 읽고, 학습용 위키를 내 홈 폴더에 설치해줘.
-```
 
 ### 예시 자료
 
