@@ -270,7 +270,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
         <p>내 자료를 더 넣을 때마다 다시 <code>$wiki-ingest</code>. 자료가 많으면 "1~3주차만 먼저"처럼 나눠서 시키세요.</p></div></li>
       <li><div><h3>Obsidian에서 결과 확인</h3><p>Obsidian 왼쪽의 <code>wiki</code> 폴더에 새 페이지가 생깁니다. <code>wiki/index.md</code>부터 열고, 보라색 링크를 눌러 따라가 보세요. <kbd>Ctrl</kbd>+<kbd>G</kbd>(Mac은 <kbd>Cmd</kbd>+<kbd>G</kbd>) 또는 왼쪽 막대의 그래프 아이콘으로 <b>그래프 뷰</b>를 열면 페이지 종류별 색으로 연결이 보입니다.</p></div></li>
       <li><div><h3>공부·연구에 쓰기</h3><p id="stepAsk">"3주차 테브난 등가회로 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘"</p></div></li>
-      <li><div><h3>(선택) 브라우저로 보기</h3><p>Obsidian 없이 보려면 <a href="viewer.html">위키 뷰어</a>에서 위키 폴더를 여세요. 더 자세한 Obsidian 사용법은 위키 폴더 안의 <code>Obsidian 사용법.md</code>에 있습니다.</p></div></li>
+      <li><div><h3>(선택) 브라우저로 보기</h3><p>Obsidian 없이도 <a href="viewer.html">위키 뷰어</a>에서 위키 폴더를 열면 같은 연결 그래프를 볼 수 있습니다. 더 자세한 Obsidian 사용법은 위키 폴더 안의 <code>Obsidian 사용법.md</code>에 있습니다.</p></div></li>
     </ol>
   </div>
 </section>
@@ -298,7 +298,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
       <button type="button" data-ex="compare" data-for="research" aria-pressed="false">비교표</button>
       <button type="button" data-ex="novelty" data-for="research" aria-pressed="false">아이디어 중복 확인</button>
       <button type="button" data-ex="lint" data-for="both" aria-pressed="false">점검</button>
-      <a class="btn small" href="viewer.html" style="margin-left:4px;border:0;background:transparent;color:var(--accent)">뷰어에서 예시 위키 보기 →</a>
+      <a class="btn small" href="viewer.html?demo=research" style="margin-left:4px;border:0;background:transparent;color:var(--accent)">논문 24편 위키를 그래프로 보기 →</a>
     </div>
 
     <div class="ex-panel" data-panel="ingest">
@@ -499,7 +499,7 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
     <div class="eyebrow">자주 묻는 질문</div>
     <h2>막히면 여기부터</h2>
     <details><summary>웹사이트에서 내 위키를 볼 수 있나요?</summary>
-      <p>위키를 읽고 정리하는 일은 내 학교 계정으로 로그인한 Codex가 PC 폴더에서 합니다. 대신 <a href="viewer.html"><b>위키 뷰어</b></a>에서 "위키 폴더 열기"를 누르면 목차, 페이지, 링크, 검색, 오늘 복습할 개념을 브라우저에서 바로 볼 수 있습니다. 파일은 내 브라우저 안에서만 읽고 어디에도 올라가지 않습니다. 위키가 아직 없다면 "학습용 예시 위키 보기"나 "연구자용 예시 위키 보기"를 눌러 보세요.</p></details>
+      <p>위키를 읽고 정리하는 일은 내 학교 계정으로 로그인한 Codex가 PC 폴더에서 합니다. 대신 <a href="viewer.html"><b>위키 뷰어</b></a>에서 "위키 폴더 열기"를 누르면 페이지 사이의 연결이 Obsidian처럼 <b>지식 그래프</b>로 펼쳐지고, 점을 눌러 요약을 보거나 페이지를 읽을 수 있습니다. 파일은 내 브라우저 안에서만 읽고 어디에도 올라가지 않습니다. 위키가 아직 없다면 "예시 보기: AI 논문 24편 위키"를 눌러 보세요.</p></details>
     <details><summary>Codex는 어디서 여나요?</summary>
       <p>ChatGPT 데스크톱 앱의 Codex, VS Code의 Codex 확장, 또는 터미널의 <code>codex</code> 중 편한 것을 쓰세요. 중요한 건 <b>위키 폴더를 작업 폴더로 열기</b>입니다. 그래야 <code>AGENTS.md</code> 규칙과 <code>$wiki-…</code> 명령을 읽습니다.</p></details>
     <details><summary><code>$wiki-setup</code>을 쳤더니 "스킬을 찾을 수 없다"고 해요.</summary>
