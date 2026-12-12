@@ -5,6 +5,7 @@ ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고
 > **OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 최신 아이디어 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)를, 학교 ChatGPT Edu 계정만 있으면 누구나 설치 한 번으로 쓸 수 있게 만든 키트입니다.**
 
 **👉 클릭해서 보는 안내 사이트: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/** (설치 명령 복사, 설치 후 할 일, 예시 대화, FAQ)
+**👉 PriorMap 선행연구 지도: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc** (HBC 회로 논문 23편의 근거 달린 비교표·Pareto 지도·원문 쪽 나란히 보기, `$wiki-map`으로 내 논문에도 적용)
 **👉 내 위키를 브라우저에서 보기: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html** (폴더를 고르면 페이지 연결이 지식 그래프로 펼쳐짐, 파일은 PC 밖으로 나가지 않음 · [예시: AI 논문 24편 위키](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html?demo=research))
 
 ## 그냥 ChatGPT 채팅과 무엇이 다른가
@@ -139,6 +140,7 @@ irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/i
 | `$wiki-query` | 출처 달린 답변, 원문 대조 | 수준별 설명, "내가 설명해 볼게" 모드, 과제는 힌트만 |
 | `$wiki-lint` | 모순, 조건 누락, 과장 표현, 버전 관계, 비공개 누출 | 빠진 주차, 표기 불일치, 중복 카드, 학업 윤리 |
 | `$wiki-compare` | 선행연구 비교표 (LaTeX·CSV 내보내기) | – |
+| `$wiki-map` | 근거 쪽수가 달린 FoM 표(`wiki/metrics/fom.csv`) → [PriorMap](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc)에서 비교표·Pareto 지도·원문 나란히 보기 | – |
 | `$wiki-novelty` | 아이디어가 이미 있는지 위키 범위 안에서 확인 | – |
 | `$wiki-quiz` | – | 퀴즈, 오답노트, 간격 반복 복습 일정 |
 | `$wiki-exam` | – | 시험 범위 요약, 공식 정리, 예상 문제, 공부 계획 |
