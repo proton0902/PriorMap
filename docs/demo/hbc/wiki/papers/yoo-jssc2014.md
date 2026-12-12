@@ -25,5 +25,6 @@ tags: [paper, comm]
 | 공정 | 0.18 µm CMOS | p.1 |
 
 ## 관련 페이지
-- [[concepts/energy-per-bit-scope]]
+- [[concepts/multi-node-access]]
+- [[concepts/body-coupled-powering]]
 - [[groups/yoo]] : 소속 연구 그룹

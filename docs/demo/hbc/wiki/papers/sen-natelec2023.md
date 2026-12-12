@@ -24,5 +24,5 @@ tags: [paper, comm]
 | 허브 수신기 공정 | 65 nm | p.8 |
 
 ## 관련 페이지
-- [[concepts/energy-per-bit-scope]]
+- [[concepts/eqs-hbc]]
 - [[groups/sen]] : 소속 연구 그룹

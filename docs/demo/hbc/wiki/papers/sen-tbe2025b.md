@@ -23,5 +23,5 @@ tags: [paper, channel]
 | 접지 금속 접촉 시 채널 이득 증가 | 20 dB 이상 | p.1 |
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

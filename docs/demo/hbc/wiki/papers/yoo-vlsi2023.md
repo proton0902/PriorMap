@@ -24,5 +24,5 @@ tags: [paper, comm]
 | 공정 | 40 nm CMOS | p.1 |
 
 ## 관련 페이지
-- [[concepts/energy-per-bit-scope]]
+- [[concepts/concurrent-bcp-bcc]]
 - [[groups/yoo]] : 소속 연구 그룹

@@ -18,5 +18,5 @@ tags: [paper, channel]
 
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

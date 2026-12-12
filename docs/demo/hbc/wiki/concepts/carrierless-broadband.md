@@ -13,3 +13,6 @@ tags: [concept]
 - [[papers/je-isscc2014]] : Wideband Walsh BCC (ISSCC 2014)
 - [[papers/bae-jssc2022]] : Neural implant BC power+data (JSSC 2022)
 - [[papers/bae-asscc2021]] : Wirelessly-powered BCC (A-SSCC 2021)
+- [[papers/hjyoo-isscc2018]] : 4-Camera VGA-Resolution Capsule Endoscope with 80Mb/s Body-Channel Communication Transceiver and Sub-cm Range Capsule Localization (ISSCC 2018)
+- [[papers/je-tmtt2014a]] : High Bandwidth Efficiency and Low Power Consumption Walsh Code Implementation Methods for Body Channel Communication (IEEE TMTT 2014)
+- [[papers/je-tmtt2014b]] : A Reference-Less Injection-Locked Clock-Recovery Scheme for Multilevel-Signaling-Based Wideband BCC Receivers (IEEE TMTT 2014)

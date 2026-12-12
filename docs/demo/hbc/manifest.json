@@ -9,6 +9,8 @@
 "concepts/concurrent-bcp-bcc.md",
 "concepts/energy-per-bit-scope.md",
 "concepts/eqs-hbc.md",
+"concepts/hbc-channel-model.md",
+"concepts/hbc-physical-security.md",
 "concepts/multi-node-access.md",
 "concepts/p-ofdm.md",
 "groups/bae.md",

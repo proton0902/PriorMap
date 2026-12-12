@@ -23,5 +23,6 @@ tags: [paper, channel]
 | 몸 위 일반 무선 감지 거리 | > 5 m | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2019:1) |
 
 ## 관련 페이지
+- [[concepts/hbc-physical-security]]
 - [[concepts/eqs-hbc]]
 - [[groups/sen]] : 소속 연구 그룹

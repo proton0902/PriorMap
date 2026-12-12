@@ -23,5 +23,5 @@ tags: [paper, channel]
 | 측정 경로 손실 | ~40–50 dB | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ncomeng2025:1) |
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

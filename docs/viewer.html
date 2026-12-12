@@ -498,6 +498,7 @@ function buildGraph(){
   var nodes=[], byId={}, links=[], seen={}, adj={};
   W.files.forEach(function(f,k){
     if (k==="index" || k==="log") return;
+    if (W.demo==="hbc" && f.folder==="answers") return;
     var y = parseInt(f.fm.year,10);
     byId[k] = { id:k, title:f.title, folder:f.folder, year: y>1900 && y<2100 ? y : null, deg:0 };
     nodes.push(byId[k]); adj[k] = new Set();
@@ -525,28 +526,31 @@ function focusSet(){
   if (id){ var s = new Set(G.adj[id]); s.add(id); return s; }
   return hits;
 }
-function yearForce(){
-  var nodes = [];
-  function f(){
-    var ys = yearRange();
-    nodes.forEach(function(n){
-      if (!n.year) return;
-      if (yearMode) n.fx = (n.year - (ys[0]+ys[1])/2) * YEAR_W;
-      else if (n.fx !== undefined) n.fx = undefined;
-    });
-    if (!yearMode) return;
-    for (var i=0;i<nodes.length;i++) for (var j=i+1;j<nodes.length;j++){
-      var p = nodes[i], q = nodes[j];
-      if (!p.year || p.year!==q.year) continue;
-      var dy = q.y - p.y, gap = 34;
-      if (Math.abs(dy) < gap){ var push = (gap - Math.abs(dy)) / 2 * (dy<0?-1:1); p.vy -= push*0.5; q.vy += push*0.5; }
-    }
-  }
-  f.initialize = function(ns){ nodes = ns; };
-  return f;
+/* year mode: a fixed timeline. One column per year that has papers (empty years are skipped),
+   papers stacked inside their column, concepts on a row above, groups and other pages on a row below. */
+var YEAR_W = 190, ROW_H = 44;
+function yearCols(){ var ys = {}; G.nodes.forEach(function(n){ if (n.year) ys[n.year]=1; }); return Object.keys(ys).map(Number).sort(function(a,b){ return a-b; }); }
+function colX(i, nCols){ return (i - (nCols-1)/2) * YEAR_W; }
+function layoutYears(){
+  var cols = yearCols(), nC = cols.length, maxStack = 1;
+  var byYear = {}; G.nodes.forEach(function(n){ if (n.year) (byYear[n.year] = byYear[n.year] || []).push(n); });
+  cols.forEach(function(y, i){
+    var list = byYear[y].sort(function(a,b){ return (a.folder+a.title).localeCompare(b.folder+b.title, "ko"); });
+    maxStack = Math.max(maxStack, list.length);
+    list.forEach(function(n, j){ n.fx = colX(i, nC); n.fy = (j - (list.length-1)/2) * ROW_H; });
+  });
+  var top = -(maxStack/2 + 1.6) * ROW_H, bottom = (maxStack/2 + 1.6) * ROW_H;
+  var up = G.nodes.filter(function(n){ return !n.year && n.folder==="concepts"; });
+  var down = G.nodes.filter(function(n){ return !n.year && n.folder!=="concepts"; });
+  [[up, top], [down, bottom]].forEach(function(pair){
+    var list = pair[0], span = Math.max(1, nC-1) * YEAR_W;
+    list.forEach(function(n, j){ n.fx = list.length>1 ? -span/2 + span * j/(list.length-1) : 0; n.fy = pair[1] + (j%2 ? ROW_H*0.7 : 0) * (pair[1]<0 ? -1 : 1); });
+  });
+  G.yearCols = cols; G.yearTop = top - ROW_H*1.6;
 }
-var YEAR_W = 220;
-function yearRange(){ var a=9999,b=0; G.nodes.forEach(function(n){ if(n.year){ a=Math.min(a,n.year); b=Math.max(b,n.year); } }); return [a,b]; }
+function clearYears(){ G.nodes.forEach(function(n){ n.fx = undefined; n.fy = undefined; }); }
+function yearForce(){ var f = function(){}; f.initialize = function(){}; return f; }
+function yearRange(){ var c = yearCols(); return c.length ? [c[0], c[c.length-1]] : [9999,0]; }
 function visibleData(){
   var keep = {}; var nodes = G.nodes.filter(function(n){ if (hidden[n.folder]) return false; keep[n.id]=1; return true; });
   var links = G.links.filter(function(l){ var s = l.source.id||l.source, t = l.target.id||l.target; return keep[s] && keep[t]; });
@@ -557,12 +561,12 @@ function drawNode(n, ctx, scale){
   ctx.globalAlpha = on ? 1 : 0.14;
   ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
   ctx.lineWidth = (n.id===selId ? 3 : 1.4)/scale; ctx.strokeStyle = n.id===selId ? CSS["--text"] : CSS["--canvas"]; ctx.stroke();
-  var showLabel = fs ? fs.has(n.id) : (scale > 2.2 || (n.deg >= G.labelDeg && scale > 0.9) || (yearMode && n.year && scale > 1.1));
+  var showLabel = fs ? fs.has(n.id) : (scale > 2.2 || (n.deg >= G.labelDeg && scale > 0.9) || (yearMode && (scale > 0.95 || !n.year)));
   if (showLabel){
-    var size = Math.max(11/scale, 2.2);
+    var size = yearMode && !fs ? Math.max(10/scale, 2.2) : Math.max(11/scale, 2.2);
     ctx.font = (n.id===selId||n.id===hoverId ? "700 " : "500 ") + size + 'px "Noto Sans KR", sans-serif';
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    var label = shortLabel(n.title), y = n.y + r + 2/scale;
+    var label = yearMode && !fs ? (n.title.length>18 ? n.title.slice(0,17)+"…" : n.title) : shortLabel(n.title), y = n.y + r + 2/scale;
     ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(label, n.x, y);
     ctx.fillStyle = CSS["--text"]; ctx.fillText(label, n.x, y);
   }
@@ -570,18 +574,18 @@ function drawNode(n, ctx, scale){
 }
 function linkOn(l){ var fs = focusSet(); if (!fs) return null; var s=l.source.id||l.source, t=l.target.id||l.target; var id = focusId(); return id ? (s===id||t===id) : (fs.has(s)&&fs.has(t)); }
 function drawYears(ctx, scale){
-  if (!yearMode || !FG) return;
-  var ys = yearRange(); if (ys[0]>ys[1]) return;
-  var top = FG.screen2GraphCoords(0, 110).y, bot = FG.screen2GraphCoords(0, $("home").clientHeight - 60).y;
+  if (!yearMode || !FG || !G.yearCols) return;
+  var cols = G.yearCols, nC = cols.length;
+  var top = G.yearTop, bot = -G.yearTop;
   ctx.save();
-  for (var y=ys[0]; y<=ys[1]; y++){
-    var x = (y - (ys[0]+ys[1])/2) * YEAR_W;
+  cols.forEach(function(y, i){
+    var x = colX(i, nC);
     ctx.strokeStyle = CSS["--edge"]; ctx.globalAlpha = 0.6; ctx.lineWidth = 1/scale; ctx.setLineDash([4/scale, 4/scale]);
-    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bot); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x, top + 18/scale); ctx.lineTo(x, bot); ctx.stroke();
     ctx.setLineDash([]); ctx.globalAlpha = 1;
-    ctx.font = "700 " + (13/scale) + 'px "Noto Sans KR", sans-serif'; ctx.fillStyle = CSS["--muted"]; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.font = "700 " + Math.max(14/scale, 4) + 'px "Noto Sans KR", sans-serif'; ctx.fillStyle = CSS["--muted"]; ctx.textAlign = "center"; ctx.textBaseline = "top";
     ctx.fillText(String(y), x, top);
-  }
+  });
   ctx.restore();
 }
 function mountGraph(){
@@ -854,7 +858,8 @@ document.addEventListener("keydown", function(e){ if (e.key==="/" && document.ac
 $("fitBtn").addEventListener("click", function(){ if (FG) FG.zoomToFit(500, 70); });
 $("yearBtn").addEventListener("click", function(){
   yearMode = !yearMode; this.classList.toggle("on", yearMode);
-  if (FG){ fitted = false; FG.d3ReheatSimulation(); }
+  if (yearMode) layoutYears(); else clearYears();
+  if (FG){ fitted = false; FG.d3ReheatSimulation(); if (yearMode) setTimeout(function(){ if (FG && yearMode) FG.zoomToFit(500, 60); }, 600); }
 });
 $("themeBtn").addEventListener("click", function(){
   var next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); store("llmwiki-theme", next);

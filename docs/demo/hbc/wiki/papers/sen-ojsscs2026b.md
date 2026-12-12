@@ -24,5 +24,6 @@ tags: [paper, comm]
 | 공정 | 65 nm CMOS | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026b:1) |
 
 ## 관련 페이지
-- [[concepts/energy-per-bit-scope]]
+- [[concepts/hbc-physical-security]]
+- [[concepts/eqs-hbc]]
 - [[groups/sen]] : 소속 연구 그룹

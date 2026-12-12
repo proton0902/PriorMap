@@ -22,5 +22,5 @@ tags: [paper, comm]
 | 전송률 | 80 Mb/s | p.1 |
 
 ## 관련 페이지
-- [[concepts/energy-per-bit-scope]]
+- [[concepts/carrierless-broadband]]
 - [[groups/hjyoo]] : 소속 연구 그룹
