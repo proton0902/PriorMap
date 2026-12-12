@@ -10,7 +10,7 @@ tags: [paper, power]
 ---
 # A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting (IEEE OJ-SSCS 2025)
 
-**OJ-SSCS 2025 (Yoo 그룹)** · **A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting** · IEEE OJ-SSCS 2025 · [doi:10.1109/OJSSCS.2025.3642796](https://doi.org/10.1109/OJSSCS.2025.3642796) · CC BY-NC-ND 4.0 · 원문 PDF는 이 예시에 포함
+**J. S. Y. Tan et al., OJ-SSCS 2025** · **A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting** · IEEE OJ-SSCS 2025 · [doi:10.1109/OJSSCS.2025.3642796](https://doi.org/10.1109/OJSSCS.2025.3642796) · CC BY-NC-ND 4.0 · 원문 PDF는 이 예시에 포함
 
 분류: 전력 전달·수확
 

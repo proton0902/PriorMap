@@ -41,6 +41,36 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);box-shadow:0 1
 .util a{color:#fff;text-decoration:none;font-weight:600}
 .util a:hover{text-decoration:underline}
 .util .sep{opacity:.5}
+.util a,.util span{white-space:nowrap}
+@media (max-width:640px){ .util{padding:5px 12px;gap:8px;flex-wrap:wrap} .util .spacer,.util .spacer+span{display:none} .bar{flex-wrap:wrap;gap:6px} .flag{white-space:normal} nav.tabs .hint{display:none} nav.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)} .tw::before{content:"← 표를 옆으로 밀어 보세요 →";display:block;font-size:12px;color:var(--muted);padding:2px 0 6px} }
+table.fom th .sa{display:inline-block;margin-left:5px;font-size:11px;color:var(--muted);opacity:.75}
+table.fom th.on .sa{color:var(--accent);opacity:1;font-weight:700}
+table.fom th:hover .sa{opacity:1}
+.src.est{color:#7a3fa0;font-weight:600}
+@media (prefers-color-scheme: dark){ .src.est{color:#d3a6f0} }
+.fomBox{border:1px solid var(--line);border-left:6px solid var(--band);background:var(--surface);padding:8px 12px;margin:6px 0 12px}
+.fomBox summary{cursor:pointer;font-size:15px}
+.fomBox code{background:var(--surface-2);padding:0 4px;font-weight:700}
+.sortHint{font-size:12.5px;color:var(--muted);margin:0 0 6px}
+/* circuit finder */
+.cfHero{background:var(--surface-2);border:1px solid var(--line);border-left:6px solid var(--band);padding:12px 16px;margin:10px 0 14px;font-size:14.5px}
+.cfHero b.q{display:block;font-size:17px;margin-bottom:4px}
+.cfBar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
+.cfBar .chip{font-size:14px}
+.cfBar input{padding:6px 9px;border:1px solid var(--line);background:var(--surface);color:var(--text);min-width:220px;font-size:14px}
+.cfList{display:grid;gap:10px}
+.cf{display:grid;grid-template-columns:132px 1fr;gap:12px;border:1px solid var(--line);background:var(--surface);padding:10px;cursor:pointer}
+.cf:hover{border-color:var(--accent)}
+.cf.oa{background:var(--hl-soft)}
+.cf .th{width:132px;height:170px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden;font-size:12px;color:#555;text-align:center;padding:6px}
+.cf .th canvas{width:100%;height:auto;display:block}
+.cf .th.closed{background:var(--warn-soft);color:var(--text);border:2px dashed var(--warn)}
+.cf .cite{font-weight:700}
+.cf .fig{display:inline-block;margin:4px 0;font-weight:700;color:var(--accent)}
+.cf .cap{font-size:13px;color:var(--muted);font-style:italic}
+.cf .go{font-size:12.5px;margin-top:6px}
+@media (max-width:640px){ .cf{grid-template-columns:90px 1fr} .cf .th{width:90px;height:118px} }
+
 .bar{display:flex;align-items:center;gap:14px;height:62px;padding:0 24px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);white-space:nowrap}
 .brand .mark{width:34px;height:34px;border:3px solid var(--accent);display:grid;place-items:center;font:700 13px/1 "Open Sans",sans-serif;color:var(--accent)}
@@ -91,6 +121,14 @@ nav.tabs .hint{color:#fff;opacity:.9;font-size:12.5px;align-self:center;margin-l
 .lib td .ti{display:block;color:var(--muted);font-size:12.5px}
 .cat{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
 .cat.map{border-color:var(--accent);color:var(--accent)}
+.cat{border-radius:99px;margin:0 3px 3px 0;padding:2px 9px;border-width:1.5px}
+.cat.k-map{background:#fde8ea;border-color:#a6192e;color:#8c1426}
+.cat.k-tab{background:#fff1dc;border-color:#b36b00;color:#8a5200}
+.cat.k-comm{background:#e3eefa;border-color:#2f5d8a;color:#24496d}
+.cat.k-power{background:#e4f4e6;border-color:#2e7d3a;color:#1f5c29}
+.cat.k-channel{background:#efe6f8;border-color:#6b3fa0;color:#51307a}
+@media (prefers-color-scheme: dark){ .cat.k-map{background:#3a1418;color:#f2a3ad} .cat.k-tab{background:#3a2a10;color:#f0c063} .cat.k-comm{background:#17263a;color:#9cc2ea} .cat.k-power{background:#15301a;color:#8fd49a} .cat.k-channel{background:#2a1d3a;color:#c9a6f0} }
+#catFilter .chip .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,42%);gap:0;height:calc(100% - 140px)}
 #left{overflow:auto;padding:18px 20px 40px}
 #right{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
@@ -179,6 +217,7 @@ table.fom td .cite{font-weight:700}
 @keyframes hlpulse{50%{background:rgba(255,170,0,.65)}}
 .qaNote{border:2px dashed var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .qaNote b{color:var(--warn)}
+@media (max-width:640px){ .bar{height:auto;padding:8px 12px;flex-wrap:wrap} .bar .spacer{display:none} .flag{white-space:normal} }
 </style>
 </head>
 <body>
@@ -192,8 +231,9 @@ table.fom td .cite{font-weight:700}
   <nav class="tabs" id="tabs" aria-label="보기 선택">
     <button data-tab="map" class="on">Pareto 지도 · Research Gap</button>
     <button data-tab="table">Comparison Table <span class="n" id="nTable"></span></button>
+    <button data-tab="circ">회로 기법 찾기 <span class="n" id="nCirc"></span></button>
+    <button data-tab="graph">Knowledge Graph</button>
     <button data-tab="list">전체 논문 목록 <span class="n" id="nAll"></span></button>
-    <button data-tab="graph">지식 그래프</button>
     <button data-tab="qa">질의응답 예시</button>
     <button data-tab="own">내 위키로 쓰기</button>
     <span class="hint">▲ 탭을 눌러 보기를 바꾸세요</span>
@@ -206,13 +246,13 @@ table.fom td .cite{font-weight:700}
     <div data-panel="map">
       <div class="hero">
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
-        <h1 id="title">Pareto Frontier와 Research Gap: 이 논문들 중에서 아직 비어 있는 설계 영역</h1>
+        <h1 id="title">Pareto Frontier와 Research Gap: 이 폴더의 논문들 중에서 아직 비어 있는 설계 영역</h1>
         <p id="lead">점 하나가 논문 하나입니다. 모든 점과 숫자는 원문 쪽 번호와 이어져 있어, 누르면 오른쪽에 그 근거가 열립니다.</p>
         <div class="stats" id="stats"></div>
       </div>
       <div class="terms">
-        <div class="term"><b>Pareto frontier <span>파레토 경계</span></b>지금까지 보고된 설계 중 "같은 전송률 이상에서 에너지가 가장 낮은" 점을 이은 실선입니다. 이 선보다 아래·오른쪽은 이 논문들 중 아무도 보고하지 않은 영역입니다.</div>
-        <div class="term"><b>Research gap <span>연구 빈칸</span></b>내가 겨냥하는 목표(점선 상자) 안에 이 논문들 중 한 편도 없으면 빈칸 후보입니다. 지도에 없는 논문이 있을 수 있고 '보고 안 함'과 '못 함'은 다르니, 경계 근처 원문을 꼭 확인하세요.</div>
+        <div class="term"><b>Pareto frontier <span>파레토 경계</span></b>지금까지 보고된 설계 중 "같은 전송률 이상에서 에너지가 가장 낮은" 점을 이은 실선입니다. 이 선보다 아래·오른쪽(지도에 "더 좋음 ↘"으로 표시한 방향)은 이 폴더의 논문 중 아무도 보고하지 않은 영역입니다. 추정값·상한값(빈 기호)은 frontier 계산에서 뺍니다.</div>
+        <div class="term"><b>Research gap <span>연구 빈칸</span></b>내가 겨냥하는 목표(점선 상자) 안에 <b>이 폴더의 논문</b>이 한 편도 없으면 빈칸 후보일 뿐입니다. 폴더 밖 논문이 있을 수 있어, 폴더 논문들의 비교표에 인용된 논문(회색 ◇)도 같이 그립니다. 전송률과 pJ/b만으로는 결합 방식·채널 거리·송신 진폭·BER 조건이 다른 설계를 공정하게 비교할 수 없습니다.</div>
         <div class="term"><b>등전력선 <span>Iso-power line</span></b>대각 점선은 전력이 같은 선입니다 (전력 = pJ/b × 전송률). 같은 선 위의 두 설계는 전력이 같고, 전송률과 비트당 에너지를 맞바꾼 것입니다.</div>
       </div>
       <div class="callout" id="gapBox"></div>
@@ -227,11 +267,22 @@ table.fom td .cite{font-weight:700}
         </div>
       </div>
       <div class="goal"><span><span class="step">2</span><b>목표 영역 (점선 상자)</b></span>
-        <label>전송률 ≥ <input type="number" id="gapR" value="30" min="0.001" step="any"> Mb/s</label>
+        <label>전송률 ≥ <input type="number" id="gapR" value="50" min="0.001" step="any"> Mb/s</label>
         <label>비트당 에너지 ≤ <input type="number" id="gapE" value="10" min="0.01" step="any"> pJ/b</label>
       </div>
       <div class="legend" id="legend"></div>
+      <div class="controls" style="margin:4px 0 6px"><label class="small"><input type="checkbox" id="showCited" checked> 폴더에 없지만 폴더 논문의 비교표에 인용된 논문도 보기 (회색 ◇)</label><span class="small" style="margin-left:12px"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> 빈 기호 = 추정값·상한값 (칩 측정 아님)</span></div>
       <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto 지도"></svg><div id="tip" hidden></div></div>
+    </div>
+
+    <!-- CIRCUIT FINDER -->
+    <div data-panel="circ" hidden>
+      <h1>회로 기법 찾기: 이 기법을 쓴 논문과 그 그림</h1>
+      <div class="cfHero"><b class="q">"이 50편 중 LNA를 쓴 논문은? 그 회로도는 몇 쪽 몇 번 그림에?"</b>보통은 PDF 수십 개를 하나씩 열어 그림을 넘겨 봐야 답할 수 있는 질문입니다. 위키는 논문을 읽을 때 그림 캡션과 쪽 번호를 함께 정리해 두기 때문에, 회로 블록을 고르면 바로 목록이 나옵니다. 아래 목록은 위키가 뽑은 캡션을 원문 쪽과 다시 대조한 것입니다.</div>
+      <div class="cfBar" id="cfBar"></div>
+      <p class="small" id="cfLead"></p>
+      <div class="cfList" id="cfList"></div>
+      <p class="small" style="margin-top:12px">공개 PDF(노란 칸)는 누르면 오른쪽에 그 쪽이 열리고 그림 캡션에 형광펜이 칠해집니다. 구독 논문은 저작권 때문에 그림을 싣지 않고, 쪽·그림 번호·DOI만 보여 줍니다.</p>
     </div>
 
     <!-- LIST -->
@@ -245,14 +296,19 @@ table.fom td .cite{font-weight:700}
     <!-- TABLE -->
     <div data-panel="table" hidden>
       <h1>Comparison Table: 근거가 달린 비교표</h1>
-      <p class="lead">모든 칸 아래에 원문 위치가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <span style="color:var(--info)">파란 글씨</span>는 논문의 두 값을 나눠 계산한 값, <span style="color:var(--warn)">주황 글씨</span>는 사람이 원문 그림에서 확인해야 하는 칸입니다.</p>
+      <p class="lead">모든 칸 아래에 원문 위치가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <span style="color:var(--info)">파란 글씨</span>는 논문의 두 값을 나눠 계산한 값, <span style="color:var(--warn)">주황 글씨</span>는 사람이 원문 그림에서 확인해야 하는 칸, <span class="src est" style="display:inline">보라 글씨</span>는 칩 측정이 아닌 추정값·상한값입니다.</p>
       <div class="controls"><div class="legend" id="tLegend" style="margin:0"></div><span class="spacer"></span><button class="btn" id="dlCsv" type="button">CSV 내려받기</button></div>
+      <details class="fomBox" open><summary><b>맞춤 FoM 만들기</b> <span class="small">ISSCC 비교표처럼 새 지표를 정의해 열로 추가하고 정렬합니다</span></summary>
+        <div class="controls" style="margin:8px 0"><select id="fomPreset"></select><input id="fomExpr" type="text" placeholder="예) R / (E * A)" style="min-width:220px;padding:5px 8px;border:1px solid var(--line);background:var(--surface);color:var(--text)"><select id="fomDir"><option value="1">클수록 좋음</option><option value="-1">작을수록 좋음</option></select><button class="btn primary" id="fomApply" type="button">열 추가</button><button class="btn" id="fomClear" type="button">지우기</button></div>
+        <p class="small" id="fomVars"></p><p class="small" id="fomWhy" style="font-weight:600"></p><div id="fomMsg"></div>
+      </details>
+      <p class="sortHint">열 제목의 <b>↕</b>를 누르면 그 열로 정렬합니다 (지금: <span id="sortNow"></span>). 기본은 최신 논문부터.</p>
       <div class="tw"><table class="fom" id="ftable"></table></div>
     </div>
 
     <!-- GRAPH -->
     <div data-panel="graph" hidden>
-      <h1>논문, 개념, 연구 그룹이 이어진 지도</h1>
+      <h1>Knowledge Graph: 논문, 개념, 연구 그룹이 이어진 지도</h1>
       <p class="lead">비교표와 지도의 근거가 되는 위키 자체입니다. 점을 두 번 누르면 그 페이지가 열립니다. 페이지 안의 쪽 번호를 누르면 PriorMap의 근거 화면으로 돌아옵니다.</p>
       <iframe id="graphFrame" title="위키 지식 그래프" loading="lazy"></iframe>
       <p class="small"><a id="graphLink" href="#" target="_blank" rel="noopener">새 창에서 크게 보기</a></p>
@@ -307,7 +363,7 @@ var GROUP_NAME = { yoo:"Jerald Yoo", hjyoo:"Hoi-Jun Yoo", je:"Minkyu Je", bae:"J
 var GROUP_ORDER = [];
 function colorOf(g){ var i = GROUP_ORDER.indexOf(g); return i<0 ? "#9a968c" : PAL[isDark()?"dark":"light"][i % 8]; }
 
-var S = { rows:[], demo:false, base:"", pdfURL:{}, scopes:{tx:true,rx:false,trx:false}, hiddenGroups:{}, sortKey:"year", sortDir:1, sel:null };
+var S = { rows:[], demo:false, base:"", pdfURL:{}, scopes:{tx:true,rx:false,trx:false}, hiddenGroups:{}, sortKey:"year", sortDir:-1, cited:[], circ:[], sel:null };
 
 /* ---------- CSV ---------- */
 function parseCSV(text){
@@ -330,7 +386,8 @@ function citeOf(r){ return r.cite || r.short || r.id; }
 function pdfURLof(r){ return r && r.pdf ? (S.pdfURL[r.pdf] || (S.demo ? S.base+"pdf/"+r.pdf : null)) : null; }
 var SRCK = { process_nm:"process_src", rate_bps:"rate_src", area_mm2:"area_src", power_uW:"power_src", modulation:"mod_src" };
 function srcKey(k){ return SRCK[k] || k+"_src"; }
-function srcClass(src){ return /확인 필요/.test(src) ? "check" : /계산/.test(src) ? "calc" : ""; }
+function qualOf(src){ return /상한/.test(src||"") ? "bound" : /추정/.test(src||"") ? "est" : ""; }
+function srcClass(src){ return qualOf(src) ? "est" : /확인 필요/.test(src) ? "check" : /계산/.test(src) ? "calc" : ""; }
 
 function setRows(rows){
   S.rows = rows;
@@ -380,7 +437,7 @@ function points(){
     var rate = num(r.rate_bps); if (!rate) return;
     ["tx","rx","trx"].forEach(function(k){
       var e = num(r["e_"+k]); if (!S.scopes[k] || !e) return;
-      pts.push({ r:r, scope:k, rate:rate, e:e, src:r["e_"+k+"_src"] });
+      pts.push({ r:r, scope:k, rate:rate, e:e, src:r["e_"+k+"_src"], q:qualOf(r["e_"+k+"_src"]) });
     });
   });
   return pts;
@@ -412,7 +469,7 @@ function drawMap(){
   var pts = points();
   // Pareto frontier: for each rate, the lowest energy achieved at >= that rate
   var srt = pts.slice().sort(function(a,b){ return b.rate-a.rate; }), front=[], best=Infinity;
-  srt.forEach(function(p){ if (p.e < best){ best=p.e; front.push(p); } });
+  srt.forEach(function(p){ if (!p.q && p.e < best){ best=p.e; front.push(p); } });
   if (front.length>1){
     var dd = "M"+sx(front[0].rate)+" "+sy(front[0].e);
     for (var i=1;i<front.length;i++){ dd += " H"+sx(front[i].rate)+" V"+sy(front[i].e); }
@@ -426,17 +483,32 @@ function drawMap(){
   // target box
   var gR = (num($("gapR").value)||30)*1e6, gE = num($("gapE").value)||10;
   var inside = pts.filter(function(p){ return p.rate>=gR && p.e<=gE; });
+  var cpts = [];
+  if ($("showCited").checked) S.cited.forEach(function(c, ci){ ["tx","rx","trx"].forEach(function(k){ if (S.scopes[k] && c["e_"+k]) cpts.push({c:c, ci:ci, scope:k, rate:c.rate_bps, e:c["e_"+k]}); }); });
+  var cin = cpts.filter(function(p){ return p.rate>=gR && p.e<=gE; });
   var bx=sx(Math.max(gR,X0)), by=sy(Math.min(gE,Y1));
   h.push('<rect clip-path="url(#plot)" x="'+bx+'" y="'+by+'" width="'+Math.max(0,sx(X1)-bx)+'" height="'+Math.max(0,sy(Y0)-by)+'" fill="'+gapc+'" fill-opacity="'+(inside.length?0.05:0.12)+'" stroke="'+gapc+'" stroke-width="1.5" stroke-dasharray="6 4"/>');
-  h.push('<text x="'+(sx(X1)-8)+'" y="'+(sy(Y0)-10)+'" text-anchor="end" style="fill:'+gapc+';font-weight:700;font-size:12px">'+(inside.length? "목표 영역: 이 논문들 중 "+inside.length+"편" : "빈칸 후보: 이 논문들 중 0편")+'</text>');
+  h.push('<text x="'+(sx(X1)-8)+'" y="'+(sy(Y0)-10)+'" text-anchor="end" style="fill:'+gapc+';font-weight:700;font-size:12px">'+(inside.length+cin.length ? "목표 영역: 폴더 "+inside.length+"편"+(cin.length?" + 인용 "+cin.length+"편":"") : "빈칸 후보: 이 폴더의 논문 중 0편")+'</text>');
   // points (2px surface ring so overlaps stay separable); yellow outer ring = public PDF, opens with highlight
+  h.push('<text x="'+(VW-M.r-8)+'" y="'+(M.t+16)+'" text-anchor="end" style="font-weight:700;font-size:12px;fill:'+axis+'">더 좋음 ↘ (빠르고 적은 에너지)</text>');
   var hlc = css.getPropertyValue("--hl");
+  cpts.forEach(function(p){
+    var x=sx(p.rate), y=sy(p.e), s=7;
+    h.push('<g class="cpt" data-ci="'+p.ci+'" data-sc="'+p.scope+'"><path d="M'+x+' '+(y-s)+' L'+(x+s)+' '+y+' L'+x+' '+(y+s)+' L'+(x-s)+' '+y+' Z" fill="'+surf+'" stroke="#8a8a8a" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="transparent"/></g>');
+  });
   pts.forEach(function(p, i){
     var x=sx(p.rate), y=sy(p.e), s=6;
-    h.push('<g class="pt" data-i="'+i+'">'+(pdfURLof(p.r)?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+hlc+'" stroke-width="3"/>':'')+shape(p.scope,x,y,s)+' fill="'+colorOf(p.r.group)+'" stroke="'+surf+'" stroke-width="2"/>'+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/></g>');
+    h.push('<g class="pt" data-i="'+i+'">'+(pdfURLof(p.r)?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+hlc+'" stroke-width="3"/>':'')+shape(p.scope,x,y,s)+(p.q ? ' fill="'+surf+'" stroke="'+colorOf(p.r.group)+'" stroke-width="2.5"/>' : ' fill="'+colorOf(p.r.group)+'" stroke="'+surf+'" stroke-width="2"/>')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/></g>');
   });
-  h.push(placeLabels(pts, front, axis));
+  h.push(placeLabels(pts.concat(cpts.map(function(p){ return {r:{id:"cited-"+p.ci, cite:p.c.cite+" (인용만)"}, scope:p.scope, rate:p.rate, e:p.e}; })), front, axis));
   svg.innerHTML = h.join("");
+  svg.querySelectorAll(".cpt").forEach(function(g){
+    var c = S.cited[+g.dataset.ci], k = g.dataset.sc;
+    g.addEventListener("mouseenter", function(ev){ var t=$("tip"); t.hidden=false; t.innerHTML="<b>"+esc(c.cite)+"</b> <span class='small'>(폴더에 없음, 인용만)</span><br>"+fmtRate(c.rate_bps)+" · <b>"+c["e_"+k]+" pJ/b</b> ("+SCOPE_LONG[k]+")<br><span class='small'>"+esc(c.coupling)+"<br>"+esc(c.note)+"</span>"; moveTip(ev); });
+    g.addEventListener("mousemove", moveTip);
+    g.addEventListener("mouseleave", function(){ $("tip").hidden=true; });
+    g.addEventListener("click", function(){ openEvidence(c.via, c.page, null); });
+  });
   svg.querySelectorAll(".pt").forEach(function(g){
     var p = pts[+g.dataset.i];
     g.addEventListener("mouseenter", function(ev){ showTip(ev, p); });
@@ -445,9 +517,15 @@ function drawMap(){
     g.addEventListener("click", function(){ openEvidence(p.r.id, pageOf(p.src), "e_"+p.scope); });
   });
   var front30 = front.length ? front.map(function(p){ return esc(citeOf(p.r))+" ("+fmtRate(p.rate)+", "+p.e+" pJ/b)"; }).join(" → ") : "";
+  var goal = '목표 (≥ '+fmtRate(gR)+', ≤ '+gE+' pJ/b, '+SCOPE_LABEL_ON()+')';
+  var qtag = function(p){ return p.q==="bound" ? " (상한값)" : p.q==="est" ? " (추정값)" : ""; };
   $("gapBox").innerHTML = (inside.length
-      ? '<span class="big">Research gap 아님: 이 논문들 중 '+inside.length+'편이 이미 목표 영역에 있습니다</span>목표 (≥ '+fmtRate(gR)+', ≤ '+gE+' pJ/b, '+SCOPE_LABEL_ON()+'): '+inside.map(function(p){ return esc(citeOf(p.r)); }).join(", ")
-      : '<span class="big">Research gap 후보: 이 논문들 중에서는 목표 영역에 든 설계가 없습니다</span>목표 (≥ '+fmtRate(gR)+', ≤ '+gE+' pJ/b, '+SCOPE_LABEL_ON()+', 지도에 보이는 '+pts.length+'개 점 기준). 지도에 없는 논문이 있을 수 있고 \'보고 안 함\'과 \'못 함\'은 다르니, Pareto frontier 위 논문의 원문 표를 오른쪽에서 확인하세요.')
+      ? '<span class="big">Research gap 아님: 이 폴더의 논문 중 '+inside.length+'편이 이미 목표 영역에 있습니다</span>'+goal+': '+inside.map(function(p){ return esc(citeOf(p.r))+qtag(p); }).join(", ")
+        + (inside.every(function(p){ return p.q; }) ? '<br><b>단, 모두 칩 측정이 아닌 추정·상한값입니다.</b> 원문을 확인하세요.' : '')
+      : cin.length
+      ? '<span class="big">Research gap 아님: 폴더 논문 중에는 0편이지만, 폴더 논문들이 인용한 '+cin.length+'편이 목표 영역에 있습니다</span>'+goal+'. '+cin.map(function(p){ return '<b>'+esc(p.c.cite)+'</b> ('+fmtRate(p.rate)+', '+p.e+' pJ/b, '+esc(p.c.coupling)+')'; }).join(", ")+'. 폴더에 없는 논문이라 지도에서는 회색 ◇로만 그렸습니다. 이 논문을 폴더에 넣고 다시 확인하세요. 폴더 안만 보면 "빈칸"처럼 보여도, 인용 목록까지 보면 아닐 수 있습니다.'
+      : '<span class="big">Research gap 후보: 이 폴더의 논문 중에는 목표 영역에 든 설계가 없습니다</span>'+goal+', 지도에 보이는 '+pts.length+'개 점과 인용 논문 '+cpts.length+'개 기준. 폴더 밖 논문이 있을 수 있고 \'보고 안 함\'과 \'못 함\'은 다르니, Pareto frontier 위 논문의 원문 표를 오른쪽에서 확인하세요.')
+    + '<br><span class="small">전송률과 pJ/b만으로는 공정한 비교가 아닙니다. 결합 방식(정전·갈바닉), 채널 거리, 송신 진폭, BER 조건이 논문마다 다릅니다.</span>'
     + (front30 ? '<br><span class="small"><b>Pareto frontier (실선)</b>: '+front30+'</span>' : "");
   var nTRX = S.rows.filter(function(r){ return r.e_trx && !r.e_tx && !r.e_rx; }).length;
   $("scopeBox").hidden = !S.scopes.tx || S.scopes.trx || !nTRX;
@@ -494,7 +572,7 @@ function placeLabels(pts, front, lineColor){
 }
 function showTip(ev, p){
   var t=$("tip"); t.hidden=false;
-  t.innerHTML = "<b>"+esc(citeOf(p.r))+"</b><br><span class='small'>"+esc(p.r.short)+"</span><br>"+fmtRate(p.rate)+" · <b>"+p.e+" pJ/b</b> ("+SCOPE_LONG[p.scope]+")<br><span class='small'>"+esc(p.src)+" · "+(pdfURLof(p.r)?"누르면 원문 PDF에 형광펜":"구독 논문: 쪽 번호·DOI만")+"</span>";
+  t.innerHTML = "<b>"+esc(citeOf(p.r))+"</b><br><span class='small'>"+esc(p.r.short)+"</span><br>"+fmtRate(p.rate)+" · <b>"+p.e+" pJ/b</b> ("+SCOPE_LONG[p.scope]+")"+(p.q?" <b style='color:#7a3fa0'>"+(p.q==="bound"?"상한값":"추정값")+"</b>":"")+"<br><span class='small'>"+esc(p.src)+" · "+(pdfURLof(p.r)?"누르면 원문 PDF에 형광펜":"구독 논문: 쪽 번호·DOI만")+"</span>";
   moveTip(ev);
 }
 function moveTip(ev){ var w=$("mapWrap").getBoundingClientRect(), t=$("tip"); var x=ev.clientX-w.left+14, y=ev.clientY-w.top+14; if (x+300>w.width) x=ev.clientX-w.left-300; t.style.left=x+"px"; t.style.top=y+"px"; }
@@ -502,6 +580,7 @@ function moveTip(ev){ var w=$("mapWrap").getBoundingClientRect(), t=$("tip"); va
 /* ---------- table ---------- */
 var COLS = [
   {k:"cite", t:"논문", f:function(r){ return '<span class="cite">'+esc(citeOf(r))+'</span>'+(pdfURLof(r)?'<span class="pdfb">PDF</span>':'')+'<span class="src" style="margin-left:0">'+esc(r.short)+' · '+esc(GROUP_NAME[r.group]||r.group)+' 계열</span>'; }, sort:function(r){ return citeOf(r); }},
+  {k:"year", t:"연도", n:1, nosrc:1},
   {k:"process_nm", t:"공정 (nm)", n:1},
   {k:"rate_bps", t:"전송률", n:1, show:function(v){ return fmtRate(v); }},
   {k:"e_tx", t:"TX(송신기) pJ/b", n:1},
@@ -520,12 +599,16 @@ function drawTable(){
     if (va==null || va==="") return 1; if (vb==null || vb==="") return -1;
     return (va>vb?1:va<vb?-1:0)*S.sortDir;
   });
-  var h = '<thead><tr>'+COLS.map(function(x){ return '<th data-k="'+x.k+'">'+x.t+(S.sortKey===x.k?(S.sortDir>0?" ▲":" ▼"):"")+'</th>'; }).join("")+'</tr></thead><tbody>';
+  var h = '<thead><tr>'+COLS.map(function(x){ var on=S.sortKey===x.k; return '<th data-k="'+x.k+'" class="'+(on?"on":"")+'" title="눌러서 정렬" aria-sort="'+(on?(S.sortDir>0?"ascending":"descending"):"none")+'">'+x.t+'<span class="sa">'+(on?(S.sortDir>0?"▲":"▼"):"↕")+'</span></th>'; }).join("")+'</tr></thead><tbody>';
+  var cur = COLS.filter(function(x){ return x.k===S.sortKey; })[0];
+  if ($("sortNow")) $("sortNow").textContent = (cur?cur.t:"연도")+" "+(S.sortDir>0?"오름차순 ▲":"내림차순 ▼");
   rows.forEach(function(r){
     h += '<tr class="'+(S.sel===r.id?"sel":"")+'">';
     COLS.forEach(function(x){
       var oa = !!pdfURLof(r);
       if (x.f){ h += '<td class="c'+(oa?' oa':'')+'" data-id="'+r.id+'" data-src="">'+x.f(r)+'</td>'; return; }
+      if (x.fom){ var fc=fomCalc(r); h += fc && fc.v!=null ? '<td class="num" style="background:var(--accent-soft)"><b>'+fmtFoM(fc.v)+'</b><span class="src calc">= '+esc(FOM.f)+'<br>'+esc(fc.src)+'</span></td>' : '<td class="num" style="color:var(--muted)">–<span class="src">'+(fc?'없음: '+esc(fc.miss.join(", ")):'')+'</span></td>'; return; }
+      if (x.nosrc){ h += '<td class="num">'+esc(r[x.k])+'</td>'; return; }
       var v = r[x.k], s = r[x.src || srcKey(x.k)] || "";
       if (!v){ h += '<td class="num" style="color:var(--muted)">–</td>'; return; }
       var shown = x.show ? x.show(num(v), r) : esc(v);
@@ -534,7 +617,7 @@ function drawTable(){
     h += '</tr>';
   });
   $("ftable").innerHTML = h + '</tbody>';
-  $("ftable").querySelectorAll("th").forEach(function(th){ th.onclick=function(){ var k=th.dataset.k; if (S.sortKey===k) S.sortDir*=-1; else { S.sortKey=k; S.sortDir=1; } drawTable(); }; });
+  $("ftable").querySelectorAll("th").forEach(function(th){ th.onclick=function(){ var k=th.dataset.k; if (S.sortKey===k) S.sortDir*=-1; else { S.sortKey=k; S.sortDir = k==="year" ? -1 : 1; } drawTable(); }; });
   $("ftable").querySelectorAll("td.c").forEach(function(td){ td.onclick=function(){ openEvidence(td.dataset.id, pageOf(td.dataset.src), td.dataset.k); }; });
 }
 $("dlCsv").onclick = function(){
@@ -607,7 +690,7 @@ async function showPDF(url, page, term, r){
     $("pvOut").onclick = function(){ PV.zoom=Math.max(.5,PV.zoom/1.25); renderPV(); };
   }
   $("pvOpen").href = url+"#page="+page;
-  PV.page = page; PV.term = term;
+  PV.page = page; PV.term = term; PV.circ = !!(r && r.circ);
   try {
     if (PV.url !== url){
       $("pvMsg").textContent = "원문을 여는 중…";
@@ -647,7 +730,7 @@ async function renderPV(){
         d.style.left=(x0-2)+"px"; d.style.top=(t[5]-fh-2)+"px"; d.style.width=(x1-x0+4)+"px"; d.style.height=(fh*1.25+4)+"px";
         box.appendChild(d); if (!first) first = d;
       });
-      msg = "형광펜: “"+PV.term+"”";
+      msg = /^(fig|figure)/i.test(PV.term) && !PV.circ ? "값은 그림 안에 있습니다. 형광펜은 그 그림의 캡션에 칠했습니다." : "형광펜: “"+PV.term+"”";
     } else msg = "이 쪽에서 “"+PV.term+"” 글자를 찾지 못했습니다. 그림 안 숫자일 수 있습니다.";
   }
   $("pvMsg").textContent = msg;
@@ -684,10 +767,12 @@ async function loadQA(){
 
 /* ---------- routing / tabs ---------- */
 var CAT = { map:"지도·비교표", comm:"통신 (지도 밖)", power:"전력 전달·수확", channel:"채널·안전·보안" };
+var CATDOT = { map:"#a6192e", comm:"#2f5d8a", power:"#2e7d3a", channel:"#6b3fa0" };
+function catBadges(cat){ return cat==="map" ? '<span class="cat k-map">지도</span><span class="cat k-tab">비교표</span>' : '<span class="cat k-'+cat+'">'+CAT[cat]+'</span>'; }
 function drawStats(){
   var nOA = S.rows.filter(function(r){ return r.pdf; }).length + (S.lib||[]).filter(function(e){ return e.pdf; }).length;
   var nAll = S.rows.length + (S.lib||[]).length;
-  $("stats").innerHTML = '<div><b>'+nAll+'편</b><span>HBC 관련 논문 (전체 목록)</span></div><div><b>'+S.rows.length+'편</b><span>지도·비교표의 통신 회로 논문</span></div><div><b>'+nOA+'편</b><span>원문 PDF 바로 열기 (형광펜)</span></div><div><b>'+GROUP_ORDER.length+'개</b><span>연구 그룹</span></div>';
+  $("stats").innerHTML = '<div><b>'+nAll+'편</b><span>HBC 관련 논문 (전체 목록)</span></div><div><b>'+S.rows.length+'편</b><span>지도·비교표의 통신 회로 논문</span></div><div><b>'+nOA+'편</b><span>원문 PDF 바로 열기 (지도 점 '+S.rows.filter(function(r){ return r.pdf; }).length+'편 + 목록 '+(S.lib||[]).filter(function(e){ return e.pdf; }).length+'편)</span></div><div><b>'+GROUP_ORDER.length+'개</b><span>연구 그룹</span></div>';
   $("nTable").textContent = S.rows.length; $("nAll").textContent = nAll;
 }
 var LISTCAT = "all";
@@ -695,18 +780,144 @@ function drawList(){
   var all = S.rows.map(function(r){ return {r:r, cat:"map"}; }).concat((S.lib||[]).map(function(e){ return {r:e, cat:e.cat}; }));
   var counts = {all:all.length}; all.forEach(function(x){ counts[x.cat]=(counts[x.cat]||0)+1; });
   $("listLead").innerHTML = '예시 폴더(raw)에 있는 인체 통신 관련 논문 <b>'+all.length+'편</b>입니다. 이 가운데 <b>'+S.rows.length+'편</b>은 같은 기준(전송률·pJ/b)으로 비교할 수 있는 통신 송수신기라 지도와 비교표에 들어갑니다. 나머지는 학회판 중복, 회로 블록, 추정값, 전력 전달·채널 연구라서 목록과 위키에만 있고, 지도에서 뺀 이유를 각 논문 요약에 적었습니다. 줄을 누르면 오른쪽에 근거가 열립니다.';
-  $("catFilter").innerHTML = ["all","map","comm","power","channel"].map(function(k){ return '<span class="chip'+(LISTCAT===k?'':' off')+'" data-cat="'+k+'">'+(k==="all"?"전체":CAT[k])+' <span class="small">'+(counts[k]||0)+'</span></span>'; }).join("") + '<span class="oaKey"><span class="pdfb" style="margin:0">PDF</span>원문 바로 확인 가능</span>';
+  $("catFilter").innerHTML = ["all","map","comm","power","channel"].map(function(k){ return '<span class="chip'+(LISTCAT===k?'':' off')+'" data-cat="'+k+'">'+(k==="all"?"전체":'<span class="dot" style="background:'+CATDOT[k]+'"></span>'+CAT[k])+' <span class="small">'+(counts[k]||0)+'</span></span>'; }).join("") + '<span class="oaKey"><span class="pdfb" style="margin:0">PDF</span>원문 바로 확인 가능</span>';
   $("catFilter").querySelectorAll("[data-cat]").forEach(function(c){ c.onclick=function(){ LISTCAT=c.dataset.cat; drawList(); }; });
   var rows = all.filter(function(x){ return LISTCAT==="all" || x.cat===LISTCAT; }).sort(function(a,b){ return (+b.r.year)-(+a.r.year) || citeOf(a.r).localeCompare(citeOf(b.r)); });
   $("libTable").innerHTML = '<thead><tr><th>논문</th><th>분류</th><th>연구 그룹</th><th>원문</th></tr></thead><tbody>'+rows.map(function(x){
     var r=x.r, oa=!!pdfURLof(r);
-    return '<tr data-id="'+esc(r.id)+'"><td><span class="cite">'+esc(citeOf(r))+'</span>'+(oa?'<span class="pdfb">PDF</span>':'')+'<span class="ti">'+esc(r.title)+'</span></td><td><span class="cat'+(x.cat==="map"?" map":"")+'">'+CAT[x.cat]+'</span></td><td>'+esc(GROUP_NAME[r.group]||r.group)+'</td><td class="small">'+(oa?esc(r.access):(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">DOI</a> · ':'')+esc(r.access||""))+'</td></tr>';
+    return '<tr data-id="'+esc(r.id)+'"><td><span class="cite">'+esc(citeOf(r))+'</span>'+(oa?'<span class="pdfb">PDF</span>':'')+'<span class="ti">'+esc(r.title)+'</span></td><td>'+catBadges(x.cat)+'</td><td>'+esc(GROUP_NAME[r.group]||r.group)+'</td><td class="small">'+(oa?esc(r.access):(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">DOI</a> · ':'')+esc(r.access||""))+'</td></tr>';
   }).join("")+'</tbody>';
   $("libTable").querySelectorAll("tr[data-id]").forEach(function(tr){ tr.onclick=function(e){ if (e.target.tagName==="A") return; openEvidence(tr.dataset.id, null, null); }; });
+}
+/* ---------- custom FoM ---------- */
+var FOMV = {
+  R:{t:"전송률 (Mb/s)", k:"rate_bps", f:function(r){ var v=num(r.rate_bps); return v? v/1e6 : null; }},
+  Etx:{t:"TX pJ/b", k:"e_tx"}, Erx:{t:"RX pJ/b", k:"e_rx"}, Etrx:{t:"TRX·시스템 pJ/b", k:"e_trx"},
+  E:{t:"송수신 합 pJ/b (TRX, 없으면 TX+RX)", f:function(r){ var t=num(r.e_trx); if (t) return t; var a=num(r.e_tx), b=num(r.e_rx); return a&&b ? a+b : null; },
+     s:function(r){ return num(r.e_trx) ? r.e_trx_src : (r.e_tx_src+" + "+r.e_rx_src); }},
+  P:{t:"전력 (mW)", k:"power_uW", f:function(r){ var v=num(r.power_uW); return v? v/1000 : null; }},
+  A:{t:"면적 (mm²)", k:"area_mm2"}, N:{t:"공정 (nm)", k:"process_nm"}
+};
+var FOM_PRESETS = [
+  {n:"(예시) 면적 효율: 전송률 ÷ (에너지 × 면적)", f:"R / (E * A)", dir:1, why:"작은 칩이 장점인 연구라면 이런 FoM을 만들고 싶어집니다. 하지만 면적을 보고한 논문이 적어 비교 대상이 크게 줄어드는 것을 아래 경고에서 확인하세요."},
+  {n:"전력당 전송률: R ÷ P", f:"R / P", dir:1, why:"Mb/s per mW. 1/(pJ/b)와 같은 뜻이지만 전력 범위(TX만/시스템)가 논문마다 달라 표의 '전력' 범위를 꼭 같이 보세요."},
+  {n:"송수신 합 에너지: E", f:"E", dir:-1, why:"TX만 좋은 칩, RX만 좋은 칩이 서로 유리한 숫자만 내세우는 것을 막는 가장 단순한 FoM입니다."}
+];
+var FOM = null;   // {f, dir, fn, vars}
+function fomCompile(expr){
+  var e = String(expr||"").trim(); if (!e) return null;
+  if (!/^[A-Za-z0-9_.+\-*\/()^ ]+$/.test(e)) throw new Error("허용되지 않은 글자가 있습니다");
+  var vars = [];
+  var js = e.replace(/\^/g,"**").replace(/[A-Za-z_][A-Za-z0-9_]*/g, function(w){
+    if (FOMV[w]){ if (vars.indexOf(w)<0) vars.push(w); return 'v("'+w+'")'; }
+    if (/^(log10|sqrt|min|max|abs)$/.test(w)) return "Math."+w;
+    throw new Error("모르는 변수: "+w);
+  });
+  var fn = new Function("v", "return ("+js+");");
+  return { f:e, fn:fn, vars:vars };
+}
+function fomVal(r, name){ var d=FOMV[name]; return d.f ? d.f(r) : num(r[d.k]); }
+function fomSrc(r, name){ var d=FOMV[name]; return d.s ? d.s(r) : (r[srcKey(d.k)]||""); }
+function fomCalc(r){
+  if (!FOM) return null;
+  var miss = FOM.vars.filter(function(n){ return fomVal(r,n)==null; });
+  if (miss.length) return { miss:miss };
+  var x = FOM.fn(function(n){ return fomVal(r,n); });
+  return isFinite(x) ? { v:x, src:FOM.vars.map(function(n){ return n+": "+fomSrc(r,n); }).join(" · ") } : { miss:["계산 불가"] };
+}
+function fmtFoM(x){ var a=Math.abs(x); return a>=1e4||a<1e-3 ? x.toExponential(2) : (+x.toPrecision(3)).toString(); }
+function fomUI(){
+  $("fomVars").innerHTML = Object.keys(FOMV).map(function(k){ return '<code title="'+esc(FOMV[k].t)+'">'+k+'</code> '+esc(FOMV[k].t); }).join(" · ");
+  $("fomPreset").innerHTML = '<option value="">예시 FoM 고르기…</option>'+FOM_PRESETS.map(function(p,i){ return '<option value="'+i+'">'+esc(p.n)+'</option>'; }).join("");
+  $("fomPreset").onchange = function(){ var p=FOM_PRESETS[+this.value]; if (!p) return; $("fomExpr").value=p.f; $("fomDir").value=String(p.dir); $("fomWhy").textContent=p.why; applyFoM(); };
+  $("fomApply").onclick = function(){ $("fomWhy").textContent=""; applyFoM(); };
+  $("fomExpr").onkeydown = function(e){ if (e.key==="Enter") applyFoM(); };
+  $("fomDir").onchange = applyFoM;
+  $("fomClear").onclick = function(){ FOM=null; $("fomExpr").value=""; $("fomPreset").value=""; $("fomWhy").textContent=""; $("fomMsg").innerHTML=""; COLS = COLS.filter(function(c){ return c.k!=="fom"; }); if (S.sortKey==="fom"){ S.sortKey="year"; S.sortDir=-1; } drawTable(); };
+}
+function applyFoM(){
+  try { FOM = fomCompile($("fomExpr").value); } catch(e){ $("fomMsg").innerHTML='<span style="color:var(--bad,#c0392b)">'+esc(e.message)+'</span>'; return; }
+  if (!FOM){ $("fomClear").onclick(); return; }
+  FOM.dir = +$("fomDir").value;
+  COLS = COLS.filter(function(c){ return c.k!=="fom"; });
+  COLS.splice(1, 0, { k:"fom", t:"맞춤 FoM", fom:1, sort:function(r){ var c=fomCalc(r); return c && c.v!=null ? c.v : null; } });
+  S.sortKey = "fom"; S.sortDir = FOM.dir>0 ? -1 : 1;
+  drawTable(); fomWarn();
+}
+function fomWarn(){
+  var rows = S.rows.filter(function(r){ return !S.hiddenGroups[r.group]; });
+  var ok = rows.map(function(r){ return {r:r, c:fomCalc(r)}; }).filter(function(x){ return x.c && x.c.v!=null; });
+  ok.sort(function(a,b){ return (b.c.v-a.c.v)*FOM.dir; });
+  var w = [];
+  w.push('<b>'+ok.length+' / '+rows.length+'편</b>만 이 FoM을 계산할 수 있습니다'+(ok.length<rows.length*0.6?' → <b>비교 대상이 크게 줄었습니다.</b> 값을 보고하지 않은 논문이 빠져 1위가 쉬워집니다.':'.'));
+  if (ok.length){
+    var top = ok[0].r;
+    FOM.vars.forEach(function(n){
+      var d = FOMV[n], vals = ok.map(function(x){ return fomVal(x.r,n); });
+      var better = /^E|^P|^A/.test(n) ? function(a,b){ return a<b; } : n==="N" ? function(a,b){ return a<b; } : function(a,b){ return a>b; };
+      var rank = 1 + vals.filter(function(v){ return better(v, fomVal(top,n)); }).length;
+      if (rank > Math.ceil(ok.length/2)) w.push('1위 <b>'+esc(citeOf(top))+'</b>는 '+esc(d.t)+' 하나만 보면 '+ok.length+'편 중 '+rank+'위입니다. 이 FoM이 어떤 약점을 가리는지 적어 두세요.');
+    });
+    w.push('1위: <b>'+esc(citeOf(top))+'</b> ('+fmtFoM(ok[0].c.v)+')');
+  }
+  $("fomMsg").innerHTML = '<div class="callout warn" style="margin:8px 0">'+w.join('<br>')+'<br><span class="small">새 FoM은 내 칩을 돋보이게 만들기 쉽습니다. 학회 리뷰어는 단위가 면적·전력을 숨기는지, 한 논문만 유리한 정의인지 봅니다. 기존 논문에서 쓰인 FoM을 먼저 인용하세요 (Codex: <code>$wiki-fom</code>).</span></div>';
+}
+/* ---------- circuit finder ---------- */
+var CF = { key:"lna", q:"" }, THUMB = {};
+function drawCirc(){
+  var B = S.circ; if (!B.length) return;
+  $("nCirc").textContent = B.length;
+  $("cfBar").innerHTML = B.map(function(b){ var oa=b.items.filter(function(it){ return pdfURLof(rowById(it.id)); }).length; return '<span class="chip'+(CF.key===b.key&&!CF.q?'':' off')+'" data-k="'+b.key+'" role="button" tabindex="0"><b>'+esc(b.label)+'</b>&nbsp;<small>'+esc(b.ko)+' · '+b.items.length+'편'+(oa?' · PDF '+oa:'')+'</small></span>'; }).join("")
+    + '<input id="cfQ" type="search" placeholder="직접 입력: 예) rectifier, 공진, DFE" value="'+esc(CF.q)+'">';
+  $("cfBar").querySelectorAll("[data-k]").forEach(function(c){ c.onclick=function(){ CF.key=c.dataset.k; CF.q=""; drawCirc(); }; });
+  $("cfQ").oninput = function(){ CF.q=this.value; drawCircList(); $("cfBar").querySelectorAll("[data-k]").forEach(function(c){ c.classList.toggle("off", !!CF.q || c.dataset.k!==CF.key); }); };
+  drawCircList();
+}
+function drawCircList(){
+  var q = CF.q.trim().toLowerCase(), items = [];
+  S.circ.forEach(function(b){
+    var hitB = !q ? b.key===CF.key : (b.label+" "+b.ko+" "+b.desc).toLowerCase().indexOf(q)>=0;
+    b.items.forEach(function(it){
+      var r = rowById(it.id); if (!r) return;
+      if (hitB || (q && (it.caption+" "+citeOf(r)+" "+r.title).toLowerCase().indexOf(q)>=0)) items.push({b:b, it:it, r:r});
+    });
+  });
+  var b0 = S.circ.filter(function(b){ return b.key===CF.key; })[0];
+  var nOA = items.filter(function(x){ return pdfURLof(x.r); }).length;
+  $("cfLead").innerHTML = q ? '"'+esc(CF.q)+'" 검색: 그림 '+items.length+'개' : '<b>'+esc(b0.label)+' ('+esc(b0.ko)+')</b>: '+esc(b0.desc)+'. 50편 중 <b>'+items.length+'편</b>에서 이 회로가 그림으로 나옵니다 (공개 PDF '+nOA+'편).';
+  items.sort(function(a,c){ return (pdfURLof(c.r)?1:0)-(pdfURLof(a.r)?1:0) || (+c.r.year)-(+a.r.year); });
+  $("cfList").innerHTML = items.length ? items.map(function(x, i){
+    var oa = pdfURLof(x.r), it = x.it;
+    return '<div class="cf'+(oa?' oa':'')+'" data-i="'+i+'" role="button" tabindex="0"><div class="th'+(oa?'':' closed')+'" id="th'+i+'">'+(oa?'미리보기 여는 중…':'<span><b>구독 논문</b><br>그림은 싣지 않음<br>p.'+it.page+' · Fig. '+esc(it.fig)+'</span>')+'</div><div><span class="cite">'+esc(citeOf(x.r))+'</span>'+(oa?'<span class="pdfb">PDF</span>':'')
+      +(q?' <span class="small">· '+esc(x.b.label)+'</span>':'')+'<br><span class="fig">p.'+it.page+' · Fig. '+esc(it.fig)+'</span><div class="cap">“'+esc(it.caption)+'”</div><div class="go">'
+      +(oa ? '누르면 오른쪽에 원문 p.'+it.page+'이 열리고 캡션에 형광펜' : (x.r.doi?'<a href="https://doi.org/'+esc(x.r.doi)+'" target="_blank" rel="noopener">DOI: '+esc(x.r.doi)+'</a> · ':'')+'원문은 구독으로 확인')+'</div></div></div>';
+  }).join("") : '<p class="small">해당하는 그림이 없습니다.</p>';
+  $("cfList").querySelectorAll(".cf").forEach(function(el){
+    var x = items[+el.dataset.i];
+    el.onclick = function(e){ if (e.target.tagName==="A") return; openCirc(x); };
+    el.onkeydown = function(e){ if (e.key==="Enter") openCirc(x); };
+    if (pdfURLof(x.r)) thumb(pdfURLof(x.r), x.it.page, $("th"+el.dataset.i));
+  });
+}
+function openCirc(x){
+  openEvidence(x.r.id, x.it.page, null);
+  var url = pdfURLof(x.r);
+  if (url) showPDF(url, x.it.page, x.it.term || ("Fig. "+x.it.fig+"."), {circ:1});
+}
+async function thumb(url, page, box){
+  try {
+    var lib = await loadPDFJS();
+    THUMB[url] = THUMB[url] || lib.getDocument(url).promise;
+    var doc = await THUMB[url], pg = await doc.getPage(page), vp0 = pg.getViewport({scale:1}), vp = pg.getViewport({scale:2*130/vp0.width});
+    var cv = document.createElement("canvas"); cv.width=vp.width; cv.height=vp.height;
+    await pg.render({canvasContext:cv.getContext("2d"), viewport:vp}).promise;
+    box.innerHTML = ""; box.appendChild(cv);
+  } catch(e){ box.textContent = "p."+page; }
 }
 function setTab(t){
   document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===t); });
   document.querySelectorAll("[data-panel]").forEach(function(p){ p.hidden = p.dataset.panel!==t; });
+  if (t==="circ") drawCirc();
   if (t==="graph" && !$("graphFrame").src){ var u = S.demo ? "viewer.html?demo=hbc" : "viewer.html"; $("graphFrame").src = u; $("graphLink").href = u; }
 }
 document.querySelectorAll("#tabs button").forEach(function(b){ b.onclick = function(){ setTab(b.dataset.tab); }; });
@@ -715,6 +926,8 @@ function route(){
   if (m) openEvidence(decodeURIComponent(m[1]), m[2] ? +m[2] : null);
 }
 window.addEventListener("hashchange", route);
+fomUI();
+$("showCited").onchange = function(){ drawMap(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ drawLegends(); drawMap(); });
 
 /* ---------- own data ---------- */
@@ -745,6 +958,8 @@ async function loadDemo(){
     S.lib = lib; S.extra = {};
     lib.forEach(function(e){ e.facts = (e.nums||[]).map(function(n,i){ return {k:"f"+i, label:n.label, v:n.v, page:pageOf(n.src)||1, src:n.src}; }); S.extra[e.id] = e; });
     try { HL = await (await fetch(S.base+"highlights.json")).json(); } catch(e){ HL = {}; }
+    try { S.cited = await (await fetch(S.base+"cited.json", {cache:"no-cache"})).json(); } catch(e){ S.cited = []; }
+    try { S.circ = await (await fetch(S.base+"circuits.json", {cache:"no-cache"})).json(); $("nCirc").textContent = S.circ.length; } catch(e){ S.circ = []; }
     setRows(rows); loadQA(); drawStats(); drawList();
   } catch(e){
     $("gapBox").innerHTML = "예시 데이터를 불러오지 못했습니다. 인터넷 주소(https://…/priormap.html?demo=hbc)로 열었는지 확인하세요.";

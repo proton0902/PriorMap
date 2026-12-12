@@ -14,7 +14,7 @@
 2. 명령 없이 말로 요청해도 8장 "작업 종류" 표에서 맞는 스킬을 골라 같은 방식으로 따른다.
 3. 그 파일도 없으면 현재 작업 폴더가 위키 폴더(이 `AGENTS.md`가 있는 곳)가 맞는지 사용자에게 확인하고, `.agents/skills/` 안의 폴더 목록을 보여 준다.
 
-사용 가능한 명령: `$wiki-setup` `$wiki-ingest` `$wiki-query` `$wiki-compare` `$wiki-map` `$wiki-novelty` `$wiki-lint` `$wiki-eval` `$wiki-examples`
+사용 가능한 명령: `$wiki-setup` `$wiki-ingest` `$wiki-query` `$wiki-compare` `$wiki-map` `$wiki-fom` `$wiki-novelty` `$wiki-lint` `$wiki-eval` `$wiki-examples`
 
 ---
 
@@ -173,6 +173,7 @@ tags: [concept, 주제태그]
 | "위키 검진해줘" | 건강검진 | `$wiki-lint` |
 | "선행연구 비교표 만들어줘" | 비교표 | `$wiki-compare` |
 | "PriorMap 만들어줘", "FoM 지도 그려줘", "연구 빈칸 찾아줘" | 근거 달린 FoM 표와 지도 | `$wiki-map` |
+| "FoM 추천해줘", "내 칩이 돋보이는 지표는?" | 선례·경고가 달린 맞춤 FoM 제안 | `$wiki-fom` |
 | "이 아이디어 이미 누가 했어?" | 선행연구 중복 확인 | `$wiki-novelty` |
 | "정확도 테스트 돌려줘" | 정확도 검증 | `$wiki-eval` |
 | "예시 자료 받아줘", "벤치마크 논문 받아줘" | 예시 자료 내려받기 | `$wiki-examples` |

@@ -234,12 +234,12 @@ function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
-var FOLDER_LABEL = {
+var FOLDER_LABEL = { "p-map":"논문: 지도·비교표", "p-comm":"논문: 통신 (지도 밖)", "p-power":"논문: 전력 전달·수확", "p-channel":"논문: 채널·안전·보안",
   "":"기본 페이지", courses:"과목", lectures:"강의", chapters:"교재 장", concepts:"개념", problems:"문제 풀이",
   review:"복습", answers:"저장한 답변", papers:"논문", metrics:"지표", groups:"연구 그룹",
   questions:"열린 질문", ideas:"내 아이디어"
 };
-var FOLDER_ORDER = ["","courses","lectures","chapters","papers","concepts","metrics","groups","questions","ideas","problems","review","answers"];
+var FOLDER_ORDER = ["","courses","lectures","chapters","papers","p-map","p-comm","p-power","p-channel","concepts","metrics","groups","questions","ideas","problems","review","answers"];
 
 /* ---------- parsing ---------- */
 function parseFM(text){
@@ -489,7 +489,8 @@ var SLOT = { papers:1, concepts:2, metrics:3, groups:4, questions:5, answers:6, 
 var CSS = {};
 function isDark(){ var t=document.documentElement.getAttribute("data-theme"); return t ? t==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
 function readCSS(){ var s=getComputedStyle(document.documentElement); ["--text","--muted","--edge","--accent","--canvas","--surface"].forEach(function(k){ CSS[k]=s.getPropertyValue(k).trim(); }); }
-function colorOf(folder){ var s=SLOT[folder]; return s ? PAL[isDark()?"dark":"light"][s-1] : (isDark()?"#8d918e":"#9a968c"); }
+var CATCOL = { "p-map":["#a6192e","#f07d8c"], "p-comm":["#2f5d8a","#8fb8e3"], "p-power":["#2e7d3a","#7fd18b"], "p-channel":["#6b3fa0","#c9a6f0"] };
+function colorOf(folder){ if (CATCOL[folder]) return CATCOL[folder][isDark()?1:0]; var s=SLOT[folder]; return s ? PAL[isDark()?"dark":"light"][s-1] : (isDark()?"#8d918e":"#9a968c"); }
 function dotHTML(folder){ return '<i class="dot" style="background:'+colorOf(folder)+'"></i>'; }
 
 /* ---------- graph model ---------- */
@@ -500,7 +501,9 @@ function buildGraph(){
     if (k==="index" || k==="log") return;
     if (W.demo==="hbc" && f.folder==="answers") return;
     var y = parseInt(f.fm.year,10);
-    byId[k] = { id:k, title:f.title, folder:f.folder, year: y>1900 && y<2100 ? y : null, deg:0 };
+    var fdr = f.folder;
+    if (W.demo==="hbc" && fdr==="papers"){ var tg=String(f.fm.tags||""); fdr = /communication/.test(tg) ? "p-map" : /power/.test(tg) ? "p-power" : /channel/.test(tg) ? "p-channel" : "p-comm"; }
+    byId[k] = { id:k, title:f.title, folder:fdr, year: y>1900 && y<2100 ? y : null, deg:0 };
     nodes.push(byId[k]); adj[k] = new Set();
   });
   W.files.forEach(function(f,k){

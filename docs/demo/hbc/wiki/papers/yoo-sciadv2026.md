@@ -10,7 +10,7 @@ tags: [paper, power]
 ---
 # SkinECG: An orthogonal remote powering wearable skin-like sensor (Science Advances 2026)
 
-**Sci. Adv. 2026 (Yoo 그룹)** · **SkinECG: An orthogonal remote powering wearable skin-like sensor** · Science Advances 2026 · [doi:10.1126/sciadv.aec9803](https://doi.org/10.1126/sciadv.aec9803) · CC BY-NC 4.0 (원문은 출판사 OA 페이지) · 원문 PDF는 공개하지 않음(쪽수만 표시)
+**J. S. Y. Tan et al., Sci. Adv. 2026** · **SkinECG: An orthogonal remote powering wearable skin-like sensor** · Science Advances 2026 · [doi:10.1126/sciadv.aec9803](https://doi.org/10.1126/sciadv.aec9803) · CC BY-NC 4.0 (원문은 출판사 OA 페이지) · 원문 PDF는 공개하지 않음(쪽수만 표시)
 
 분류: 전력 전달·수확
 

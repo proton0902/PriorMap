@@ -1,0 +1,260 @@
+[
+ {
+  "key": "lna",
+  "label": "LNA",
+  "ko": "저잡음 증폭기",
+  "desc": "수신단 맨 앞에서 약한 몸 채널 신호를 키우는 증폭기",
+  "items": [
+   {
+    "id": "yoo-jssc2017b",
+    "page": 5,
+    "fig": "13",
+    "caption": "Proposed high input impedance reconfigurable gain LNA.",
+    "term": ""
+   },
+   {
+    "id": "yoo-jssc2017a",
+    "page": 7,
+    "fig": "12",
+    "caption": "Schematic of three-stage single to differential LNA.",
+    "term": ""
+   },
+   {
+    "id": "hjyoo-jssc2012",
+    "page": 6,
+    "fig": "7",
+    "caption": "Reconfigurable LNA.",
+    "term": ""
+   },
+   {
+    "id": "hjyoo-jssc2016",
+    "page": 4,
+    "fig": "11",
+    "caption": "LNA schematic.",
+    "term": ""
+   },
+   {
+    "id": "hjyoo-jssc2020",
+    "page": 4,
+    "fig": "8",
+    "caption": "Common source LNA and standard mixer circuit.",
+    "term": ""
+   },
+   {
+    "id": "je-jssc2026",
+    "page": 7,
+    "fig": "10",
+    "caption": "Simulated frequency response. (a) LNA and CMI rejection amplifier response …",
+    "term": ""
+   }
+  ]
+ },
+ {
+  "key": "integ",
+  "label": "Integrating RX",
+  "ko": "적분형 수신기",
+  "desc": "비트 시간 동안 신호를 적분해 잡음·간섭을 줄이는 수신 프런트엔드",
+  "items": [
+   {
+    "id": "sen-ojsscs2026",
+    "page": 6,
+    "fig": "7",
+    "caption": "(a) Improved integrating amplifier architecture, (b) benefits of nMOS cross-coupled and cascoded integrating amplifier …",
+    "term": "FIGURE 7. (a) Improved integrating"
+   },
+   {
+    "id": "sen-jssc2019",
+    "page": 7,
+    "fig": "7",
+    "caption": "(a) Circuit level implementation of the mixed-signal integrator with NMOS input stage …",
+    "term": ""
+   },
+   {
+    "id": "sen-jssc2021",
+    "page": 8,
+    "fig": "13",
+    "caption": "(a) Circuit diagram of the resettable integrator with a tunable tail current source …",
+    "term": ""
+   },
+   {
+    "id": "sen-isscc2022",
+    "page": 2,
+    "fig": "16.6.2",
+    "caption": "System-level block diagram of the adiabatic EQS-HBC IC (4 pJ/b integrating Rx, p.1)",
+    "term": ""
+   }
+  ]
+ },
+ {
+  "key": "cdr",
+  "label": "CDR",
+  "ko": "클록·데이터 복원",
+  "desc": "받은 데이터에서 샘플링 클록 위상을 맞추는 회로",
+  "items": [
+   {
+    "id": "sen-ojsscs2026",
+    "page": 8,
+    "fig": "10",
+    "caption": "Implemented CDR Architecture",
+    "term": "FIGURE 10. Implemented CDR"
+   },
+   {
+    "id": "bkim-esscirc2022",
+    "page": 1,
+    "fig": "1",
+    "caption": "An overall block diagram of the proposed HBC transceiver (variable-interval 3× oversampling CDR)",
+    "term": ""
+   },
+   {
+    "id": "bae-jssc2022",
+    "page": 6,
+    "fig": "10",
+    "caption": "Block diagram of the BC data RX for clock and data recovery.",
+    "term": ""
+   },
+   {
+    "id": "sen-jssc2019",
+    "page": 8,
+    "fig": "9",
+    "caption": "Truth table of MM baud rate CDR for an integrating front end.",
+    "term": ""
+   },
+   {
+    "id": "je-tmtt2014b",
+    "page": 6,
+    "fig": "7",
+    "caption": "Experimental setup for BCC receiver IC including proposed CDR circuit …",
+    "term": ""
+   }
+  ]
+ },
+ {
+  "key": "eq",
+  "label": "Equalizer · DFE",
+  "ko": "등화기",
+  "desc": "몸 채널의 대역 제한·움직임으로 생긴 심볼 간 간섭을 보정",
+  "items": [
+   {
+    "id": "bkim-esscirc2022",
+    "page": 2,
+    "fig": "2",
+    "caption": "A schematic diagram of the RX DFE datapath.",
+    "term": ""
+   },
+   {
+    "id": "jzhao-jssc2025",
+    "page": 6,
+    "fig": "10",
+    "caption": "Proposed ZGTE (equalizer) design. (a) Circuit implementation …",
+    "term": ""
+   },
+   {
+    "id": "je-isscc2014",
+    "page": 2,
+    "fig": "30.7.3",
+    "caption": "RX structure and schematics of the equalizer and CRC circuits.",
+    "term": ""
+   }
+  ]
+ },
+ {
+  "key": "rect",
+  "label": "Rectifier",
+  "ko": "정류기",
+  "desc": "몸으로 받은 교류 전력을 직류로 바꾸는 전력 수신 회로",
+  "items": [
+   {
+    "id": "yoo-tbiocas2020",
+    "page": 5,
+    "fig": "10",
+    "caption": "Bulk Adaptation Rectifier (BAR) operating principle.",
+    "term": "Fig. 10. Bulk Adaptation"
+   },
+   {
+    "id": "yoo-ojsscs2025",
+    "page": 4,
+    "fig": "5",
+    "caption": "Proposed SA-FBR and the principle of self-adaptive operation …",
+    "term": "FIGURE 5. Proposed SA-FBR"
+   },
+   {
+    "id": "bae-jssc2022",
+    "page": 6,
+    "fig": "8",
+    "caption": "(a) Block diagram of the BC power RX. (b) Schematic of the six-stage rectifier …",
+    "term": ""
+   },
+   {
+    "id": "bae-asscc2021",
+    "page": 2,
+    "fig": "2",
+    "caption": "Block diagram of wireless power receive and schematic of multi-source step-up rectifier",
+    "term": ""
+   },
+   {
+    "id": "sen-jssc2022",
+    "page": 7,
+    "fig": "12",
+    "caption": "Energy harvester showing a N-stage rectifier, OFF-chip capacitor, and reference generator …",
+    "term": ""
+   },
+   {
+    "id": "yoo-jssc2014",
+    "page": 4,
+    "fig": "9",
+    "caption": "Schematic of auto-commutative rectifier (ACR).",
+    "term": ""
+   },
+   {
+    "id": "hjyoo-jssc2010",
+    "page": 5,
+    "fig": "9",
+    "caption": "Adaptive Threshold Rectifier (ATR): (a) OFF and (b) ON.",
+    "term": ""
+   }
+  ]
+ },
+ {
+  "key": "res",
+  "label": "Resonant TX · LC",
+  "ko": "공진 구동·인덕터",
+  "desc": "인덕터로 몸·전극 정전용량을 공진시켜 구동 에너지를 줄이는 방식",
+  "items": [
+   {
+    "id": "saligane-cicc2026",
+    "page": 2,
+    "fig": "4",
+    "caption": "Proposed Resonant TX Circuit",
+    "term": ""
+   },
+   {
+    "id": "sen-ncomeng2025",
+    "page": 8,
+    "fig": "5",
+    "caption": "Human body as a energy-efficient high-speed communication channel in body-resonance (BR) …",
+    "term": "Fig. 5 | Human body as a"
+   },
+   {
+    "id": "sen-jssc2022",
+    "page": 4,
+    "fig": "4",
+    "caption": "Comparative study between EQS, EQS series resonant, and EQS parallel resonant HBC …",
+    "term": ""
+   },
+   {
+    "id": "je-sscl2023",
+    "page": 2,
+    "fig": "2",
+    "caption": "(a) Simplified path model of the IBPT system with resonant inductors LTX and LRX …",
+    "term": ""
+   },
+   {
+    "id": "sen-tbe2025a",
+    "page": 10,
+    "fig": "10",
+    "caption": "(a) Series resonance configuration for both TX and RX …",
+    "term": ""
+   }
+  ]
+ }
+]
