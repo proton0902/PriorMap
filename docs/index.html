@@ -548,6 +548,7 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
   function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   if (load("llmwiki-ed")) state.ed = load("llmwiki-ed");
+  var qEd = /[?&]ed=(research|study)\b/.exec(location.search); if (qEd){ state.ed = qEd[1]; store("llmwiki-ed", state.ed); }
 
   var ED = {
     study:{label:"학습용", dir:"Study-Wiki", folder:"editions/study",

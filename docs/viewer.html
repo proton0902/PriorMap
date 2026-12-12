@@ -156,6 +156,7 @@ mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
   #demoFlag,#themeBtn{display:none}
   .btn.small{padding:5px 8px}
   .searchbox{min-width:0}
+  .ov-tools{top:auto;bottom:120px}
 }
 @media (max-width:900px){
   .pagewrap{grid-template-columns:1fr}
@@ -164,7 +165,6 @@ mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
   header.top .bar{gap:6px;padding:0 10px}
   .searchbox{width:auto;flex:1}
   .panel{top:auto;height:55%;left:8px;right:8px;bottom:8px;width:auto}
-  .ov-tools{top:auto;bottom:64px}
 }
 </style>
 </head>
@@ -194,10 +194,9 @@ mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
     <button class="btn primary" id="openBtn" type="button">위키 폴더 열기</button>
     <button class="btn" id="resumeBtn" type="button" hidden></button>
     <button class="btn" id="demoHBtn" type="button">예시 보기: 논문 50편 (PriorMap)</button>
-    <button class="btn" id="demoRBtn" type="button">다른 분야 예시: AI 논문 24편</button>
     <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
   </div>
-  <p class="hint">설치할 때 만든 폴더(예: <code>LLM-Wiki</code>, <code>Study-Wiki</code>)를 고르세요. 학습용 예시는 <a href="#" id="demoBtn">여기</a>에 있습니다.</p>
+  <p class="hint">설치할 때 만든 폴더(예: <code>LLM-Wiki</code>, <code>Study-Wiki</code>)를 고르세요.<a href="#" id="demoBtn" hidden></a></p>
   <div id="loadErr"></div>
   <div class="trust"><span>파일은 PC 밖으로 나가지 않습니다</span><span>읽기 전용</span><span><code>wiki/</code> 폴더의 마크다운만 읽습니다</span></div>
   <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: HBC 논문 50편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
@@ -766,6 +765,7 @@ function showApp(){
   dropPreview();
   $("landing").hidden = true;
   ["searchBox","closeBtn","graphBtn"].forEach(function(id){ $(id).hidden = false; });
+  if (W.demo==="hbc") $("closeBtn").hidden = true;
   $("indexBtn").hidden = !W.files.has("index");
   $("reloadBtn").hidden = !W.handle;
   $("demoFlag").hidden = !W.demo;
@@ -835,7 +835,7 @@ async function openPicker(){
 /* ---------- events ---------- */
 $("openBtn").addEventListener("click", openPicker);
 $("demoBtn").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null,"","?demo#/"); loadDemo(); });
-$("demoRBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=research#/"); loadDemoResearch(); });
+
 $("demoHBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=hbc#/"); loadDemoHBC(); });
 $("dirInput").addEventListener("change", async function(){ try{ W.handle=null; await loadFromInput(this.files); } catch(e){ showErr(e); } this.value=""; });
 $("reloadBtn").addEventListener("click", async function(){ if (!W.handle) return; var h = location.hash; try{ await loadFromHandle(W.handle); location.hash = h; route(); }catch(e){ alert("다시 읽지 못했습니다: "+(e&&e.message||e)); } });
