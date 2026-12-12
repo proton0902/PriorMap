@@ -5,7 +5,7 @@ ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고
 > **OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 최신 아이디어 [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)를, 학교 ChatGPT Edu 계정만 있으면 누구나 설치 한 번으로 쓸 수 있게 만든 키트입니다.**
 
 **👉 클릭해서 보는 안내 사이트: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/** (설치 명령 복사, 설치 후 할 일, 예시 대화, FAQ)
-**👉 PriorMap 선행연구 지도: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc** (HBC 회로 논문 23편의 근거 달린 비교표·Pareto 지도·원문 쪽 나란히 보기, `$wiki-map`으로 내 논문에도 적용)
+**👉 PriorMap 선행연구 지도: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc** (HBC 관련 논문 50편(지도 22편)의 근거 달린 비교표·Pareto 지도·원문 쪽 나란히 보기, `$wiki-map`으로 내 논문에도 적용)
 **👉 내 위키를 브라우저에서 보기: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html** (폴더를 고르면 페이지 연결이 지식 그래프로 펼쳐짐, 파일은 PC 밖으로 나가지 않음 · [예시: AI 논문 24편 위키](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html?demo=research))
 
 ## 그냥 ChatGPT 채팅과 무엇이 다른가

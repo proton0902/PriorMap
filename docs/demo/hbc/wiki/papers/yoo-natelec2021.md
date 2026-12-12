@@ -6,11 +6,13 @@ venue: Nature Electronics
 doi: 10.1038/s41928-021-00592-y
 access: 구독
 group: "[[groups/yoo]]"
-tags: [paper, powering]
+tags: [paper, power]
 ---
 # Body-coupled power transmission and energy harvesting (Nature Electronics 2021)
 
-**Body-coupled power transmission and energy harvesting** · Nature Electronics 2021 · [doi:10.1038/s41928-021-00592-y](https://doi.org/10.1038/s41928-021-00592-y) · 구독 · 원문 PDF는 공개하지 않음(쪽수만 표시)
+**J. Li et al., Nat. Electron. 2021** · **Body-coupled power transmission and energy harvesting** · Nature Electronics 2021 · [doi:10.1038/s41928-021-00592-y](https://doi.org/10.1038/s41928-021-00592-y) · 구독 · 원문 PDF는 공개하지 않음(쪽수만 표시)
+
+분류: 전력 전달·수확
 
 **한 줄 요약**: 몸을 통한 전력 전달이 몸 그림자 상황에서 원거리 RF보다 경로 손실이 30–70 dB 낮음을 전신 측정으로 보였다 (p.1).
 

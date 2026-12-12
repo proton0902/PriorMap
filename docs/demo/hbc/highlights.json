@@ -1,18 +1,35 @@
 {
-  "_doc": "PDF를 열 때 형광펜을 칠할 글자. 키는 논문 id → 지표 이름. 그림 안 숫자처럼 글자로 없는 값은 그림 캡션을 칠한다.",
-  "yoo-jssc2024": {
-    "process_nm": "40-nm 1P8M standard",
-    "rate_bps": "100 kb/s",
-    "e_tx": "Fig. 14.",
-    "power_uW": "Fig. 14.",
-    "carrier": "(1 MHz)",
-    "modulation": "OOK data"
-  },
-  "yoo-ojsscs2025": {
-    "f0": "0.5 nJ/conversion",
-    "f1": "widest measurement range",
-    "f2": "97.3%",
-    "f3": "by 1000",
-    "f4": "in 0.18"
-  }
+ "_doc": "PDF를 열 때 형광펜을 칠할 글자. 키는 논문 id → 지표 이름. 그림 안 숫자처럼 글자로 없는 값은 그림 캡션을 칠한다.",
+ "yoo-jssc2024": {
+  "process_nm": "40-nm 1P8M standard",
+  "rate_bps": "100 kb/s",
+  "e_tx": "Fig. 14.",
+  "power_uW": "Fig. 14.",
+  "carrier": "(1 MHz)",
+  "modulation": "OOK data"
+ },
+ "sen-ojsscs2026": {
+  "process_nm": "65nm CMOS technology",
+  "rate_bps": "data rate of 50 Mbps",
+  "e_rx": "4.5 pJ/b with clock generation",
+  "carrier": "body-resonance",
+  "area_mm2": "0.04mm"
+ },
+ "yoo-ojsscs2025": {
+  "f0": "0.5 nJ/conversion",
+  "f1": "widest measurement range",
+  "f2": "97.3%",
+  "f3": "by 1000",
+  "f4": "in 0.18"
+ },
+ "yoo-tbiocas2020": {
+  "f0": "recover up to 100",
+  "f1": "and 2.5",
+  "f2": "40 nm 1P8M CMOS"
+ },
+ "sen-ojsscs2026b": {
+  "f0": "sub-10",
+  "f1": "within 80 ms",
+  "f2": "Implemented in 65 nm CMOS"
+ }
 }

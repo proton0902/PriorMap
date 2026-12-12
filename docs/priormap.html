@@ -8,20 +8,20 @@
 <meta name="description" content="회로 논문 비교표와 Pareto 지도의 모든 칸을 원문 PDF의 해당 쪽과 나란히 보여 주는 선행연구 지도">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
-  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1d1c1a; --muted:#625f58;
-  --line:#dcd8cd; --accent:#2f5d50; --accent-soft:#dde9e4; --accent-text:#ffffff;
+  --bg:#f4f4f4; --surface:#ffffff; --surface-2:#ececec; --text:#1a1a1a; --muted:#595959;
+  --line:#d6d6d6; --accent:#a6192e; --accent-soft:#f6e3e6; --accent-text:#ffffff; --ink:#262626; --ink-text:#ffffff; --band:#a6192e;
   --warn:#8a5a00; --warn-soft:#fbefd6; --info:#2f5d8a; --info-soft:#e1ebf5;
   --grid:#e8e5dc; --axis:#9a968c; --iso:#c9c4b6; --gap:#2f5d8a; --hl:#e0a800; --hl-soft:#fff3c4;
 }
 @media (prefers-color-scheme: dark){
   :root{
     color-scheme:dark;
-    --bg:#151716; --surface:#1d201f; --surface-2:#262a28; --text:#ebeae6; --muted:#a6a39b;
-    --line:#343835; --accent:#7fbfa9; --accent-soft:#233531; --accent-text:#0f1412;
+    --bg:#121212; --surface:#1c1c1c; --surface-2:#262626; --text:#ececec; --muted:#a8a8a8;
+    --line:#363636; --accent:#f07a8c; --accent-soft:#3a1c22; --accent-text:#1a0a0d; --ink:#0b0b0b; --ink-text:#ffffff; --band:#8c1426;
     --warn:#f0c063; --warn-soft:#3a2f17; --info:#8fb8e3; --info-soft:#1e2a37;
     --grid:#2a2e2c; --axis:#7a7d78; --iso:#4a4f4b; --gap:#8fb8e3; --hl:#f2c94c; --hl-soft:#3b3417;
   }
@@ -29,27 +29,73 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "Open Sans","Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 a{color:var(--accent)}
 code{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--surface-2);padding:1px 5px;border-radius:5px}
 button,input,select{font:inherit;color:inherit}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;font-size:14px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:0;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;font-size:14px;white-space:nowrap}
 .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .btn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px}
-.brand{font-weight:700;font-size:17px;text-decoration:none;color:var(--text);white-space:nowrap}
-.brand span{color:var(--muted);font-weight:400;font-size:14px;margin-left:6px}
+header{position:sticky;top:0;z-index:20;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.util{background:#000;color:#fff;font-size:12.5px;display:flex;gap:14px;align-items:center;padding:5px 24px}
+.util a{color:#fff;text-decoration:none;font-weight:600}
+.util a:hover{text-decoration:underline}
+.util .sep{opacity:.5}
+.bar{display:flex;align-items:center;gap:14px;height:62px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);white-space:nowrap}
+.brand .mark{width:34px;height:34px;border:3px solid var(--accent);display:grid;place-items:center;font:700 13px/1 "Open Sans",sans-serif;color:var(--accent)}
+.brand b{font:700 21px/1.1 "Open Sans",sans-serif;color:var(--accent);letter-spacing:-.01em;display:block}
+.brand small{display:block;font-size:12.5px;color:var(--muted)}
 .spacer{flex:1}
-.flag{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:500;white-space:nowrap}
-nav.tabs{display:flex;gap:4px;padding:0 16px 8px;overflow-x:auto}
-nav.tabs button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500;white-space:nowrap}
-nav.tabs button.on{background:var(--accent-soft);color:var(--accent)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,42%);gap:0;height:calc(100% - 98px)}
+.flag{font-size:12px;padding:3px 10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text);font-weight:600;white-space:nowrap}
+nav.tabs{display:flex;gap:0;background:var(--band);padding:0 16px;overflow-x:auto}
+nav.tabs button{border:0;background:none;padding:13px 20px 11px;cursor:pointer;color:#fff;font:600 15.5px/1.2 "Open Sans","Noto Sans KR",sans-serif;white-space:nowrap;border-bottom:4px solid transparent;display:flex;align-items:center;gap:8px}
+nav.tabs button:hover{background:rgba(0,0,0,.14)}
+nav.tabs button.on{background:var(--surface);color:var(--accent);border-bottom-color:var(--surface)}
+nav.tabs button .n{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:1px 7px;border-radius:99px}
+nav.tabs button.on .n{background:var(--accent-soft)}
+nav.tabs .hint{color:#fff;opacity:.9;font-size:12.5px;align-self:center;margin-left:auto;padding-left:16px;white-space:nowrap}
+.hero{background:var(--ink);color:var(--ink-text);margin:-18px -20px 14px;padding:18px 24px 16px;background-image:linear-gradient(135deg,rgba(255,255,255,.04) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.04) 50%,rgba(255,255,255,.04) 75%,transparent 75%);background-size:28px 28px}
+.hero .kicker{color:#f2a0ac;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{color:#fff;font:700 25px/1.3 "Open Sans","Noto Sans KR",sans-serif;margin:6px 0 8px}
+.hero p{margin:0;max-width:760px;color:#e6e6e6}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:16px}
+.stats div{border-left:3px solid var(--accent);padding:2px 18px 2px 12px;margin-right:8px}
+.stats b{display:block;font:700 24px/1.1 "Open Sans",sans-serif;color:#fff}
+.stats span{font-size:12.5px;color:#cfcfcf}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 14px}
+.term{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);padding:8px 12px;font-size:13px;line-height:1.5}
+.term b{display:block;font-size:15px;margin-bottom:2px}
+.term b span{color:var(--muted);font-weight:500;font-size:12.5px;margin-left:4px}
+.scopeBar{background:var(--surface);border:2px solid var(--accent);padding:12px 14px;margin:0 0 12px}
+.scopeBar .h{font-weight:700;font-size:15px;margin-bottom:2px}
+.scopeBar .h .step{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--band);color:#fff;font-size:12.5px;margin-right:6px}
+.scopeBar p{margin:2px 0 10px;font-size:13.5px;color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg .chip{border-radius:0;padding:7px 14px;font-size:14.5px;font-weight:600;border:2px solid var(--line)}
+.seg .chip:not(.off){border-color:var(--text);background:var(--surface-2)}
+.seg .chip small{font-weight:400;color:var(--muted);margin-left:2px}
+.goal{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin:0 0 10px}
+.goal .step{display:inline-grid;place-items:center;width:22px;height:22px;background:var(--band);color:#fff;font-size:12.5px;margin-right:2px}
+.goal input{width:72px;padding:4px 6px;border:1px solid var(--line);background:var(--surface)}
+#gapBox{border-left-width:6px;font-size:14.5px}
+#gapBox .big{font-size:17px;font-weight:700;display:block;margin-bottom:2px}
+.lib{width:100%;border-collapse:collapse;background:var(--surface);font-size:13.5px;border:1px solid var(--line)}
+.lib th,.lib td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.lib th{background:var(--surface-2);font-weight:600;white-space:nowrap}
+.lib td:nth-child(3){min-width:110px}
+.lib td:nth-child(4){min-width:120px}
+.lib tr{cursor:pointer}
+.lib tr:hover td{background:var(--accent-soft)}
+.lib td .cite{font-weight:700}
+.lib td .ti{display:block;color:var(--muted);font-size:12.5px}
+.cat{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border:1px solid var(--line);white-space:nowrap}
+.cat.map{border-color:var(--accent);color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,42%);gap:0;height:calc(100% - 140px)}
 #left{overflow:auto;padding:18px 20px 40px}
 #right{border-left:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;min-height:0}
 @media (max-width:980px){ main{grid-template-columns:1fr;height:auto} #right{border-left:0;border-top:1px solid var(--line);min-height:80vh} }
-h1{font-size:26px;line-height:1.35;margin:8px 0 10px}
+h1{font:700 25px/1.35 "Open Sans","Noto Sans KR",sans-serif;margin:8px 0 10px}
 h2{font-size:18px;margin:22px 0 8px}
 .lead{color:var(--muted);max-width:720px}
 .controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 10px;font-size:14px}
@@ -59,14 +105,14 @@ h2{font-size:18px;margin:22px 0 8px}
 .chip.off{opacity:.45}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
-#mapWrap{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
+#mapWrap{position:relative;background:var(--surface);border:1px solid var(--line);padding:6px}
 #map{width:100%;height:auto;display:block}
 #map text{fill:var(--muted);font-size:11px}
 #map .lbl{fill:var(--text);font-size:10.5px;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
 #map .lbl.sel{font-weight:700;font-size:12px}
 #map .pt{cursor:pointer}
 #tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.12);max-width:300px;z-index:5}
-.callout{border:1px solid var(--line);border-left:4px solid var(--gap);background:var(--info-soft);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.callout{border:1px solid var(--line);border-left:4px solid var(--gap);background:var(--info-soft);border-radius:0;padding:10px 14px;margin:12px 0;font-size:14px}
 .callout.warn{border-left-color:var(--warn);background:var(--warn-soft)}
 table.fom{border-collapse:separate;border-spacing:0;width:100%;min-width:1320px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 table.fom th,table.fom td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -137,18 +183,20 @@ table.fom td .cite{font-weight:700}
 </head>
 <body>
 <header>
+  <div class="util"><a href="./">LLM Wiki Kit</a><span class="sep">|</span><a href="./viewer.html?demo=hbc">위키 뷰어</a><span class="sep">|</span><a href="https://github.com/proton0902/llm-wiki-kit-ChatGPT-Edu" target="_blank" rel="noopener">GitHub</a><span class="spacer"></span><span>회로 선행연구 조사를 근거 쪽까지</span></div>
   <div class="bar">
-    <a class="brand" href="./priormap.html">PriorMap<span>선행연구 지도</span></a>
-    <span class="flag" id="flag" hidden></span>
+    <a class="brand" href="./priormap.html?demo=hbc"><span class="mark">PM</span><span><b>PriorMap</b><small>선행연구 지도 · Prior-Art Map for Circuit Papers</small></span></a>
     <span class="spacer"></span>
-    <a class="btn" href="./">LLM Wiki Kit</a>
+    <span class="flag" id="flag" hidden></span>
   </div>
-  <nav class="tabs" id="tabs">
-    <button data-tab="map" class="on">Pareto 지도</button>
-    <button data-tab="table">비교표</button>
+  <nav class="tabs" id="tabs" aria-label="보기 선택">
+    <button data-tab="map" class="on">Pareto 지도 · Research Gap</button>
+    <button data-tab="table">근거 비교표 <span class="n" id="nTable"></span></button>
+    <button data-tab="list">전체 논문 목록 <span class="n" id="nAll"></span></button>
     <button data-tab="graph">지식 그래프</button>
-    <button data-tab="qa">질의응답</button>
+    <button data-tab="qa">질의응답 예시</button>
     <button data-tab="own">내 위키로 쓰기</button>
+    <span class="hint">▲ 탭을 눌러 보기를 바꾸세요</span>
   </nav>
 </header>
 
@@ -156,20 +204,42 @@ table.fom td .cite{font-weight:700}
   <section id="left">
     <!-- MAP -->
     <div data-panel="map">
-      <h1 id="title">이 논문들 중에서 아직 아무도 닿지 않은 곳은 어디인가</h1>
-      <p class="lead" id="lead">점 하나가 논문 하나입니다. 점을 누르면 오른쪽에 그 수치가 적힌 원문 쪽이 열립니다. 대각선은 같은 전력선이고, 점선 상자는 내가 겨냥하는 목표 영역입니다.</p>
-      <div class="controls">
-        <span>에너지 범위</span>
-        <span class="chip" data-scope="tx"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg>TX</span>
-        <span class="chip off" data-scope="rx"><svg width="12" height="12"><rect x="1" y="1" width="10" height="10" fill="currentColor"/></svg>RX</span>
-        <span class="chip off" data-scope="trx"><svg width="12" height="12"><path d="M6 1 L11 11 L1 11 Z" fill="currentColor"/></svg>TRX·시스템</span>
-        <label>목표: 전송률 ≥ <input type="number" id="gapR" value="30" min="0.001" step="any"> Mb/s</label>
-        <label>에너지 ≤ <input type="number" id="gapE" value="10" min="0.01" step="any"> pJ/b</label>
+      <div class="hero">
+        <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
+        <h1 id="title">Pareto Frontier와 Research Gap: 이 논문들 중에서 아직 비어 있는 설계 영역</h1>
+        <p id="lead">점 하나가 논문 하나입니다. 모든 점과 숫자는 원문 쪽 번호와 이어져 있어, 누르면 오른쪽에 그 근거가 열립니다.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="terms">
+        <div class="term"><b>Pareto frontier <span>파레토 경계</span></b>지금까지 보고된 설계 중 "같은 전송률 이상에서 에너지가 가장 낮은" 점을 이은 실선입니다. 이 선보다 아래·오른쪽은 이 논문들 중 아무도 보고하지 않은 영역입니다.</div>
+        <div class="term"><b>Research gap <span>연구 빈칸</span></b>내가 겨냥하는 목표(점선 상자) 안에 이 논문들 중 한 편도 없으면 빈칸 후보입니다. 지도에 없는 논문이 있을 수 있고 '보고 안 함'과 '못 함'은 다르니, 경계 근처 원문을 꼭 확인하세요.</div>
+        <div class="term"><b>등전력선 <span>Iso-power line</span></b>대각 점선은 전력이 같은 선입니다 (전력 = pJ/b × 전송률). 같은 선 위의 두 설계는 전력이 같고, 전송률과 비트당 에너지를 맞바꾼 것입니다.</div>
+      </div>
+      <div class="callout" id="gapBox"></div>
+      <div class="callout warn" id="scopeBox" hidden></div>
+      <div class="scopeBar">
+        <div class="h"><span class="step">1</span>에너지 범위 고르기: 무엇을 센 pJ/b인가</div>
+        <p>논문마다 pJ/b를 센 범위가 다릅니다. PriorMap은 이를 <b>섞지 않고 나눠서</b> 그립니다. 같은 범위끼리만 비교하세요. 여러 개를 켜면 모양(●■▲)으로 구분됩니다.</p>
+        <div class="seg">
+          <span class="chip" data-scope="tx" role="button" tabindex="0"><svg width="13" height="13"><circle cx="6.5" cy="6.5" r="5.5" fill="currentColor"/></svg>TX <small>(송신기만)</small></span>
+          <span class="chip off" data-scope="rx" role="button" tabindex="0"><svg width="13" height="13"><rect x="1" y="1" width="11" height="11" fill="currentColor"/></svg>RX <small>(수신기만)</small></span>
+          <span class="chip off" data-scope="trx" role="button" tabindex="0"><svg width="13" height="13"><path d="M6.5 1 L12 12 L1 12 Z" fill="currentColor"/></svg>TRX·시스템 <small>(송수신 전체·시스템 전체)</small></span>
+        </div>
+      </div>
+      <div class="goal"><span><span class="step">2</span><b>목표 영역 (점선 상자)</b></span>
+        <label>전송률 ≥ <input type="number" id="gapR" value="30" min="0.001" step="any"> Mb/s</label>
+        <label>비트당 에너지 ≤ <input type="number" id="gapE" value="10" min="0.01" step="any"> pJ/b</label>
       </div>
       <div class="legend" id="legend"></div>
       <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto 지도"></svg><div id="tip" hidden></div></div>
-      <div class="callout" id="gapBox"></div>
-      <div class="callout warn" id="scopeBox" hidden></div>
+    </div>
+
+    <!-- LIST -->
+    <div data-panel="list" hidden>
+      <h1>전체 논문 목록</h1>
+      <p class="lead" id="listLead"></p>
+      <div class="controls" id="catFilter"></div>
+      <table class="lib" id="libTable"></table>
     </div>
 
     <!-- TABLE -->
@@ -190,9 +260,9 @@ table.fom td .cite{font-weight:700}
 
     <!-- QA -->
     <div data-panel="qa" hidden>
-      <h1>예시: 20편을 가로지르는 조사형 질문</h1>
+      <h1>예시: 22편을 가로지르는 조사형 질문</h1>
       <p class="lead">Codex에게 <code>$wiki-query</code>로 물어 위키에 저장된 답입니다. 초록색 쪽 번호를 누르면 오른쪽에 원문이 열립니다.</p>
-      <div class="qaNote"><b>예시 질의응답입니다.</b> 아래 4개는 이 데모 위키(회로 논문 20편)에 실제로 물어 저장한 답의 예시입니다. 일부러 <b>여러 논문을 한꺼번에 뒤져야 하는 조사형 질문</b>을 골랐습니다. 일반 채팅에 PDF를 그대로 넣으면 토큰을 많이 쓰거나, 범위(TX·RX·시스템)를 섞은 숫자를 지어내기 쉬운 질문입니다. 쪽 번호를 눌러 직접 확인해 보세요.</div>
+      <div class="qaNote"><b>예시 질의응답입니다.</b> 아래 4개는 이 데모 위키(지도에 오른 통신 회로 논문 22편)에 실제로 물어 저장한 답의 예시입니다. 일부러 <b>여러 논문을 한꺼번에 뒤져야 하는 조사형 질문</b>을 골랐습니다. 일반 채팅에 PDF를 그대로 넣으면 토큰을 많이 쓰거나, 범위(TX·RX·시스템)를 섞은 숫자를 지어내기 쉬운 질문입니다. 쪽 번호를 눌러 직접 확인해 보세요.</div>
       <div id="qaList"></div>
     </div>
 
@@ -288,7 +358,8 @@ function drawLegends(){
   });
 }
 document.querySelectorAll("[data-scope]").forEach(function(c){
-  c.onclick = function(){ var k=c.dataset.scope; S.scopes[k]=!S.scopes[k]; c.classList.toggle("off", !S.scopes[k]); drawMap(); };
+  c.onclick = function(){ var k=c.dataset.scope; S.scopes[k]=!S.scopes[k]; c.classList.toggle("off", !S.scopes[k]); c.setAttribute("aria-pressed", S.scopes[k]); drawMap(); };
+  c.onkeydown = function(e){ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); c.onclick(); } };
 });
 ["gapR","gapE"].forEach(function(id){ $(id).addEventListener("input", drawMap); });
 
@@ -299,6 +370,8 @@ function sy(v){ return VH-M.b - (Math.log10(v)-Math.log10(Y0))/(Math.log10(Y1)-M
 function fmtRate(b){ return b>=1e6 ? (+(b/1e6).toPrecision(3))+" Mb/s" : b>=1e3 ? (+(b/1e3).toPrecision(3))+" kb/s" : b+" b/s"; }
 function fmtPow(uW){ return uW>=1000 ? (+(uW/1000).toPrecision(3))+" mW" : uW>=1 ? (+uW.toPrecision(3))+" µW" : (+(uW*1000).toPrecision(3))+" nW"; }
 var SCOPE_LABEL = { tx:"TX", rx:"RX", trx:"TRX·시스템" };
+var SCOPE_LONG = { tx:"TX(송신기)", rx:"RX(수신기)", trx:"TRX·시스템(송수신 전체)" };
+function SCOPE_LABEL_ON(){ return ["tx","rx","trx"].filter(function(k){ return S.scopes[k]; }).map(function(k){ return SCOPE_LONG[k]; }).join(" + ") || "범위 선택 없음"; }
 
 function points(){
   var pts=[];
@@ -373,12 +446,12 @@ function drawMap(){
   });
   var front30 = front.length ? front.map(function(p){ return esc(citeOf(p.r))+" ("+fmtRate(p.rate)+", "+p.e+" pJ/b)"; }).join(" → ") : "";
   $("gapBox").innerHTML = (inside.length
-      ? "<b>이 논문들 중에서 목표 영역 (≥ "+fmtRate(gR)+", ≤ "+gE+" pJ/b)에 든 것은 "+inside.length+"편입니다.</b> "+inside.map(function(p){ return esc(citeOf(p.r)); }).join(", ")
-      : "<b>이 논문들 중에서는 목표 영역 (≥ "+fmtRate(gR)+", ≤ "+gE+" pJ/b)에 든 것이 없습니다</b> (지도에 보이는 "+pts.length+"개 점 기준). 이 논문들 안에서의 빈칸 후보입니다. 지도에 없는 논문이 있을 수 있고, '보고하지 않음'과 '못 함'은 다르니 경계 근처 논문의 원문 표를 오른쪽에서 확인하세요. 다만 '보고하지 않음'과 '못 함'은 다르니, 경계 근처 논문의 원문 표를 오른쪽에서 확인하세요.")
-    + (front30 ? '<br><span class="small">지금까지의 한계(실선): '+front30+'</span>' : "");
+      ? '<span class="big">Research gap 아님: 이 논문들 중 '+inside.length+'편이 이미 목표 영역에 있습니다</span>목표 (≥ '+fmtRate(gR)+', ≤ '+gE+' pJ/b, '+SCOPE_LABEL_ON()+'): '+inside.map(function(p){ return esc(citeOf(p.r)); }).join(", ")
+      : '<span class="big">Research gap 후보: 이 논문들 중에서는 목표 영역에 든 설계가 없습니다</span>목표 (≥ '+fmtRate(gR)+', ≤ '+gE+' pJ/b, '+SCOPE_LABEL_ON()+', 지도에 보이는 '+pts.length+'개 점 기준). 지도에 없는 논문이 있을 수 있고 \'보고 안 함\'과 \'못 함\'은 다르니, Pareto frontier 위 논문의 원문 표를 오른쪽에서 확인하세요.')
+    + (front30 ? '<br><span class="small"><b>Pareto frontier (실선)</b>: '+front30+'</span>' : "");
   var nTRX = S.rows.filter(function(r){ return r.e_trx && !r.e_tx && !r.e_rx; }).length;
   $("scopeBox").hidden = !S.scopes.tx || S.scopes.trx || !nTRX;
-  $("scopeBox").innerHTML = "TX만 보면 TRX나 시스템 전체로만 보고한 논문 <b>"+nTRX+"편</b>이 지도에서 빠집니다. 위의 <b>TRX·시스템</b>을 켜면 같이 보입니다. 같은 pJ/b라도 범위가 다르면 직접 비교하면 안 됩니다.";
+  $("scopeBox").innerHTML = "<b>지금은 TX(송신기)만 보고 있습니다.</b> 송수신 전체(TRX)나 시스템 전체로만 보고한 논문 <b>"+nTRX+"편</b>은 지도에 나타나지 않습니다. 아래 ①에서 <b>TRX·시스템</b>을 켜면 같이 보입니다. 범위가 다른 pJ/b끼리는 직접 비교하면 안 됩니다.";
 }
 /* every point gets a "J. Li et al., JSSC 2024" label; greedy placement that avoids
    markers, other labels and the plot edge, with a leader line when it has to move away */
@@ -421,7 +494,7 @@ function placeLabels(pts, front, lineColor){
 }
 function showTip(ev, p){
   var t=$("tip"); t.hidden=false;
-  t.innerHTML = "<b>"+esc(citeOf(p.r))+"</b><br><span class='small'>"+esc(p.r.short)+"</span><br>"+fmtRate(p.rate)+" · <b>"+p.e+" pJ/b</b> ("+SCOPE_LABEL[p.scope]+")<br><span class='small'>"+esc(p.src)+" · "+(pdfURLof(p.r)?"누르면 원문 PDF에 형광펜":"구독 논문: 쪽 번호·DOI만")+"</span>";
+  t.innerHTML = "<b>"+esc(citeOf(p.r))+"</b><br><span class='small'>"+esc(p.r.short)+"</span><br>"+fmtRate(p.rate)+" · <b>"+p.e+" pJ/b</b> ("+SCOPE_LONG[p.scope]+")<br><span class='small'>"+esc(p.src)+" · "+(pdfURLof(p.r)?"누르면 원문 PDF에 형광펜":"구독 논문: 쪽 번호·DOI만")+"</span>";
   moveTip(ev);
 }
 function moveTip(ev){ var w=$("mapWrap").getBoundingClientRect(), t=$("tip"); var x=ev.clientX-w.left+14, y=ev.clientY-w.top+14; if (x+300>w.width) x=ev.clientX-w.left-300; t.style.left=x+"px"; t.style.top=y+"px"; }
@@ -431,8 +504,8 @@ var COLS = [
   {k:"cite", t:"논문", f:function(r){ return '<span class="cite">'+esc(citeOf(r))+'</span>'+(pdfURLof(r)?'<span class="pdfb">PDF</span>':'')+'<span class="src" style="margin-left:0">'+esc(r.short)+' · '+esc(GROUP_NAME[r.group]||r.group)+' 계열</span>'; }, sort:function(r){ return citeOf(r); }},
   {k:"process_nm", t:"공정 (nm)", n:1},
   {k:"rate_bps", t:"전송률", n:1, show:function(v){ return fmtRate(v); }},
-  {k:"e_tx", t:"TX pJ/b", n:1},
-  {k:"e_rx", t:"RX pJ/b", n:1},
+  {k:"e_tx", t:"TX(송신기) pJ/b", n:1},
+  {k:"e_rx", t:"RX(수신기) pJ/b", n:1},
   {k:"e_trx", t:"TRX·시스템 pJ/b", n:1},
   {k:"power_uW", t:"전력", n:1, show:function(v,r){ return fmtPow(v)+' <span class="small">'+esc(r.power_scope)+'</span>'; }, src:"power_src"},
   {k:"modulation", t:"변조", src:"mod_src"},
@@ -471,11 +544,12 @@ $("dlCsv").onclick = function(){
 };
 
 /* ---------- evidence pane ---------- */
-var FIELDS = [["process_nm","공정"," nm"],["rate_bps","전송률",""],["e_tx","TX"," pJ/b"],["e_rx","RX"," pJ/b"],["e_trx","TRX·시스템"," pJ/b"],["power_uW","전력",""],["modulation","변조",""],["carrier","반송파",""],["area_mm2","면적"," mm²"]];
+var FIELDS = [["process_nm","공정"," nm"],["rate_bps","전송률",""],["e_tx","TX(송신기)"," pJ/b"],["e_rx","RX(수신기)"," pJ/b"],["e_trx","TRX·시스템"," pJ/b"],["power_uW","전력",""],["modulation","변조",""],["carrier","반송파",""],["area_mm2","면적"," mm²"]];
 function rowById(id){ return S.rows.filter(function(r){ return r.id===id; })[0] || (S.extra||{})[id]; }
 var HL = {};   // highlights.json: id -> field -> text to mark
 function openEvidence(id, page, key){
   var r = rowById(id); if (!r) return;
+  if (!page && r.facts && r.facts.length) page = r.facts[0].page;
   S.sel = id; drawMap(); drawTable();
   if (location.hash !== "#ev="+id+":"+(page||"")) history.replaceState(null,"","#ev="+id+":"+(page||""));
   var url = pdfURLof(r), oa = !!url;
@@ -499,7 +573,8 @@ function openEvidence(id, page, key){
     var shown = f[0]==="rate_bps" ? fmtRate(num(v)) : f[0]==="power_uW" ? fmtPow(num(v))+" "+(r.power_scope||"") : v+f[2];
     chip(f[1], shown, s, f[0], pageOf(s));
   });
-  (r.facts||[]).forEach(function(f){ chip(f.label, f.v, "p."+f.page, f.k, f.page); });
+  (r.facts||[]).forEach(function(f){ chip(f.label, f.v, f.src||("p."+f.page), f.k, f.page); });
+  if (r.summary) vals.insertAdjacentHTML("beforebegin", '<div class="m" style="margin-top:8px;color:var(--text)">'+esc(r.summary.replace(/\[\[papers\/([^\]]+)\]\]/g, function(m,id){ var x=rowById(id); return x?citeOf(x):id; }))+'</div>');
   var body = $("evBody");
   if (oa){
     var term = key && HL[id] ? HL[id][key] : null;
@@ -608,6 +683,27 @@ async function loadQA(){
 }
 
 /* ---------- routing / tabs ---------- */
+var CAT = { map:"지도·비교표", comm:"통신 (지도 밖)", power:"전력 전달·수확", channel:"채널·안전·보안" };
+function drawStats(){
+  var nOA = S.rows.filter(function(r){ return r.pdf; }).length + (S.lib||[]).filter(function(e){ return e.pdf; }).length;
+  var nAll = S.rows.length + (S.lib||[]).length;
+  $("stats").innerHTML = '<div><b>'+nAll+'편</b><span>HBC 관련 논문 (전체 목록)</span></div><div><b>'+S.rows.length+'편</b><span>지도·비교표의 통신 회로 논문</span></div><div><b>'+nOA+'편</b><span>원문 PDF 바로 열기 (형광펜)</span></div><div><b>'+GROUP_ORDER.length+'개</b><span>연구 그룹</span></div>';
+  $("nTable").textContent = S.rows.length; $("nAll").textContent = nAll;
+}
+var LISTCAT = "all";
+function drawList(){
+  var all = S.rows.map(function(r){ return {r:r, cat:"map"}; }).concat((S.lib||[]).map(function(e){ return {r:e, cat:e.cat}; }));
+  var counts = {all:all.length}; all.forEach(function(x){ counts[x.cat]=(counts[x.cat]||0)+1; });
+  $("listLead").innerHTML = '예시 폴더(raw)에 있는 인체 통신 관련 논문 <b>'+all.length+'편</b>입니다. 이 가운데 <b>'+S.rows.length+'편</b>은 같은 기준(전송률·pJ/b)으로 비교할 수 있는 통신 송수신기라 지도와 비교표에 들어갑니다. 나머지는 학회판 중복, 회로 블록, 추정값, 전력 전달·채널 연구라서 목록과 위키에만 있고, 지도에서 뺀 이유를 각 논문 요약에 적었습니다. 줄을 누르면 오른쪽에 근거가 열립니다.';
+  $("catFilter").innerHTML = ["all","map","comm","power","channel"].map(function(k){ return '<span class="chip'+(LISTCAT===k?'':' off')+'" data-cat="'+k+'">'+(k==="all"?"전체":CAT[k])+' <span class="small">'+(counts[k]||0)+'</span></span>'; }).join("") + '<span class="oaKey"><span class="pdfb" style="margin:0">PDF</span>원문 바로 확인 가능</span>';
+  $("catFilter").querySelectorAll("[data-cat]").forEach(function(c){ c.onclick=function(){ LISTCAT=c.dataset.cat; drawList(); }; });
+  var rows = all.filter(function(x){ return LISTCAT==="all" || x.cat===LISTCAT; }).sort(function(a,b){ return (+b.r.year)-(+a.r.year) || citeOf(a.r).localeCompare(citeOf(b.r)); });
+  $("libTable").innerHTML = '<thead><tr><th>논문</th><th>분류</th><th>연구 그룹</th><th>원문</th></tr></thead><tbody>'+rows.map(function(x){
+    var r=x.r, oa=!!pdfURLof(r);
+    return '<tr data-id="'+esc(r.id)+'"><td><span class="cite">'+esc(citeOf(r))+'</span>'+(oa?'<span class="pdfb">PDF</span>':'')+'<span class="ti">'+esc(r.title)+'</span></td><td><span class="cat'+(x.cat==="map"?" map":"")+'">'+CAT[x.cat]+'</span></td><td>'+esc(GROUP_NAME[r.group]||r.group)+'</td><td class="small">'+(oa?esc(r.access):(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">DOI</a> · ':'')+esc(r.access||""))+'</td></tr>';
+  }).join("")+'</tbody>';
+  $("libTable").querySelectorAll("tr[data-id]").forEach(function(tr){ tr.onclick=function(e){ if (e.target.tagName==="A") return; openEvidence(tr.dataset.id, null, null); }; });
+}
 function setTab(t){
   document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("on", b.dataset.tab===t); });
   document.querySelectorAll("[data-panel]").forEach(function(p){ p.hidden = p.dataset.panel!==t; });
@@ -642,16 +738,14 @@ $("pdfInput").onchange = function(){
 /* ---------- boot ---------- */
 async function loadDemo(){
   S.demo = true; S.base = "demo/hbc/";
-  $("flag").hidden = false; $("flag").textContent = "예시 · HBC 회로 논문 20편 + 전력 전달 3편";
+  $("flag").hidden = false; $("flag").textContent = "예시 데이터 · 인체 통신(HBC) 논문";
   try {
     var rows = parseCSV((await (await fetch(S.base+"fom.csv", {cache:"no-cache"})).text()).replace(/^﻿/,""));
-    S.extra = {
-      "yoo-sciadv2026": { id:"yoo-sciadv2026", cite:"Sci. Adv. 2026 (Yoo 그룹)", short:"SkinECG", title:"SkinECG: An orthogonal remote powering wearable skin-like sensor", venue:"Science Advances", year:"2026", group:"yoo", doi:"10.1126/sciadv.aec9803", access:"CC BY-NC 4.0 · 출판사 페이지에서 열람", pdf:"" },
-      "yoo-ojsscs2025": { id:"yoo-ojsscs2025", cite:"OJ-SSCS 2025 (Yoo 그룹)", facts:[{k:"f0",label:"에너지",v:"0.5 nJ/conversion",page:1},{k:"f1",label:"측정 범위",v:"−10 °C ~ 110 °C",page:1},{k:"f2",label:"대기 전력 절감",v:"97.3%",page:1},{k:"f3",label:"누설 억제",v:"1000×",page:1},{k:"f4",label:"공정",v:"0.18 µm CMOS",page:1}], short:"Energy-autonomous temp. sensor", title:"A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting", venue:"IEEE OJ-SSCS", year:"2025", group:"yoo", doi:"10.1109/OJSSCS.2025.3642796", access:"CC BY-NC-ND 4.0", pdf:"yoo-ojsscs2025.pdf" },
-      "yoo-natelec2021": { id:"yoo-natelec2021", cite:"Nat. Electron. 2021 (Yoo 그룹)", short:"Body-coupled power (Nat. Electron.)", title:"Body-coupled power transmission and energy harvesting", venue:"Nature Electronics", year:"2021", group:"yoo", doi:"10.1038/s41928-021-00592-y", access:"구독", pdf:"" }
-    };
+    var lib = []; try { lib = await (await fetch(S.base+"library.json", {cache:"no-cache"})).json(); } catch(e){}
+    S.lib = lib; S.extra = {};
+    lib.forEach(function(e){ e.facts = (e.nums||[]).map(function(n,i){ return {k:"f"+i, label:n.label, v:n.v, page:pageOf(n.src)||1, src:n.src}; }); S.extra[e.id] = e; });
     try { HL = await (await fetch(S.base+"highlights.json")).json(); } catch(e){ HL = {}; }
-    setRows(rows); loadQA();
+    setRows(rows); loadQA(); drawStats(); drawList();
   } catch(e){
     $("gapBox").innerHTML = "예시 데이터를 불러오지 못했습니다. 인터넷 주소(https://…/priormap.html?demo=hbc)로 열었는지 확인하세요.";
   }
