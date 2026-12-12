@@ -4,7 +4,7 @@
 
 - `fom.csv`: 통신 송수신기 논문 22편의 FoM. 모든 칸에 원문 쪽 번호(`p.N`, 그림·표 위치)가 붙어 있고, 두 값을 나눠 만든 값은 `계산`, 원문 그림에서 사람이 확인해야 하는 칸은 `확인 필요`로 표시했습니다.
 - `library.json`: 지도에 넣지 않은 나머지 28편(통신 8, 전력 전달·수확 11, 채널·안전·보안 9)의 서지 정보와 주요 수치. 지도에서 뺀 이유(학회판 중복, 회로 블록, 추정값, 다른 매체)는 각 항목의 요약에 적었습니다.
-- `wiki/`: 논문 50편, 개념 8, 연구 그룹 8, 질의응답 4 페이지.
+- `wiki/`: 논문 50편, 개념 10, 연구 그룹 8, 질의응답 4 페이지.
 - `pdf/`: 공개 라이선스로 재배포가 허용된 논문만 원문을 담았습니다.
   - `yoo-jssc2024.pdf`: J. Li, Y. Dong, L. Lin, J. S. Y. Tan, J. Y. Fong, J. Yoo, "Concurrent Body-Coupled Powering and Communication ICs With a Single Electrode," IEEE JSSC, 2024. doi:10.1109/JSSC.2024.3353386. CC BY 4.0.
   - `yoo-tbiocas2020.pdf`: J. Li, Y. Dong, J. H. Park, L. Lin, T. Tang, J. Yoo, "Body-Area Powering With Human Body-Coupled Power Transmission and Energy Harvesting ICs," IEEE TBioCAS, 2020. doi:10.1109/TBCAS.2020.3039191. CC BY-NC-ND 4.0 (수정 없이 비상업 재배포).

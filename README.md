@@ -141,6 +141,7 @@ irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/i
 | `$wiki-lint` | 모순, 조건 누락, 과장 표현, 버전 관계, 비공개 누출 | 빠진 주차, 표기 불일치, 중복 카드, 학업 윤리 |
 | `$wiki-compare` | 선행연구 비교표 (LaTeX·CSV 내보내기) | – |
 | `$wiki-map` | 근거 쪽수가 달린 FoM 표(`wiki/metrics/fom.csv`) → [PriorMap](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc)에서 비교표·Pareto 지도·원문 나란히 보기 | – |
+| `$wiki-fom` | 내 칩 장점에 맞는 FoM 2~3개 제안 (위키 속 선례 FoM과 쪽 번호, 지표 조작 경고 포함) | – |
 | `$wiki-novelty` | 아이디어가 이미 있는지 위키 범위 안에서 확인 | – |
 | `$wiki-quiz` | – | 퀴즈, 오답노트, 간격 반복 복습 일정 |
 | `$wiki-exam` | – | 시험 범위 요약, 공식 정리, 예상 문제, 공부 계획 |
