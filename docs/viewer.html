@@ -4,30 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLM Wiki 뷰어</title>
-<meta name="description" content="내 PC의 LLM Wiki 폴더를 브라우저에서 읽기 전용으로 열어 보는 뷰어. 파일은 PC 밖으로 나가지 않습니다.">
+<meta name="description" content="내 PC의 LLM Wiki 폴더를 지식 그래프로 보는 읽기 전용 뷰어. 파일은 PC 밖으로 나가지 않습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
+  color-scheme:light;
   --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1d1c1a; --muted:#625f58;
   --line:#dcd8cd; --accent:#2f5d50; --accent-soft:#dde9e4; --accent-text:#ffffff;
   --code-bg:#f0eee8; --warn:#8a5a00; --warn-soft:#fbefd6; --bad:#a33a2b; --bad-soft:#f8e3df;
-  --info:#2f5d8a; --info-soft:#e1ebf5; --ok:#2f7a4f;
+  --info:#2f5d8a; --info-soft:#e1ebf5; --canvas:#fbfaf7; --edge:#cfcabd;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
+    color-scheme:dark;
     --bg:#151716; --surface:#1d201f; --surface-2:#262a28; --text:#ebeae6; --muted:#a6a39b;
     --line:#343835; --accent:#7fbfa9; --accent-soft:#233531; --accent-text:#0f1412;
     --code-bg:#262a28; --warn:#f0c063; --warn-soft:#3a2f17; --bad:#f08f80; --bad-soft:#3d221e;
-    --info:#8fb8e3; --info-soft:#1e2a37; --ok:#7fcf9f;
+    --info:#8fb8e3; --info-soft:#1e2a37; --canvas:#121413; --edge:#3a3f3c;
   }
 }
 :root[data-theme="dark"]{
+  color-scheme:dark;
   --bg:#151716; --surface:#1d201f; --surface-2:#262a28; --text:#ebeae6; --muted:#a6a39b;
   --line:#343835; --accent:#7fbfa9; --accent-soft:#233531; --accent-text:#0f1412;
   --code-bg:#262a28; --warn:#f0c063; --warn-soft:#3a2f17; --bad:#f08f80; --bad-soft:#3d221e;
-  --info:#8fb8e3; --info-soft:#1e2a37; --ok:#7fcf9f;
+  --info:#8fb8e3; --info-soft:#1e2a37; --canvas:#121413; --edge:#3a3f3c;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -39,81 +42,86 @@ button{font:inherit}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;font-size:15px}
 .btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
 .btn.small{padding:5px 10px;font-size:13px;border-radius:8px;white-space:nowrap}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.btn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px}
 .brand{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
 .brand span{color:var(--muted);font-weight:400}
 .spacer{flex:1}
-.vault{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
-#menuBtn{display:none}
+.vault{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:24vw}
+.demo-flag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:500;white-space:nowrap}
+.searchbox{position:relative;width:min(340px,34vw)}
+.search{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:14px}
+.results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);max-height:60vh;overflow:auto;z-index:40;padding:4px}
+.res{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text)}
+.res:hover,.res.sel{background:var(--surface-2)}
+.res .t{font-weight:500;font-size:14px;display:flex;gap:8px;align-items:center}
+.res .s{font-size:12.5px;color:var(--muted);line-height:1.5}
+.res .none{font-size:13px;color:var(--muted);padding:6px}
+mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 
 /* landing */
-.landing{max-width:760px;margin:0 auto;padding:48px 16px}
-.landing h1{font-size:clamp(26px,5vw,36px);line-height:1.3;margin:0 0 12px}
-.landing .lead{color:var(--muted);font-size:17px}
-.landing .actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.privacy{display:grid;gap:10px;margin-top:28px}
-.privacy .card{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:14px 16px}
-.privacy .ic{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px}
-.privacy p{margin:0;font-size:15px;color:var(--muted)}
-.privacy b{color:var(--text)}
+.landing{max-width:720px;margin:0 auto;padding:56px 16px}
+.landing h1{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 12px}
+.landing .lead{color:var(--muted);font-size:17px;margin:0}
+.landing .actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}
 .hint{font-size:14px;color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:14px;color:var(--muted)}
+.trust span::before{content:"✓";color:var(--accent);font-weight:700;margin-right:6px}
+.preview{margin-top:28px;height:380px;border:1px solid var(--line);border-radius:16px;background:var(--canvas);position:relative;overflow:hidden;cursor:pointer}
+.preview #pgraph{position:absolute;inset:0}
+.preview .cap{position:absolute;left:14px;bottom:10px;font-size:13px;color:var(--muted);background:color-mix(in srgb,var(--canvas) 85%,transparent);padding:2px 8px;border-radius:8px}
 .err{background:var(--bad-soft);color:var(--text);border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;font-size:14px;margin-top:12px}
 
-/* app layout */
-.app{display:grid;grid-template-columns:290px 1fr;min-height:calc(100vh - 57px)}
-aside{border-right:1px solid var(--line);background:var(--surface);padding:14px 12px;position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto}
-.search{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
-.nav-home{display:block;margin:10px 0 4px;padding:6px 10px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:500}
-.nav-home.on,.pg.on{background:var(--accent-soft);color:var(--accent)}
-details.grp{margin:2px 0}
-details.grp summary{cursor:pointer;padding:5px 8px;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted);list-style:none;display:flex;justify-content:space-between}
-details.grp summary::-webkit-details-marker{display:none}
-details.grp summary::before{content:"▸";margin-right:6px;transition:transform .15s;display:inline-block}
-details.grp[open] summary::before{transform:rotate(90deg)}
-details.grp summary .lbl{flex:1}
-details.grp summary .ct{font-size:12px;font-family:"JetBrains Mono",monospace}
-.pg{display:block;padding:4px 10px 4px 26px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pg:hover{background:var(--surface-2)}
-.res{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text);border-bottom:1px solid var(--line)}
-.res:hover{background:var(--surface-2)}
-.res .t{font-weight:500;font-size:14px}
-.res .p{font-size:12px;color:var(--muted);font-family:"JetBrains Mono",monospace}
-.res .s{font-size:13px;color:var(--muted)}
-mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
-main.view{padding:28px clamp(16px,4vw,48px) 64px;min-width:0}
-.inner{max-width:820px}
-
-/* dashboard */
-.dash h1{margin:0 0 4px;font-size:clamp(24px,4vw,32px)}
-.dash .sub{color:var(--muted);margin:0 0 20px}
-.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:24px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--text)}
-.stat .v{font-size:26px;font-weight:700;line-height:1.2}
-.stat .k{font-size:13px;color:var(--muted)}
-.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.panel h2{font-size:16px;margin:0 0 10px}
-.panel ul{list-style:none;margin:0;padding:0}
-.panel li{padding:6px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:8px;justify-content:space-between;align-items:baseline}
-.panel li:last-child{border-bottom:0}
-.panel .meta{color:var(--muted);font-size:12px;white-space:nowrap;font-family:"JetBrains Mono",monospace}
-.panel .empty{color:var(--muted);font-size:14px}
-.mbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--surface-2);margin:8px 0}
-.mbar span{display:block;height:100%}
-.legend{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.due{color:var(--bad);font-weight:500}
-
-/* page */
-.crumb{font-size:13px;color:var(--muted);font-family:"JetBrains Mono",monospace;margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+/* graph home */
+.home{position:relative;height:calc(100vh - 57px);height:calc(100dvh - 57px);background:var(--canvas);overflow:hidden}
+#graph{position:absolute;inset:0}
+.ov{position:absolute;z-index:5;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px}
+.ov-title{top:16px;left:16px;padding:12px 16px;max-width:min(420px,calc(100% - 32px))}
+.ov-title h1{font-size:20px;line-height:1.3;margin:0}
+.ov-title .nums{display:flex;gap:14px;margin-top:6px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ov-title .nums b{color:var(--text);font-size:15px;margin-right:3px}
+.ov-title .due{display:inline-block;margin-top:8px;font-size:13px;font-weight:500;color:var(--bad);text-decoration:none}
+.ov-legend{left:16px;bottom:16px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 32px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid transparent;background:none;color:var(--text);font-size:13px;cursor:pointer}
+.chip:hover{background:var(--surface-2)}
+.chip.off{color:var(--muted);text-decoration:line-through}
+.chip.off .dot{opacity:.3}
+.chip .n{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:12px}
+.ov-tools{top:16px;right:16px;padding:6px;display:flex;gap:6px}
+.ov-help{right:16px;bottom:16px;padding:6px 12px;font-size:12.5px;color:var(--muted)}
+.ov-empty{top:50%;left:50%;transform:translate(-50%,-50%);padding:20px 24px;max-width:440px;text-align:center}
+.ov-empty h2{font-size:18px;margin:0 0 6px}
+.ov-empty p{margin:0;color:var(--muted);font-size:14.5px}
+.panel{position:absolute;z-index:6;top:16px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.12);display:flex;flex-direction:column;overflow:hidden}
+.panel .ph{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.panel .kind{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.panel h2{font-size:19px;line-height:1.35;margin:4px 0 6px}
+.panel .x{position:absolute;top:10px;right:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px 8px;border-radius:8px}
+.panel .x:hover{background:var(--surface-2)}
+.panel .pb{padding:12px 18px;overflow:auto;flex:1}
+.panel .sum{font-size:14.5px;line-height:1.65;margin:0 0 14px}
+.panel h3{font-size:13px;color:var(--muted);font-weight:500;margin:0 0 6px}
+.nb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:5px 8px;border-radius:8px;cursor:pointer;font-size:14px}
+.nb:hover{background:var(--surface-2)}
+.nb span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel .pf{padding:12px 18px;border-top:1px solid var(--line)}
+.panel .pf .btn{width:100%;justify-content:center}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
 .badge{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
 .badge.private{background:var(--bad-soft);color:var(--bad);font-weight:500}
-.badge.m-new{background:var(--surface-2)} .badge.m-learning{background:var(--warn-soft);color:var(--warn)} .badge.m-mastered{background:var(--accent-soft);color:var(--accent)}
+.badge.m-learning{background:var(--warn-soft);color:var(--warn)} .badge.m-mastered{background:var(--accent-soft);color:var(--accent)}
+
+/* page */
+.pagewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:40px;max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumb a{text-decoration:none}
+.crumb code{font-size:12px}
+.pagewrap .badges{margin:0 0 16px}
 .md{font-size:16px}
 .md h1{font-size:clamp(24px,4vw,30px);line-height:1.3;margin:0 0 14px}
-.md h2{font-size:21px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.md h2{font-size:20px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .md h3{font-size:17px;margin:20px 0 6px}
 .md code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.88em}
 .md pre{background:var(--code-bg);padding:12px 14px;border-radius:10px;overflow:auto;font-size:13px}
@@ -132,68 +140,83 @@ main.view{padding:28px clamp(16px,4vw,48px) 64px;min-width:0}
 .md img{max-width:100%}
 .md a.wl{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
 .md a.wl.missing{color:var(--bad);border-bottom-style:dashed}
-.backlinks{margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
-.backlinks h2{font-size:15px;margin:0 0 8px;color:var(--muted)}
-.backlinks a{display:inline-block;margin:0 10px 6px 0;font-size:14px}
-.pagefoot{margin-top:24px;font-size:13px;color:var(--muted)}
-.demo-flag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:500;white-space:nowrap}
+.rail{position:sticky;top:76px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:14px;margin:0 0 8px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
+#local{height:260px;width:100%;border-radius:10px;background:var(--canvas);overflow:hidden;position:relative}
+.bl a{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;text-decoration:none;color:var(--text);font-size:14px}
+.bl a:hover{background:var(--surface-2)}
+.bl a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pagefoot{font-size:13px;color:var(--muted);margin:0}
 
-@media (max-width:820px){
-  #menuBtn{display:inline-flex}
-  .app{grid-template-columns:1fr}
-  aside{display:none;position:fixed;top:57px;left:0;right:0;bottom:0;height:auto;z-index:15;border-right:0}
-  body.menu-open aside{display:block}
-  .vault{display:none}
-  .brand span{display:none}
-  header.top .bar{gap:6px}
+@media (max-width:600px){
+  #demoFlag,#themeBtn{display:none}
+  .btn.small{padding:5px 8px}
+  .searchbox{min-width:0}
+}
+@media (max-width:900px){
+  .pagewrap{grid-template-columns:1fr}
+  .rail{position:static}
+  .vault,.brand span,.ov-help{display:none}
+  header.top .bar{gap:6px;padding:0 10px}
+  .searchbox{width:auto;flex:1}
+  .panel{top:auto;height:55%;left:8px;right:8px;bottom:8px;width:auto}
+  .ov-tools{top:auto;bottom:64px}
 }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <button class="btn small" id="menuBtn" type="button" aria-label="페이지 목록 열기" hidden>목록</button>
     <a class="brand" href="./">LLM Wiki <span>뷰어</span></a>
     <span class="vault" id="vaultName"></span>
-    <span class="demo-flag" id="demoFlag" hidden>예시 위키</span>
+    <span class="demo-flag" id="demoFlag" hidden></span>
     <span class="spacer"></span>
+    <div class="searchbox" id="searchBox" hidden>
+      <input class="search" id="q" type="search" placeholder="페이지 찾기 (제목·본문)" autocomplete="off" aria-label="위키 검색">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <a class="btn small" id="graphBtn" href="#/" hidden>그래프</a>
+    <a class="btn small" id="indexBtn" href="#/index" hidden>목차</a>
     <button class="btn small" id="reloadBtn" type="button" hidden title="폴더를 다시 읽어 Codex가 바꾼 내용을 반영">새로고침</button>
-    <button class="btn small" id="closeBtn" type="button" hidden>다른 폴더</button>
+    <button class="btn small" id="closeBtn" type="button" hidden>닫기</button>
     <button class="btn small" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
   </div>
 </header>
 
 <div id="landing" class="landing">
-  <h1>내 위키 폴더를<br>브라우저에서 바로 보기</h1>
-  <p class="lead">Codex가 만든 위키(Study-Wiki, LLM-Wiki 폴더)를 골라 열면 목차, 페이지, 링크, 검색, 오늘 복습할 개념을 한 화면에서 볼 수 있습니다. 설치할 것이 없습니다.</p>
+  <h1>내 위키를<br>지식 그래프로 보기</h1>
+  <p class="lead">Codex가 만든 위키 폴더를 고르면 논문, 개념, 질문이 서로 어떻게 이어져 있는지 한 장의 그래프로 펼쳐집니다. 설치할 것이 없습니다.</p>
   <div class="actions">
     <button class="btn primary" id="openBtn" type="button">위키 폴더 열기</button>
     <button class="btn" id="resumeBtn" type="button" hidden></button>
-    <button class="btn" id="demoBtn" type="button">학습용 예시 위키 보기</button>
-    <button class="btn" id="demoRBtn" type="button">연구자용 예시 위키 보기</button>
+    <button class="btn" id="demoRBtn" type="button">예시 보기: AI 논문 24편 위키</button>
     <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
   </div>
-  <p class="hint">설치할 때 만든 폴더(예: 사용자 폴더 안의 <code>Study-Wiki</code>)를 고르세요. 브라우저가 "파일을 업로드할까요?"라고 물어도 실제로는 어디에도 올라가지 않고 이 화면에서만 읽습니다.</p>
+  <p class="hint">설치할 때 만든 폴더(예: <code>LLM-Wiki</code>, <code>Study-Wiki</code>)를 고르세요. 학습용 예시는 <a href="#" id="demoBtn">여기</a>에 있습니다.</p>
   <div id="loadErr"></div>
-  <div class="privacy">
-    <div class="card"><div class="ic">1</div><p><b>파일은 PC 밖으로 나가지 않습니다.</b> 이 페이지는 내 브라우저 안에서만 파일을 읽습니다. 서버로 보내는 코드가 없고, 페이지 자체도 GitHub에 공개된 HTML 한 장입니다.</p></div>
-    <div class="card"><div class="ic">2</div><p><b>읽기 전용입니다.</b> 위키를 고치거나 자료를 추가하는 일은 지금처럼 Codex에게 시키세요. 고친 뒤 <b>새로고침</b>을 누르면 바로 반영됩니다.</p></div>
-    <div class="card"><div class="ic">3</div><p><b><code>raw/</code> 원본은 읽지 않습니다.</b> <code>wiki/</code> 폴더의 마크다운 파일만 엽니다.</p></div>
-  </div>
-  <p class="hint" style="margin-top:24px">처음이라면 <a href="./">설치 안내</a>부터 보세요. 크롬·엣지에서는 다음에 "지난번 폴더 다시 열기"로 바로 열 수 있습니다.</p>
+  <div class="trust"><span>파일은 PC 밖으로 나가지 않습니다</span><span>읽기 전용</span><span><code>wiki/</code> 폴더의 마크다운만 읽습니다</span></div>
+  <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: AI 논문 24편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
 </div>
 
-<div id="app" class="app" hidden>
-  <aside id="side">
-    <input class="search" id="q" type="search" placeholder="위키 검색 (제목·본문)" autocomplete="off">
-    <a class="nav-home" id="navHome" href="#/">대시보드</a>
-    <div id="tree"></div>
-  </aside>
-  <main class="view"><div class="inner" id="view"></div></main>
+<div id="home" class="home" hidden>
+  <div id="graph" role="img" aria-label="위키 페이지 연결 그래프"></div>
+  <div class="ov ov-title" id="ovTitle"></div>
+  <div class="ov ov-tools" id="ovTools">
+    <button class="btn small" id="yearBtn" type="button" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치">연도 흐름</button>
+    <button class="btn small" id="fitBtn" type="button">전체 보기</button>
+  </div>
+  <div class="ov ov-legend" id="legend"></div>
+  <div class="ov ov-help" id="ovHelp">점을 누르면 미리보기 · 두 번 누르면 페이지 열기 · 휠로 확대</div>
+  <div class="ov ov-empty" id="ovEmpty" hidden></div>
+  <aside class="panel" id="panel" hidden></aside>
 </div>
+
+<div id="pageView" hidden></div>
 
 <script src="vendor/marked-12.0.2.min.js"></script>
 <script src="vendor/purify-3.1.6.min.js"></script>
+<script src="vendor/force-graph-1.52.1.min.js"></script>
 <script>
 (function(){
 "use strict";
@@ -208,9 +231,9 @@ function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth
 function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 
 var FOLDER_LABEL = {
-  "":"맨 위", courses:"과목", lectures:"강의", chapters:"교재 장", concepts:"개념 카드", problems:"문제 풀이",
-  review:"복습·시험 대비", answers:"저장한 답변", papers:"논문", metrics:"지표·FoM", groups:"연구 그룹",
-  questions:"열린 연구 질문", ideas:"내 아이디어 (비공개)"
+  "":"기본 페이지", courses:"과목", lectures:"강의", chapters:"교재 장", concepts:"개념", problems:"문제 풀이",
+  review:"복습", answers:"저장한 답변", papers:"논문", metrics:"지표", groups:"연구 그룹",
+  questions:"열린 질문", ideas:"내 아이디어"
 };
 var FOLDER_ORDER = ["","courses","lectures","chapters","papers","concepts","metrics","groups","questions","ideas","problems","review","answers"];
 
@@ -257,7 +280,7 @@ function linksIn(body){
 function buildIndex(){
   W.backlinks = new Map(); W.missing = [];
   W.files.forEach(function(f,k){
-    linksIn(f.body).forEach(function(l){
+    linksIn(f.text).forEach(function(l){
       var r = resolve(l,k);
       if (r){ if(!W.backlinks.has(r)) W.backlinks.set(r,new Set()); if (r!==k) W.backlinks.get(r).add(k); }
       else W.missing.push({ from:k, target:l.split("|")[0] });
@@ -364,7 +387,8 @@ async function finishLoad(list, name){
   buildIndex(); showApp();
 }
 
-/* ---------- demo wiki (fictional) ---------- */
+
+/* ---------- study demo wiki (fictional) ---------- */
 function loadDemo(){
   var D = {
 "index.md":"---\ntype: index\n---\n# 위키 목차\n\n> 예시 위키입니다. 실제 위키는 `$wiki-ingest`를 할 때마다 Codex가 이 목차를 채웁니다.\n\n## 시작하기\n- [[log]] — 작업 일지\n- [[review/quiz-log]] — 퀴즈 기록과 복습 일정\n\n## 과목\n- [[courses/회로이론]] — 회로이론 (예시)\n\n## 개념 카드\n### 회로이론\n- [[concepts/테브난-등가회로]] — 복잡한 회로를 전압원 하나와 저항 하나로\n- [[concepts/노턴-등가회로]] — 전류원 하나와 저항 하나로\n- [[concepts/중첩의-원리]] — 전원을 하나씩 켜서 더하기\n- [[concepts/최대-전력-전달]] — 부하 저항이 R_th일 때 최대\n\n## 시험 대비·오답노트\n- [[review/회로이론-오답노트]]\n",
@@ -382,190 +406,389 @@ function loadDemo(){
   W.files = new Map();
   var now = Date.now(), i = 0;
   Object.keys(D).forEach(function(p){ addFile(p, D[p], now - (i++)*3600e3*7); });
-  W.name = "Study-Wiki (예시)"; W.demo = true; W.handle = null;
+  W.name = "Study-Wiki (예시)"; W.demo = "study"; W.handle = null;
   buildIndex(); showApp();
 }
 
-function loadDemoResearch(){
-  var D = {
-"index.md":"---\ntype: index\n---\n# 위키 목차\n\n> 가상의 예시 위키입니다. 논문 이름, 수치, 연구실은 모두 지어낸 것입니다.\n\n## 시작하기\n- [[log]] — 작업 일지\n- [[my-research]] — 내 연구 한 장 요약 (비공개)\n\n## 주제별\n### 저전력 수신기\n- [[papers/kim2025-저전력수신기]] — 21 µW 수신기, 인체 팬텀 측정\n- [[papers/lee2025-웨이크업수신기]] — 반송파에서 클록 추출 (프리프린트)\n- [[papers/park2024-수신기-시뮬레이션]] — 시뮬레이션만 보고\n\n## 개념\n- [[concepts/웨이크업-수신기]] — 평소엔 잠들어 있다가 신호가 오면 깨우는 회로\n- [[concepts/반송파-클록-복원]] — 받은 반송파에서 클록을 얻는 방법\n\n## 지표·FoM\n- [[metrics/에너지-효율]] — 비트당 에너지 (pJ/b)\n\n## 연구 그룹\n- [[groups/예시대학-집적회로연구실]]\n\n## 열린 연구 질문\n- [[questions/인체-채널-측정-조건]] — 열림\n\n## 저장한 답변·비교표\n- [[answers/비교표-저전력수신기]]\n",
-"log.md":"---\ntype: log\n---\n# 작업 일지\n\n- "+addDays(-12)+" | install | LLM Wiki Kit | 템플릿 설치 완료\n- "+addDays(-12)+" | setup | 저전력 수신기 | 분야, 지표, 측정 조건 설정\n- "+addDays(-6)+" | ingest | park2024 | 논문 페이지 1, 개념 1\n- "+addDays(-4)+" | ingest | kim2025, lee2025 | 논문 페이지 2, 지표 1, 그룹 1, 질문 1\n- "+addDays(-2)+" | compare | 저전력 수신기 | 논문 3편 × 지표 4개, 원문 대조 2칸\n- "+addDays(-1)+" | novelty | 반송파 클록 공유 | 위키 범위 안에서 같은 구성 없음\n",
-"my-research.md":"---\ntype: my-research\nprivate: true\n---\n# 내 연구 한 장 요약 (비공개)\n\n> 이 페이지는 공유할 때 빠집니다.\n\n- 목표: 업링크·다운링크가 같은 클록을 쓰는 저전력 수신기\n- 목표치: 전력 20 µW 이하, 인체 채널에서 측정\n- 관련 아이디어: [[ideas/반송파-클록-공유]]\n",
-"papers/kim2025-저전력수신기.md":"---\ntype: paper\nyear: 2025\nvenue: 예시학회\nrelation: compare\ntags: [paper, receiver]\n---\n# Kim 2025: 21 µW 저전력 수신기\n\n**한 줄 요약**: 인체 팬텀에서 21 µW로 동작하는 수신기를 측정으로 보였다 (p.1).\n\n## 주요 수치\n| 지표 | 값 | 조건 | 위치 |\n| --- | --- | --- | --- |\n| 전력 | 21 µW (meas.) | 1.0 V | Tab.II, p.6 |\n| 데이터율 | 1 Mb/s (meas.) | 인체 팬텀 | Tab.II, p.6 |\n| 에너지 효율 | 21 pJ/b | 위 두 값으로 계산 | [[metrics/에너지-효율]] |\n\n## 저자 주장과 해석\n- `[저자 주장]` \"인체 채널에서 가장 낮은 전력\" (p.1, 2025년 기준)\n- `[해석]` 측정 거리가 짧아 [[papers/lee2025-웨이크업수신기]]와 바로 비교하기 어렵다.\n\n## 관련\n- [[concepts/웨이크업-수신기]] · [[groups/예시대학-집적회로연구실]] · [[questions/인체-채널-측정-조건]]\n",
-"papers/lee2025-웨이크업수신기.md":"---\ntype: paper\nyear: 2025\nvenue: arXiv\npreprint: true\ntags: [paper, receiver, preprint]\n---\n# Lee 2025: 반송파 클록 추출 웨이크업 수신기 (프리프린트)\n\n**한 줄 요약**: 받은 반송파에서 클록을 얻어 별도 발진기를 없앴다 (Fig.3, p.3).\n\n> [!warning] 불일치\n> 본문은 38 µW (p.5), 표는 41 µW (Tab.I, p.4). 두 값을 모두 적어 둔다.\n\n## 주요 수치\n| 지표 | 값 | 조건 | 위치 |\n| --- | --- | --- | --- |\n| 전력 | 38 µW (meas.) | 0.8 V, 공기 중 | p.5 |\n\n## 관련\n- [[concepts/반송파-클록-복원]] · [[concepts/웨이크업-수신기]]\n",
-"papers/park2024-수신기-시뮬레이션.md":"---\ntype: paper\nyear: 2024\nvenue: 예시저널\ntags: [paper, receiver]\n---\n# Park 2024: 수신기 구조 시뮬레이션\n\n**한 줄 요약**: 새 수신기 구조를 시뮬레이션으로만 보였다 (p.2).\n\n## 주요 수치\n| 지표 | 값 | 조건 | 위치 |\n| --- | --- | --- | --- |\n| 전력 | 44 µW (sim.) | 조건 미기재 | Fig.7 |\n\n## 관련\n- [[concepts/웨이크업-수신기]]\n",
-"concepts/웨이크업-수신기.md":"---\ntype: concept\ntags: [concept]\n---\n# 웨이크업 수신기\n\n**한 줄 정의**: 평소에는 아주 적은 전력으로 기다리다가 신호가 오면 주 수신기를 깨우는 회로 ([[papers/kim2025-저전력수신기]], p.2)\n\n## 이 위키의 논문\n- [[papers/kim2025-저전력수신기]], [[papers/lee2025-웨이크업수신기]], [[papers/park2024-수신기-시뮬레이션]]\n",
-"concepts/반송파-클록-복원.md":"---\ntype: concept\ntags: [concept]\n---\n# 반송파 클록 복원\n\n**한 줄 정의**: 받은 반송파를 나눠 수신기 클록으로 쓰는 방법 ([[papers/lee2025-웨이크업수신기]], Fig.3, p.3)\n",
-"metrics/에너지-효율.md":"---\ntype: metric\ntags: [metric]\n---\n# 에너지 효율 (pJ/b)\n\n**정의**: 전력 ÷ 데이터율. 낮을수록 좋다.\n\n> [!note] 정의 차이\n> 어떤 논문은 송신 전력까지 넣고, 어떤 논문은 수신기만 넣는다. 같은 이름이어도 비교 전에 확인한다.\n",
-"groups/예시대학-집적회로연구실.md":"---\ntype: group\ntags: [group]\n---\n# 예시대학 집적회로연구실 (가상)\n\n- 대표 논문: [[papers/kim2025-저전력수신기]]\n",
-"questions/인체-채널-측정-조건.md":"---\ntype: question\nstatus: 열림\ntags: [question]\n---\n# 인체 채널 측정 조건은 어떻게 맞춰야 비교가 될까?\n\n- 논문마다 팬텀, 거리, 전극이 다르다 ([[papers/kim2025-저전력수신기]] p.6, [[papers/lee2025-웨이크업수신기]] p.5)\n- 아직 표준 조건을 제시한 논문이 위키에 없다.\n",
-"ideas/반송파-클록-공유.md":"---\ntype: idea\nprivate: true\n---\n# 반송파 클록을 업링크에도 공유 (비공개)\n\n- `$wiki-novelty` 결과: 위키 범위 안에서는 같은 구성을 찾지 못함. 가장 가까운 것은 [[papers/lee2025-웨이크업수신기]] (다운링크 전용).\n- 위키 밖 문헌은 확인하지 않았음.\n",
-"answers/비교표-저전력수신기.md":"---\ntype: answer\ntags: [answer, compare]\n---\n# 비교표: 저전력 수신기\n\n| 지표 | Kim '25 | Lee '25* | Park '24 |\n| --- | --- | --- | --- |\n| 전력 (µW) | 21 (Tab.II) | 38 (p.5) | 44 (sim.) (Fig.7) |\n| 측정 조건 | 인체 팬텀, 1.0 V | 공기 중, 0.8 V | 조건 미기재 |\n\n\\* 프리프린트\n\n**이 표로 말할 수 없는 것**: 측정 조건이 달라 순위를 매길 수 없다.\n\n출처 페이지: [[papers/kim2025-저전력수신기]] · [[papers/lee2025-웨이크업수신기]] · [[papers/park2024-수신기-시뮬레이션]]\n"
-  };
-  W.files = new Map();
-  var now = Date.now(), i = 0;
-  Object.keys(D).forEach(function(p){ addFile(p, D[p], now - (i++)*3600e3*5); });
-  W.name = "LLM-Wiki (예시)"; W.demo = true; W.handle = null;
-  buildIndex(); showApp();
+
+/* ---------- research demo: real papers, loaded from demo/research/ ---------- */
+var demoCache = null;
+async function fetchDemoResearch(){
+  if (demoCache) return demoCache;
+  var base = "demo/research/";
+  var list = await (await fetch(base+"manifest.json", {cache:"no-cache"})).json();
+  var texts = await Promise.all(list.map(function(p){ return fetch(base+"wiki/"+p.split("/").map(encodeURIComponent).join("/")).then(function(r){ if(!r.ok) throw new Error(p); return r.text(); }); }));
+  return (demoCache = { list:list, texts:texts });
+}
+var PV = null;
+async function initPreview(){
+  if (PV || location.protocol==="file:") return;
+  try {
+    var d = await fetchDemoResearch();
+    if ($("landing").hidden) return;
+    var saved = W.files; W.files = new Map();
+    d.list.forEach(function(p,i){ addFile(p, d.texts[i], 0); });
+    buildGraph();
+    var data = { nodes:G.nodes.map(function(n){ return { id:n.id, title:n.title, folder:n.folder, deg:n.deg }; }), links:G.links.map(function(l){ return { source:l.source, target:l.target }; }) };
+    var dd = G.nodes.map(function(n){ return n.deg; }).sort(function(a,b){ return b-a; }), thr = dd[Math.min(3, dd.length-1)] || 99;
+    W.files = saved; G = { nodes:[], links:[], byId:{}, adj:{} };
+    $("preview").hidden = false;
+    var el = $("pgraph");
+    PV = ForceGraph()(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
+      .graphData(data).nodeLabel(function(){ return ""; })
+      .nodeCanvasObject(function(n, ctx, scale){
+        var r = radius(n); ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+        ctx.lineWidth = 1.2/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.stroke();
+        if (n.deg >= thr){ ctx.font = "500 "+(11/scale)+'px "Noto Sans KR", sans-serif'; ctx.textAlign="center"; ctx.textBaseline="top"; var lb=shortLabel(n.title); ctx.lineWidth=3/scale; ctx.strokeStyle=CSS["--canvas"]; ctx.strokeText(lb,n.x,n.y+r+2/scale); ctx.fillStyle=CSS["--text"]; ctx.fillText(lb,n.x,n.y+r+2/scale); }
+      })
+      .linkColor(function(){ return CSS["--edge"]; }).linkWidth(0.8)
+      .enableZoomInteraction(false).enablePanInteraction(false).enableNodeDrag(false).enablePointerInteraction(false)
+      .cooldownTicks(250).onEngineStop(function(){ PV && PV.zoomToFit(400, 30); });
+    PV.d3Force("charge").strength(-160);
+    $("preview").onclick = function(){ $("demoRBtn").click(); };
+  } catch(e){ /* preview is optional */ }
+}
+window.LLMWikiViewer = { graph:function(){ return FG; } };
+function dropPreview(){ if (PV){ PV._destructor && PV._destructor(); PV = null; $("pgraph").innerHTML = ""; } $("preview").hidden = true; }
+async function loadDemoResearch(){
+  try {
+    var d = await fetchDemoResearch(), list = d.list, texts = d.texts;
+    W.files = new Map();
+    var now = Date.now();
+    list.forEach(function(p,i){ addFile(p, texts[i], now - i*3600e3); });
+    W.name = "RAG 논문 위키 (예시)"; W.demo = "research"; W.handle = null;
+    buildIndex(); showApp();
+  } catch(e){
+    showErr("예시 위키를 불러오지 못했습니다. 인터넷 주소(https://…/viewer.html?demo=research)로 열었는지 확인하세요. ("+(e && e.message || e)+")");
+  }
 }
 
-/* ---------- views ---------- */
-function showApp(){
-  $("landing").hidden = true; $("app").hidden = false;
-  $("menuBtn").hidden = false; $("closeBtn").hidden = false;
-  $("reloadBtn").hidden = !W.handle && !W.demo ? true : W.demo;
-  $("demoFlag").hidden = !W.demo;
-  $("vaultName").textContent = W.name;
-  document.title = W.name + " · LLM Wiki 뷰어";
-  buildTree(); route();
-}
-function groupFiles(){
-  var g = {};
-  W.files.forEach(function(f){ (g[f.folder] = g[f.folder] || []).push(f); });
-  Object.keys(g).forEach(function(k){ g[k].sort(function(a,b){ return a.key.localeCompare(b.key,"ko"); }); });
-  return g;
-}
-function folderOrder(keys){
-  return keys.sort(function(a,b){ var ia=FOLDER_ORDER.indexOf(a), ib=FOLDER_ORDER.indexOf(b); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || a.localeCompare(b); });
-}
-function buildTree(){
-  var g = groupFiles(), html = "", open = JSON.parse(load("llmwiki-open")||"{}");
-  folderOrder(Object.keys(g)).forEach(function(fd){
-    var isOpen = open[fd]!==undefined ? open[fd] : (fd==="" || g[fd].length<=12);
-    html += '<details class="grp" data-fd="'+esc(fd)+'"'+(isOpen?" open":"")+'><summary><span class="lbl">'+esc(FOLDER_LABEL[fd]||fd)+'</span><span class="ct">'+g[fd].length+'</span></summary>';
-    g[fd].forEach(function(f){ html += '<a class="pg" data-key="'+esc(f.key)+'" href="#/'+encodeURI(f.key)+'" title="'+esc(f.title)+'">'+esc(f.title)+'</a>'; });
-    html += '</details>';
-  });
-  $("tree").innerHTML = html;
-  $("tree").querySelectorAll("details.grp").forEach(function(d){
-    d.addEventListener("toggle", function(){ var o=JSON.parse(load("llmwiki-open")||"{}"); o[d.dataset.fd]=d.open; store("llmwiki-open", JSON.stringify(o)); });
-  });
-}
-function markNav(key){
-  $("navHome").classList.toggle("on", !key);
-  $("tree").querySelectorAll(".pg").forEach(function(a){ a.classList.toggle("on", a.dataset.key===key); });
-}
-function route(){
-  document.body.classList.remove("menu-open");
-  if ($("app").hidden) return;
-  var h = decodeURI(location.hash.replace(/^#\/?/,""));
-  if (!h) { renderDash(); markNav(null); }
-  else { renderPage(h); markNav(h); }
-  window.scrollTo(0,0);
-}
-function linkTo(key, label){ return '<a href="#/'+encodeURI(key)+'">'+esc(label || (W.files.get(key)||{}).title || key)+'</a>'; }
+/* ---------- colors (validated categorical palette, fixed per folder) ---------- */
+var PAL = { light:["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"],
+            dark: ["#338ced","#e76624","#00a888","#d28e05","#e24d8b","#0aac23","#9887ef","#eb6263"] };
+var SLOT = { papers:1, concepts:2, metrics:3, groups:4, questions:5, answers:6, ideas:7,
+             courses:1, lectures:3, chapters:4, problems:5, review:8 };
+var CSS = {};
+function isDark(){ var t=document.documentElement.getAttribute("data-theme"); return t ? t==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function readCSS(){ var s=getComputedStyle(document.documentElement); ["--text","--muted","--edge","--accent","--canvas","--surface"].forEach(function(k){ CSS[k]=s.getPropertyValue(k).trim(); }); }
+function colorOf(folder){ var s=SLOT[folder]; return s ? PAL[isDark()?"dark":"light"][s-1] : (isDark()?"#8d918e":"#9a968c"); }
+function dotHTML(folder){ return '<i class="dot" style="background:'+colorOf(folder)+'"></i>'; }
 
+/* ---------- graph model ---------- */
+var G = { nodes:[], links:[], byId:{}, adj:{} };
+function buildGraph(){
+  var nodes=[], byId={}, links=[], seen={}, adj={};
+  W.files.forEach(function(f,k){
+    if (k==="index" || k==="log") return;
+    var y = parseInt(f.fm.year,10);
+    byId[k] = { id:k, title:f.title, folder:f.folder, year: y>1900 && y<2100 ? y : null, deg:0 };
+    nodes.push(byId[k]); adj[k] = new Set();
+  });
+  W.files.forEach(function(f,k){
+    if (!byId[k]) return;
+    linksIn(f.text).forEach(function(l){
+      var r = resolve(l,k); if (!r || r===k || !byId[r]) return;
+      var a = k<r?k:r, b = k<r?r:k, id = a+"\u0000"+b;
+      if (seen[id]) return; seen[id]=1;
+      links.push({ source:a, target:b }); byId[a].deg++; byId[b].deg++; adj[a].add(b); adj[b].add(a);
+    });
+  });
+  var degs = nodes.map(function(n){ return n.deg; }).sort(function(a,b){ return b-a; });
+  G = { nodes:nodes, links:links, byId:byId, adj:adj, labelDeg: Math.max(3, degs[Math.min(7, degs.length-1)] || 3) };
+}
+function radius(n){ return 3.2 + Math.sqrt(n.deg)*1.9; }
+function shortLabel(t){ return t.length>26 ? t.slice(0,25)+"…" : t; }
+
+/* ---------- main graph ---------- */
+var FG = null, hidden = {}, hoverId = null, selId = null, hits = null, yearMode = false, fitted = false, lastClick = {id:null,t:0};
+function focusId(){ return hoverId && !hits ? hoverId : (selId || null); }
+function focusSet(){
+  var id = focusId();
+  if (id){ var s = new Set(G.adj[id]); s.add(id); return s; }
+  return hits;
+}
+function yearForce(){
+  var nodes = [];
+  function f(){
+    var ys = yearRange();
+    nodes.forEach(function(n){
+      if (!n.year) return;
+      if (yearMode) n.fx = (n.year - (ys[0]+ys[1])/2) * YEAR_W;
+      else if (n.fx !== undefined) n.fx = undefined;
+    });
+    if (!yearMode) return;
+    for (var i=0;i<nodes.length;i++) for (var j=i+1;j<nodes.length;j++){
+      var p = nodes[i], q = nodes[j];
+      if (!p.year || p.year!==q.year) continue;
+      var dy = q.y - p.y, gap = 34;
+      if (Math.abs(dy) < gap){ var push = (gap - Math.abs(dy)) / 2 * (dy<0?-1:1); p.vy -= push*0.5; q.vy += push*0.5; }
+    }
+  }
+  f.initialize = function(ns){ nodes = ns; };
+  return f;
+}
+var YEAR_W = 220;
+function yearRange(){ var a=9999,b=0; G.nodes.forEach(function(n){ if(n.year){ a=Math.min(a,n.year); b=Math.max(b,n.year); } }); return [a,b]; }
+function visibleData(){
+  var keep = {}; var nodes = G.nodes.filter(function(n){ if (hidden[n.folder]) return false; keep[n.id]=1; return true; });
+  var links = G.links.filter(function(l){ var s = l.source.id||l.source, t = l.target.id||l.target; return keep[s] && keep[t]; });
+  return { nodes:nodes, links:links };
+}
+function drawNode(n, ctx, scale){
+  var fs = focusSet(), on = !fs || fs.has(n.id), r = radius(n);
+  ctx.globalAlpha = on ? 1 : 0.14;
+  ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+  ctx.lineWidth = (n.id===selId ? 3 : 1.4)/scale; ctx.strokeStyle = n.id===selId ? CSS["--text"] : CSS["--canvas"]; ctx.stroke();
+  var showLabel = fs ? fs.has(n.id) : (scale > 2.2 || (n.deg >= G.labelDeg && scale > 0.9) || (yearMode && n.year && scale > 1.1));
+  if (showLabel){
+    var size = Math.max(11/scale, 2.2);
+    ctx.font = (n.id===selId||n.id===hoverId ? "700 " : "500 ") + size + 'px "Noto Sans KR", sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var label = shortLabel(n.title), y = n.y + r + 2/scale;
+    ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(label, n.x, y);
+    ctx.fillStyle = CSS["--text"]; ctx.fillText(label, n.x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function linkOn(l){ var fs = focusSet(); if (!fs) return null; var s=l.source.id||l.source, t=l.target.id||l.target; var id = focusId(); return id ? (s===id||t===id) : (fs.has(s)&&fs.has(t)); }
+function drawYears(ctx, scale){
+  if (!yearMode || !FG) return;
+  var ys = yearRange(); if (ys[0]>ys[1]) return;
+  var top = FG.screen2GraphCoords(0, 110).y, bot = FG.screen2GraphCoords(0, $("home").clientHeight - 60).y;
+  ctx.save();
+  for (var y=ys[0]; y<=ys[1]; y++){
+    var x = (y - (ys[0]+ys[1])/2) * YEAR_W;
+    ctx.strokeStyle = CSS["--edge"]; ctx.globalAlpha = 0.6; ctx.lineWidth = 1/scale; ctx.setLineDash([4/scale, 4/scale]);
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, bot); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.font = "700 " + (13/scale) + 'px "Noto Sans KR", sans-serif'; ctx.fillStyle = CSS["--muted"]; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(String(y), x, top);
+  }
+  ctx.restore();
+}
+function mountGraph(){
+  readCSS();
+  var el = $("graph");
+  if (FG){ FG._destructor && FG._destructor(); el.innerHTML = ""; FG = null; }
+  fitted = false; selId = null; hoverId = null; hits = null;
+  FG = ForceGraph()(el)
+    .width(el.clientWidth).height(el.clientHeight)
+    .backgroundColor("rgba(0,0,0,0)")
+    .graphData(visibleData())
+    .nodeId("id").nodeLabel(function(){ return ""; })
+    .nodeCanvasObject(drawNode)
+    .nodePointerAreaPaint(function(n, color, ctx){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, radius(n)+3, 0, 2*Math.PI); ctx.fill(); })
+    .linkColor(function(l){ var o = linkOn(l); return o===true ? CSS["--accent"] : CSS["--edge"]; })
+    .linkWidth(function(l){ return linkOn(l)===true ? 1.8 : 0.8; })
+    .linkVisibility(function(l){ return linkOn(l)!==false; })
+    .autoPauseRedraw(false)
+    .cooldownTicks(300)
+    .onRenderFramePre(drawYears)
+    .onNodeHover(function(n){ hoverId = n ? n.id : null; el.style.cursor = n ? "pointer" : ""; })
+    .onNodeClick(function(n){
+      var t = Date.now();
+      if (lastClick.id===n.id && t-lastClick.t < 400){ location.hash = "#/"+encodeURI(n.id); return; }
+      lastClick = { id:n.id, t:t }; select(n.id);
+    })
+    .onBackgroundClick(function(){ select(null); })
+    .onEngineStop(function(){ if (!fitted){ fitted = true; FG.zoomToFit(500, 80); setTimeout(function(){ if (FG && FG.zoom() > 2.4) FG.zoom(2.4, 300); }, 520); } });
+  el.onmouseleave = function(){ hoverId = null; };
+  FG.d3Force("charge").strength(-160);
+  FG.d3Force("link").distance(function(l){ return 40 + 6*Math.sqrt(Math.min(l.source.deg||1, l.target.deg||1)); });
+  FG.d3Force("year", yearForce());
+}
+function select(id){
+  selId = id; hoverId = null;
+  var p = $("panel");
+  if (!id){ p.hidden = true; return; }
+  var f = W.files.get(id), n = G.byId[id]; if (!f || !n){ p.hidden = true; return; }
+  var nb = Array.from(G.adj[id]).map(function(k){ return G.byId[k]; }).filter(Boolean)
+    .sort(function(a,b){ var ia=FOLDER_ORDER.indexOf(a.folder), ib=FOLDER_ORDER.indexOf(b.folder); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || a.title.localeCompare(b.title,"ko"); });
+  p.innerHTML = '<button class="x" type="button" aria-label="닫기">×</button>'+
+    '<div class="ph"><div class="kind">'+dotHTML(n.folder)+esc(FOLDER_LABEL[n.folder]||n.folder||"맨 위")+'</div><h2>'+esc(f.title)+'</h2>'+badgesHTML(f, true)+'</div>'+
+    '<div class="pb">'+(summaryOf(f) ? '<p class="sum">'+summaryOf(f)+'</p>' : '')+
+    '<h3>연결된 페이지 '+nb.length+'</h3>'+nb.map(function(m){ return '<button class="nb" type="button" data-id="'+esc(m.id)+'">'+dotHTML(m.folder)+'<span class="t">'+esc(m.title)+'</span></button>'; }).join("")+'</div>'+
+    '<div class="pf"><a class="btn primary" href="#/'+encodeURI(id)+'">페이지 열기</a></div>';
+  p.hidden = false;
+  p.querySelector(".x").onclick = function(){ select(null); };
+  p.querySelectorAll(".nb").forEach(function(b){
+    b.onclick = function(){ var m = G.byId[b.dataset.id]; select(m.id); if (FG && m.x!=null){ FG.centerAt(m.x, m.y, 600); } };
+    b.onmouseenter = function(){ hoverId = b.dataset.id; }; b.onmouseleave = function(){ hoverId = null; };
+  });
+}
+function summaryOf(f){
+  var m = /\*\*(?:한 줄 요약|정의|한 줄 정의|이번 강의 한 줄 요약)\*\*\s*[:：]\s*(.+)/.exec(f.body), s;
+  if (m) s = m[1];
+  else {
+    var lines = f.body.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^(#|>|\||-{3}|```|!\[)/.test(l); });
+    s = lines[0] || "";
+  }
+  if (s.length > 260) s = s.slice(0,258)+"…";
+  return inlineMD(s, f.key);
+}
+function badgesHTML(f, compact){
+  var fm = f.fm, b = [];
+  if (fm.year) b.push('<span class="badge">'+esc(fm.year)+'</span>');
+  if (fm.venue) b.push('<span class="badge">'+esc(fm.venue)+'</span>');
+  if (fm.week) b.push('<span class="badge">'+esc(fm.week)+'주차</span>');
+  if (fm.status) b.push('<span class="badge">'+esc(fm.status)+'</span>');
+  if (fm.mastery){ var ml={new:"새 개념",learning:"공부 중",mastered:"익힘"}[fm.mastery]||fm.mastery; b.push('<span class="badge m-'+esc(fm.mastery)+'">'+esc(ml)+'</span>'); }
+  if (f.folder==="ideas" || f.key==="my-research" || fm.private==="true") b.push('<span class="badge private">비공개</span>');
+  if (!compact) (Array.isArray(fm.tags)?fm.tags:[]).forEach(function(t){ b.push('<span class="badge">#'+esc(t)+'</span>'); });
+  return b.length ? '<div class="badges">'+b.join("")+'</div>' : '';
+}
+function renderLegend(){
+  var counts = {}; G.nodes.forEach(function(n){ counts[n.folder] = (counts[n.folder]||0)+1; });
+  $("legend").innerHTML = folderOrder(Object.keys(counts)).map(function(fd){
+    return '<button class="chip'+(hidden[fd]?' off':'')+'" type="button" data-fd="'+esc(fd)+'" title="눌러서 숨기기/보이기">'+dotHTML(fd)+esc(FOLDER_LABEL[fd]||fd)+' <span class="n">'+counts[fd]+'</span></button>';
+  }).join("");
+  $("legend").querySelectorAll(".chip").forEach(function(c){
+    c.onclick = function(){ var fd = c.dataset.fd; hidden[fd] = !hidden[fd]; c.classList.toggle("off", !!hidden[fd]); if (FG) FG.graphData(visibleData()); };
+  });
+}
+function renderOverlay(){
+  var g = groupFiles(), isStudy = W.edition==="study";
+  var main = isStudy ? [["lectures","강의"],["concepts","개념"]] : [["papers","논문"],["concepts","개념"]];
+  var nums = main.map(function(x){ return '<span><b>'+((g[x[0]]||[]).length)+'</b>'+x[1]+'</span>'; }).join("") +
+    '<span><b>'+G.links.length+'</b>연결</span>';
+  var extra = "";
+  if (isStudy){
+    var q = parseQuizLog(), t = today(), due = q ? q.rows.filter(function(r){ return r.next && r.next<=t; }).length : 0;
+    if (due) extra = '<a class="due" href="#/review/quiz-log">오늘 복습할 개념 '+due+'개 →</a>';
+  }
+  $("ovTitle").innerHTML = '<h1>'+esc(W.name)+'</h1><div class="nums">'+nums+'</div>'+extra;
+  var withYear = G.nodes.filter(function(n){ return n.year; }).length;
+  $("yearBtn").hidden = withYear < 3;
+  $("yearBtn").classList.toggle("on", yearMode);
+  var empty = G.links.length < 2;
+  $("ovEmpty").hidden = !empty;
+  if (empty) $("ovEmpty").innerHTML = '<h2>아직 그래프가 비어 있습니다</h2><p>'+(isStudy ? '<code>raw/lectures/</code>에 강의자료를 넣고' : '<code>raw/papers/</code>에 논문 PDF를 넣고')+' Codex에게 <code>$wiki-ingest</code>를 시키세요. 페이지가 생기고 서로 링크될 때마다 여기에 점과 선이 늘어납니다.</p>';
+}
 function parseQuizLog(){
   var f = W.files.get("review/quiz-log"); if (!f) return null;
   var lines = f.body.split(/\r?\n/).filter(function(l){ return /^\s*\|/.test(l); });
   if (lines.length<2) return { rows:[] };
   var cells = function(l){ return l.trim().replace(/^\||\|$/g,"").split("|").map(function(c){ return c.trim(); }); };
   var head = cells(lines[0]);
-  var ic = head.findIndex(function(h){ return /개념/.test(h); }), id = head.findIndex(function(h){ return /다음/.test(h); }), ir = head.findIndex(function(h){ return /결과/.test(h); });
+  var ic = head.findIndex(function(h){ return /개념/.test(h); }), id = head.findIndex(function(h){ return /다음/.test(h); });
   if (ic<0 || id<0) return { rows:[] };
   var latest = new Map();
   lines.slice(1).forEach(function(l){
     if (/^\s*\|\s*:?-{2,}/.test(l)) return;
     var c = cells(l); if (!c[ic]) return;
-    latest.set(c[ic], { concept:c[ic], next:c[id]||"", result:ir>=0?c[ir]:"" });
+    latest.set(c[ic], { concept:c[ic], next:c[id]||"" });
   });
   return { rows:Array.from(latest.values()) };
 }
-function renderDash(){
-  var v = $("view"), g = groupFiles(), t = today();
-  var isStudy = W.edition==="study";
-  var statKeys = isStudy ? ["courses","lectures","chapters","concepts","problems","answers"] : ["papers","concepts","metrics","groups","questions","answers"];
-  var stats = '<a class="stat" href="#/index"><div class="v">'+W.files.size+'</div><div class="k">전체 페이지</div></a>';
-  statKeys.forEach(function(k){ stats += '<div class="stat"><div class="v">'+((g[k]||[]).length)+'</div><div class="k">'+esc(FOLDER_LABEL[k])+'</div></div>'; });
 
-  var panels = "";
-  // review due (study) / open questions (research)
-  if (isStudy){
-    var q = parseQuizLog(), due = [], later = [];
-    if (q) q.rows.forEach(function(r){ (r.next && r.next<=t ? due : later).push(r); });
-    due.sort(function(a,b){ return a.next.localeCompare(b.next); });
-    var li = due.map(function(r){ return '<li><span>'+inlineMD(r.concept,"review/quiz-log")+'</span><span class="meta due">'+(r.next<t?"밀림 · ":"")+esc(r.next)+'</span></li>'; }).join("");
-    panels += '<div class="card panel"><h2>오늘 복습할 개념 '+(due.length?'<span class="due">'+due.length+'</span>':'')+'</h2>'+
-      (li ? '<ul>'+li+'</ul><p class="hint" style="margin:8px 0 0">Codex에게 <code>$wiki-quiz 오늘 복습할 거</code>라고 입력하세요.</p>'
-          : '<p class="empty">'+(q && q.rows.length ? "오늘은 복습할 개념이 없습니다. 다음 복습: "+esc(later.map(function(r){return r.next;}).sort()[0]||"–") : "아직 퀴즈 기록이 없습니다. Codex에게 <code>$wiki-quiz</code>로 첫 퀴즈를 받아 보세요.")+'</p>')+'</div>';
-    // mastery
-    var m = {new:0, learning:0, mastered:0};
-    (g.concepts||[]).forEach(function(f){ var k=(f.fm.mastery||"new"); if (m[k]===undefined) k="new"; m[k]++; });
-    var tot = m.new+m.learning+m.mastered;
-    panels += '<div class="card panel"><h2>개념 이해도</h2>'+(tot ?
-      '<div class="mbar"><span style="width:'+(m.mastered/tot*100)+'%;background:var(--accent)"></span><span style="width:'+(m.learning/tot*100)+'%;background:var(--warn)"></span><span style="width:'+(m.new/tot*100)+'%;background:var(--line)"></span></div>'+
-      '<div class="legend"><span><i style="background:var(--accent)"></i>익힘 '+m.mastered+'</span><span><i style="background:var(--warn)"></i>공부 중 '+m.learning+'</span><span><i style="background:var(--line)"></i>새 개념 '+m.new+'</span></div>'+
-      '<p class="hint" style="margin:8px 0 0">퀴즈를 맞히고 틀릴 때마다 Codex가 개념 카드의 <code>mastery</code>를 바꿉니다.</p>'
-      : '<p class="empty">개념 카드가 아직 없습니다. 자료를 넣고 <code>$wiki-ingest</code>를 실행하세요.</p>')+'</div>';
-  } else {
-    var qs = (g.questions||[]).map(function(f){ return '<li>'+linkTo(f.key)+'<span class="meta">'+esc(f.fm.status||"")+'</span></li>'; }).join("");
-    panels += '<div class="card panel"><h2>열린 연구 질문</h2>'+(qs?'<ul>'+qs+'</ul>':'<p class="empty">아직 없습니다. 논문을 소화하면 Codex가 문헌 공백을 여기에 정리합니다.</p>')+'</div>';
-    var ps = (g.papers||[]).slice().sort(function(a,b){ return String(b.fm.year||"").localeCompare(String(a.fm.year||"")); }).slice(0,8)
-      .map(function(f){ return '<li>'+linkTo(f.key)+'<span class="meta">'+esc(f.fm.year||"")+'</span></li>'; }).join("");
-    panels += '<div class="card panel"><h2>최근 연도 논문</h2>'+(ps?'<ul>'+ps+'</ul>':'<p class="empty">논문 PDF를 <code>raw/papers/</code>에 넣고 <code>$wiki-ingest</code>를 실행하세요.</p>')+'</div>';
-  }
-  // recent log
-  var lg = W.files.get("log"), logs = [];
-  if (lg) logs = lg.body.split(/\r?\n/).filter(function(l){ return /^\s*-\s+\S/.test(l); }).slice(-8).reverse();
-  panels += '<div class="card panel"><h2>최근 작업 일지</h2>'+(logs.length ? '<ul>'+logs.map(function(l){
-      var c = l.replace(/^\s*-\s+/,"").split("|").map(function(s){ return s.trim(); });
-      return '<li><span>'+esc(c[1]||"")+' · '+esc(c[2]||"")+(c[3]?' <span class="hint">'+esc(c[3])+'</span>':'')+'</span><span class="meta">'+esc(c[0]||"")+'</span></li>';
-    }).join("")+'</ul>' : '<p class="empty">일지가 비어 있습니다.</p>')+'</div>';
-  // recently modified
-  var rec = Array.from(W.files.values()).filter(function(f){ return f.key!=="log" && f.key!=="index"; }).sort(function(a,b){ return b.mtime-a.mtime; }).slice(0,8);
-  panels += '<div class="card panel"><h2>최근 바뀐 페이지</h2>'+(rec.length?'<ul>'+rec.map(function(f){
-      return '<li>'+linkTo(f.key)+'<span class="meta">'+esc(FOLDER_LABEL[f.folder]||f.folder)+'</span></li>'; }).join("")+'</ul>':'<p class="empty">없음</p>')+'</div>';
-  // missing links
-  if (W.missing.length){
-    var seen = {}, ms = W.missing.filter(function(x){ if (seen[x.target]) return false; seen[x.target]=1; return true; }).slice(0,10);
-    panels += '<div class="card panel"><h2>아직 없는 페이지로 가는 링크 '+W.missing.length+'</h2><ul>'+ms.map(function(x){
-      return '<li><span>'+esc(x.target)+'</span><span class="meta">'+linkTo(x.from, (W.files.get(x.from)||{}).title)+'</span></li>'; }).join("")+
-      '</ul><p class="hint" style="margin:8px 0 0">Codex에게 <code>$wiki-lint</code>를 시키면 정리해 줍니다.</p></div>';
-  }
-  v.innerHTML = '<div class="dash"><h1>'+esc(W.name)+'</h1><p class="sub">'+(isStudy?"학습용":"연구자용")+' 위키 · '+esc(t)+' 기준'+(W.demo?' · 가상의 예시 내용입니다':'')+'</p>'+
-    '<div class="stats">'+stats+'</div><div class="panels">'+panels+'</div>'+
-    (W.files.has("index") ? '<p style="margin-top:24px"><a class="btn" href="#/index">위키 목차 열기</a></p>' : '')+'</div>';
-}
+/* ---------- page view with local graph ---------- */
+var LG = null;
 function renderPage(key){
-  var v = $("view"), f = W.files.get(key);
+  var v = $("pageView"), f = W.files.get(key);
+  if (LG){ LG._destructor && LG._destructor(); LG = null; }
   if (!f){
-    v.innerHTML = '<div class="md"><h1>'+esc(key.split("/").pop())+'</h1><p>아직 없는 페이지입니다. Codex에게 "'+esc(key.split("/").pop())+' 페이지 만들어줘"라고 하거나 <code>$wiki-lint</code>로 정리하세요.</p><p><a href="#/">대시보드로</a></p></div>';
+    v.innerHTML = '<div class="pagewrap"><div class="md"><h1>'+esc(key.split("/").pop())+'</h1><p>아직 없는 페이지입니다. Codex에게 "'+esc(key.split("/").pop())+' 페이지 만들어줘"라고 하거나 <code>$wiki-lint</code>로 정리하세요.</p><p><a href="#/">그래프로 돌아가기</a></p></div></div>';
     return;
   }
-  var fm = f.fm, b = [];
-  if (fm.type) b.push('<span class="badge">'+esc(fm.type)+'</span>');
-  if (fm.week) b.push('<span class="badge">'+esc(fm.week)+'주차</span>');
-  if (fm.year) b.push('<span class="badge">'+esc(fm.year)+'</span>');
-  if (fm.venue) b.push('<span class="badge">'+esc(fm.venue)+'</span>');
-  if (fm.status) b.push('<span class="badge">'+esc(fm.status)+'</span>');
-  if (fm.mastery){ var ml={new:"새 개념",learning:"공부 중",mastered:"익힘"}[fm.mastery]||fm.mastery; b.push('<span class="badge m-'+esc(fm.mastery)+'">'+esc(ml)+'</span>'); }
-  if (f.folder==="ideas" || key==="my-research" || fm.private==="true") b.push('<span class="badge private">비공개</span>');
-  (Array.isArray(fm.tags)?fm.tags:[]).forEach(function(t){ b.push('<span class="badge">#'+esc(t)+'</span>'); });
-  var course = typeof fm.course==="string" && /\[\[/.test(fm.course) ? inlineMD(fm.course, key) : (fm.course?esc(fm.course):"");
-  var obs = W.demo ? "" : ' · <a href="obsidian://open?vault='+encodeURIComponent(W.name)+'&file='+encodeURIComponent("wiki/"+key)+'">Obsidian에서 열기</a>';
-  v.innerHTML = '<div class="crumb"><span>wiki/'+esc(key)+'.md</span>'+(course?'<span>· '+course+'</span>':'')+'</div>'+(b.length?'<div class="badges">'+b.join("")+'</div>':'');
-  v.appendChild(renderMD(f.body, key));
-  var bl = Array.from(W.backlinks.get(key)||[]);
-  var foot = document.createElement("div");
-  foot.innerHTML = (bl.length ? '<div class="backlinks"><h2>이 페이지를 가리키는 페이지 '+bl.length+'</h2>'+bl.sort().map(function(k){ return linkTo(k); }).join("")+'</div>' : '')+
-    '<p class="pagefoot">읽기 전용입니다. 고치려면 Codex에게 말하세요'+obs+'.</p>';
-  v.appendChild(foot);
+  var obs = W.demo ? "" : '<a href="obsidian://open?vault='+encodeURIComponent(W.name)+'&file='+encodeURIComponent("wiki/"+key)+'">Obsidian에서 열기</a>';
+  v.innerHTML = '<div class="pagewrap"><article><div class="crumb"><a href="#/">← 그래프</a><span>'+dotHTML(f.folder)+' '+esc(FOLDER_LABEL[f.folder]||"맨 위")+'</span><code>wiki/'+esc(key)+'.md</code></div>'+badgesHTML(f,false)+'<div id="mdHost"></div></article><aside class="rail" id="rail"></aside></div>';
+  $("mdHost").appendChild(renderMD(f.body, key));
+  var nb = G.adj[key] ? Array.from(G.adj[key]) : [];
+  var bl = Array.from(W.backlinks.get(key)||[]).filter(function(k){ return k!=="index" && k!=="log"; });
+  var rail = '';
+  if (nb.length) rail += '<div class="card"><h2><span>주변 연결</span><span>'+nb.length+'</span></h2><div id="local"></div></div>';
+  if (bl.length) rail += '<div class="card bl"><h2><span>이 페이지를 가리키는 페이지</span><span>'+bl.length+'</span></h2>'+bl.sort().map(function(k){ var g=W.files.get(k); return '<a href="#/'+encodeURI(k)+'">'+dotHTML(g.folder)+'<span>'+esc(g.title)+'</span></a>'; }).join("")+'</div>';
+  rail += '<p class="pagefoot">읽기 전용입니다. 고치려면 Codex에게 말하세요.'+(obs?' '+obs:'')+'</p>';
+  $("rail").innerHTML = rail;
+  if (nb.length) mountLocal(key, nb);
 }
-function renderSearch(q){
-  if (!q){ buildTree(); markNav(decodeURI(location.hash.replace(/^#\/?/,""))||null); return; }
+function mountLocal(key, nb){
+  var el = $("local"), ids = new Set(nb.concat([key]));
+  var nodes = Array.from(ids).map(function(k){ var n = G.byId[k]; return { id:k, title:n.title, folder:n.folder, deg:n.deg, me:k===key }; });
+  var links = G.links.map(function(l){ return { s:l.source.id||l.source, t:l.target.id||l.target }; })
+    .filter(function(l){ return ids.has(l.s) && ids.has(l.t); }).map(function(l){ return { source:l.s, target:l.t }; });
+  var hov = null;
+  LG = ForceGraph()(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
+    .graphData({ nodes:nodes, links:links }).nodeLabel(function(){ return ""; })
+    .nodeCanvasObject(function(n, ctx, scale){
+      var r = n.me ? 7 : 4.5;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+      ctx.lineWidth = (n.me?2.5:1.2)/scale; ctx.strokeStyle = n.me ? CSS["--text"] : CSS["--canvas"]; ctx.stroke();
+      if (n.me || n.id===hov || nodes.length <= 9){
+        ctx.font = (n.me?"700 ":"500 ")+Math.max(10.5/scale,2)+'px "Noto Sans KR", sans-serif'; ctx.textAlign="center"; ctx.textBaseline="top";
+        var lb = shortLabel(n.title); ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(lb, n.x, n.y+r+2/scale); ctx.fillStyle = CSS["--text"]; ctx.fillText(lb, n.x, n.y+r+2/scale);
+      }
+    })
+    .nodePointerAreaPaint(function(n, color, ctx){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, 8, 0, 2*Math.PI); ctx.fill(); })
+    .linkColor(function(){ return CSS["--edge"]; }).linkWidth(1)
+    .autoPauseRedraw(false).cooldownTicks(150)
+    .onNodeHover(function(n){ hov = n ? n.id : null; el.style.cursor = n && !n.me ? "pointer" : ""; })
+    .onNodeClick(function(n){ if (!n.me) location.hash = "#/"+encodeURI(n.id); })
+    .onEngineStop(function(){ LG && LG.zoomToFit(300, 34); });
+  LG.d3Force("charge").strength(-120);
+}
+
+/* ---------- views & routing ---------- */
+function groupFiles(){
+  var g = {};
+  W.files.forEach(function(f){ (g[f.folder] = g[f.folder] || []).push(f); });
+  return g;
+}
+function folderOrder(keys){
+  return keys.sort(function(a,b){ var ia=FOLDER_ORDER.indexOf(a), ib=FOLDER_ORDER.indexOf(b); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || a.localeCompare(b); });
+}
+function showApp(){
+  dropPreview();
+  $("landing").hidden = true;
+  ["searchBox","closeBtn","graphBtn"].forEach(function(id){ $(id).hidden = false; });
+  $("indexBtn").hidden = !W.files.has("index");
+  $("reloadBtn").hidden = !W.handle;
+  $("demoFlag").hidden = !W.demo;
+  $("demoFlag").textContent = W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
+  $("vaultName").textContent = W.name;
+  document.title = W.name + " · LLM Wiki 뷰어";
+  hidden = {}; yearMode = false;
+  buildGraph(); renderLegend(); renderOverlay();
+  $("home").hidden = false; mountGraph();
+  route();
+}
+function route(){
+  closeResults();
+  if ($("landing").hidden===false) return;
+  var h = decodeURI(location.hash.replace(/^#\/?/,""));
+  var onHome = !h;
+  $("home").hidden = !onHome; $("pageView").hidden = onHome;
+  $("graphBtn").classList.toggle("on", onHome);
+  $("indexBtn").classList.toggle("on", h==="index");
+  if (onHome){ if (LG){ LG._destructor && LG._destructor(); LG = null; } $("pageView").innerHTML = ""; resizeGraph(); }
+  else { select(null); renderPage(h); window.scrollTo(0,0); }
+}
+function resizeGraph(){ if (FG && !$("home").hidden){ var el=$("graph"); FG.width(el.clientWidth).height(el.clientHeight); } }
+
+/* ---------- search ---------- */
+var resIdx = 0, resList = [];
+function closeResults(){ $("results").hidden = true; }
+function runSearch(q){
+  var box = $("results");
+  if (selId) select(null);
+  if (!q){ box.hidden = true; hits = null; return; }
   var terms = q.toLowerCase().split(/\s+/).filter(Boolean), res = [];
   W.files.forEach(function(f){
     var hay = (f.title+"\n"+f.body).toLowerCase(), score = 0, ok = true;
-    terms.forEach(function(t){ var i = hay.indexOf(t); if (i<0) ok=false; else score += (f.title.toLowerCase().indexOf(t)>=0?10:1); });
+    terms.forEach(function(t){ if (hay.indexOf(t)<0) ok=false; else score += (f.title.toLowerCase().indexOf(t)>=0?10:1); });
     if (ok) res.push({ f:f, score:score });
   });
   res.sort(function(a,b){ return b.score-a.score; });
-  var hl = function(s){ var out = esc(s); terms.forEach(function(t){ out = out.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/&/g,"&amp;").replace(/</g,"&lt;"),"gi"), function(m){ return "<mark>"+m+"</mark>"; }); }); return out; };
-  $("tree").innerHTML = res.length ? res.slice(0,50).map(function(r){
-    var body = r.f.body.replace(/\s+/g," "), i = body.toLowerCase().indexOf(terms[0]);
-    var snip = i>=0 ? (i>30?"…":"")+body.slice(Math.max(0,i-30), i+70)+"…" : "";
-    return '<a class="res" href="#/'+encodeURI(r.f.key)+'"><div class="t">'+hl(r.f.title)+'</div><div class="p">'+esc(r.f.key)+'</div>'+(snip?'<div class="s">'+hl(snip)+'</div>':'')+'</a>';
-  }).join("") : '<p class="hint" style="padding:8px">"'+esc(q)+'"가 들어간 페이지가 없습니다. 위키에 없는 내용은 Codex에게 물어보세요.</p>';
+  resList = res; resIdx = 0;
+  hits = new Set(res.map(function(r){ return r.f.key; }));
+  var hl = function(s){ var out = esc(s); terms.forEach(function(t){ out = out.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), function(m){ return "<mark>"+m+"</mark>"; }); }); return out; };
+  box.innerHTML = res.length ? res.slice(0,8).map(function(r,i){
+    var body = r.f.body.replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g,"$2").replace(/[#*`>|]+/g," ").replace(/-{3,}/g," ").replace(/\s+/g," ").trim(), j = body.toLowerCase().indexOf(terms[0]);
+    var snip = j>=0 ? (j>24?"…":"")+body.slice(Math.max(0,j-24), j+60)+"…" : "";
+    return '<a class="res'+(i===0?' sel':'')+'" href="#/'+encodeURI(r.f.key)+'"><div class="t">'+dotHTML(r.f.folder)+hl(r.f.title)+'</div>'+(snip?'<div class="s">'+hl(snip)+'</div>':'')+'</a>';
+  }).join("") + (res.length>8 ? '<div class="res"><div class="none">그 밖에 '+(res.length-8)+'개. 그래프에 강조 표시했습니다.</div></div>' : '')
+  : '<div class="res"><div class="none">"'+esc(q)+'"가 들어간 페이지가 없습니다. 위키에 없는 내용은 Codex에게 물어보세요.</div></div>';
+  box.hidden = false;
 }
 
 /* ---------- remember folder (Chrome/Edge) ---------- */
@@ -586,21 +809,43 @@ async function openPicker(){
 
 /* ---------- events ---------- */
 $("openBtn").addEventListener("click", openPicker);
-$("demoBtn").addEventListener("click", function(){ location.hash = "#/"; loadDemo(); });
-$("demoRBtn").addEventListener("click", function(){ location.hash = "#/"; loadDemoResearch(); });
+$("demoBtn").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null,"","?demo#/"); loadDemo(); });
+$("demoRBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=research#/"); loadDemoResearch(); });
 $("dirInput").addEventListener("change", async function(){ try{ W.handle=null; await loadFromInput(this.files); } catch(e){ showErr(e); } this.value=""; });
-$("reloadBtn").addEventListener("click", async function(){ if (!W.handle) return; try{ await loadFromHandle(W.handle); }catch(e){ alertless(e); } });
-$("closeBtn").addEventListener("click", function(){ W.files=new Map(); W.handle=null; $("app").hidden=true; $("landing").hidden=false; ["menuBtn","closeBtn","reloadBtn","demoFlag"].forEach(function(id){ $(id).hidden=true; }); $("vaultName").textContent=""; document.title="LLM Wiki 뷰어"; history.replaceState(null,"",location.pathname); initResume(); });
-$("menuBtn").addEventListener("click", function(){ document.body.classList.toggle("menu-open"); });
-$("q").addEventListener("input", function(){ renderSearch(this.value.trim()); });
-$("themeBtn").addEventListener("click", function(){
-  var cur = document.documentElement.getAttribute("data-theme");
-  var dark = cur ? cur==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  var next = dark ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); store("llmwiki-theme", next);
+$("reloadBtn").addEventListener("click", async function(){ if (!W.handle) return; var h = location.hash; try{ await loadFromHandle(W.handle); location.hash = h; route(); }catch(e){ alert("다시 읽지 못했습니다: "+(e&&e.message||e)); } });
+$("closeBtn").addEventListener("click", function(){
+  if (FG){ FG._destructor && FG._destructor(); FG = null; $("graph").innerHTML = ""; }
+  W.files=new Map(); W.handle=null; W.demo=false;
+  $("home").hidden=true; $("pageView").hidden=true; $("pageView").innerHTML=""; $("panel").hidden=true; $("landing").hidden=false;
+  ["closeBtn","reloadBtn","demoFlag","searchBox","graphBtn","indexBtn"].forEach(function(id){ $(id).hidden=true; });
+  $("vaultName").textContent=""; document.title="LLM Wiki 뷰어"; history.replaceState(null,"",location.pathname); initResume(); initPreview();
 });
+$("q").addEventListener("input", function(){ runSearch(this.value.trim()); });
+$("q").addEventListener("keydown", function(e){
+  var items = $("results").querySelectorAll("a.res");
+  if (e.key==="Escape"){ this.value=""; runSearch(""); this.blur(); return; }
+  if (!items.length) return;
+  if (e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); resIdx = (resIdx + (e.key==="ArrowDown"?1:-1) + items.length) % items.length; items.forEach(function(a,i){ a.classList.toggle("sel", i===resIdx); }); }
+  if (e.key==="Enter"){ e.preventDefault(); location.hash = items[resIdx].getAttribute("href"); this.blur(); }
+});
+$("q").addEventListener("focus", function(){ if (this.value.trim()) runSearch(this.value.trim()); });
+document.addEventListener("click", function(e){ if (!$("searchBox").contains(e.target)) closeResults(); });
+$("results").addEventListener("click", function(e){ if (e.target.closest("a.res")) { closeResults(); } });
+document.addEventListener("keydown", function(e){ if (e.key==="/" && document.activeElement!==$("q") && !$("searchBox").hidden){ e.preventDefault(); $("q").focus(); } });
+$("fitBtn").addEventListener("click", function(){ if (FG) FG.zoomToFit(500, 70); });
+$("yearBtn").addEventListener("click", function(){
+  yearMode = !yearMode; this.classList.toggle("on", yearMode);
+  if (FG){ fitted = false; FG.d3ReheatSimulation(); }
+});
+$("themeBtn").addEventListener("click", function(){
+  var next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); store("llmwiki-theme", next);
+  readCSS(); if (!$("home").hidden) renderLegend(); else if (W.files.size) route();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ readCSS(); if (W.files.size) renderLegend(); });
 window.addEventListener("hashchange", route);
-function alertless(e){ var v=$("view"); var d=document.createElement("div"); d.className="err"; d.textContent="다시 읽지 못했습니다: "+(e&&e.message||e); v.prepend(d); }
+window.addEventListener("resize", resizeGraph);
 var th = load("llmwiki-theme"); if (th) document.documentElement.setAttribute("data-theme", th);
+readCSS();
 
 async function initResume(){
   var btn = $("resumeBtn"); btn.hidden = true;
@@ -617,7 +862,7 @@ async function initResume(){
   };
 }
 initResume();
-if (/[?&]demo=research\b/.test(location.search)) loadDemoResearch(); else if (/[?&]demo\b/.test(location.search)) loadDemo();
+if (/[?&]demo=research\b/.test(location.search)) loadDemoResearch(); else if (/[?&]demo\b/.test(location.search)) loadDemo(); else initPreview();
 })();
 </script>
 </body>
