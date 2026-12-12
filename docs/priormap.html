@@ -87,6 +87,7 @@ nav.tabs{display:flex;gap:0;background:var(--band);padding:0 16px;overflow-x:aut
 nav.tabs button{border:0;background:none;padding:13px 20px 11px;cursor:pointer;color:#fff;font:600 15.5px/1.2 "Open Sans","Noto Sans KR",sans-serif;white-space:nowrap;border-bottom:4px solid transparent;display:flex;align-items:center;gap:8px}
 nav.tabs button:hover{background:rgba(0,0,0,.14)}
 nav.tabs button.on{background:var(--surface);color:var(--accent);border-bottom-color:var(--surface)}
+nav.tabs button .no{opacity:.85;margin-right:-3px}
 nav.tabs button .n{font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:1px 7px;border-radius:99px}
 nav.tabs button.on .n{background:var(--accent-soft)}
 nav.tabs .hint{color:#fff;opacity:.9;font-size:12.5px;align-self:center;margin-left:auto;padding-left:16px;white-space:nowrap}
@@ -234,13 +235,13 @@ table.fom td .cite{font-weight:700}
     <span class="flag" id="flag" hidden></span>
   </div>
   <nav class="tabs" id="tabs" aria-label="보기 선택">
-    <button data-tab="map" class="on">Pareto 지도 · Research Gap</button>
-    <button data-tab="table">Comparison Table <span class="n" id="nTable"></span></button>
-    <button data-tab="circ">회로 기법 찾기 <span class="n" id="nCirc"></span></button>
-    <button data-tab="graph">Knowledge Graph</button>
-    <button data-tab="list">전체 논문 목록 <span class="n" id="nAll"></span></button>
-    <button data-tab="qa">질의응답 예시</button>
-    <button data-tab="own">내 위키로 쓰기</button>
+    <button data-tab="map" class="on"><span class="no">1.</span> Pareto 지도 · Research Gap</button>
+    <button data-tab="table"><span class="no">2.</span> Comparison Table <span class="n" id="nTable"></span></button>
+    <button data-tab="graph"><span class="no">3.</span> Knowledge Graph</button>
+    <button data-tab="circ"><span class="no">4.</span> 회로 기법 찾기 <span class="n" id="nCirc"></span></button>
+    <button data-tab="list"><span class="no">5.</span> 전체 논문 목록 <span class="n" id="nAll"></span></button>
+    <button data-tab="qa"><span class="no">6.</span> 질의응답 예시</button>
+    <button data-tab="own"><span class="no">7.</span> 내 위키로 쓰기</button>
     <span class="hint">▲ 탭을 눌러 보기를 바꾸세요</span>
   </nav>
 </header>
