@@ -4,7 +4,7 @@ ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고
 질문하면 위키 목차에서 출발해 관련 페이지만 읽고 **쪽·슬라이드 번호 출처와 함께** 답합니다.
 [Andrej Karpathy의 LLM Wiki 아이디어](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)를 바로 쓸 수 있게 만든 템플릿입니다.
 
-**👉 클릭해서 보는 안내 사이트: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/** (설치 명령 복사, 3분 시작, 예시 대화, FAQ)
+**👉 클릭해서 보는 안내 사이트: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/** (설치 명령 복사, 설치 후 할 일, 예시 대화, FAQ)
 **👉 내 위키를 브라우저에서 보기: https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/viewer.html** (폴더를 골라 읽기 전용으로 열기, 파일은 PC 밖으로 나가지 않음)
 
 ## 두 가지 판
@@ -25,7 +25,7 @@ ChatGPT Edu의 **Codex**가 논문, 강의자료, 교재를 읽고, 요약하고
 
 설치 명령을 실행하면 판을 고른 뒤, 아래 세 가지를 하나씩 **동의를 묻고** 진행합니다. 모두 Enter(예)만 누르면 끝납니다. 기존 폴더는 덮어쓰지 않습니다.
 
-- **Obsidian**(위키 그래프 보기): 없으면 설치(Windows는 winget 또는 공식 설치 파일, Mac은 Homebrew 또는 공식 dmg)하고 보관소로 등록해 엽니다.
+- **Obsidian**(위키 그래프 보기): 없으면 설치(Windows는 winget 또는 공식 설치 파일, Mac은 Homebrew 또는 공식 dmg)하고 보관함으로 등록해 엽니다. Obsidian이 켜져 있으면 닫아 달라고 한 번 묻습니다.
 - **Python + pypdf**(PDF를 쪽 번호와 함께 읽기): 없으면 설치합니다. 거절해도 위키는 그대로 쓸 수 있습니다.
 - **예시 자료**: 빈 위키를 바로 시험해 볼 수 있게 공개 자료를 원 출처에서 받아 둡니다. ([목록과 라이선스](#예시-자료))
 
@@ -74,18 +74,25 @@ https://github.com/proton0902/llm-wiki-kit-ChatGPT-Edu 의 README를 읽고, 학
 
 ---
 
-## 3분 시작하기
+## 설치 후 처음 할 일
 
-1. **자료 넣기**
+설치 창 마지막에 나온 **위키 폴더 경로**(기본: Windows `C:\Users\<이름>\Study-Wiki`, Mac `~/Study-Wiki`, 연구자용은 `LLM-Wiki`)를 Obsidian과 Codex 양쪽에서 엽니다. 괄호 안은 영어 화면의 이름입니다. [안내 사이트](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/#after)에도 같은 내용이 있습니다.
+
+1. **Obsidian에서 위키 폴더 열기** (설치 중 Obsidian에 y라고 했고 Obsidian이 꺼져 있었다면 이미 열려 있음)
+   1. 왼쪽 아래 **보관함 이름** 클릭 → **"보관함 관리하기..."**(Manage vaults...). 처음 켜서 시작 화면이 보이면 건너뜁니다.
+   2. **"보관함 폴더 열기"**(Open folder as vault) 줄의 **[열기]**(Open). "새 보관함 생성"이 아닙니다.
+   3. 폴더 선택 창에서 위키 폴더 자체를 고릅니다. Windows는 주소창에 경로를 붙여넣고 Enter, Mac은 Cmd+Shift+G 후 붙여넣고 Enter. 그다음 **[폴더 선택]**(Mac은 [열기]).
+   4. "이 보관함의 작성자를 신뢰하시나요?" 창이 뜨면 어느 버튼이든 괜찮습니다(플러그인 없음).
+   5. 왼쪽에 `wiki`, `raw`, `AGENTS.md`가 보이면 성공. 자세한 내용은 위키 폴더 안 [`Obsidian 사용법.md`](editions/study/Obsidian%20사용법.md).
+2. **Codex에서 같은 폴더 열기**: ChatGPT 데스크톱 앱에 학교 계정(ChatGPT Edu)으로 로그인 → Codex에서 **새 프로젝트 추가**(Add new project, Ctrl+O / Cmd+O) → 같은 위키 폴더 선택. 터미널이라면 위키 폴더에서 `codex`.
+3. **`$wiki-setup`** (처음 한 번): 연구 분야(또는 이번 학기 과목)를 묻고 위키를 맞춰 줍니다. 예시 자료라면 학습용은 "MIT 6.034 인공지능 한 과목, 예시 자료 폴더 그대로 써줘", 연구자용은 "분야는 RAG(검색 증강 생성)"이라고 답하면 됩니다.
+4. **`$wiki-ingest`**: `raw/`의 자료를 하나씩 읽어 `wiki/`에 페이지를 만들고 연결합니다. 예시 자료를 받았다면 이미 들어 있습니다. 내 자료는 아래 폴더에 넣고 다시 `$wiki-ingest`.
    - 연구자용: 논문 PDF → `raw/papers/`
    - 학습용: 강의 슬라이드 → `raw/lectures/<과목>/`, 교재 → `raw/textbooks/`, 필기 → `raw/notes/`
-2. **Codex로 폴더 열기**: ChatGPT 데스크톱 앱의 Codex, VS Code 확장, 또는 터미널에서 `codex`. 학교 계정(ChatGPT Edu)으로 로그인합니다.
-3. **`$wiki-setup`**: 연구 분야(또는 이번 학기 과목)를 묻고 위키를 맞춰 줍니다.
-4. **`$wiki-ingest`**: 넣은 자료를 하나씩 읽어 페이지를 만들고 연결합니다.
-5. **그냥 질문하기**
-   - 연구자용: "전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘"
-   - 학습용: "3주차에 나온 테브난 등가회로를 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘"
-6. **Obsidian으로 보기**: 그래프 뷰에서 페이지 종류가 색으로 구분됩니다. 설치·사용법은 위키 폴더 안의 [`Obsidian 사용법.md`](editions/research/Obsidian%20사용법.md)에 있습니다.
+5. **Obsidian에서 결과 확인**: `wiki/index.md`부터 열고, Ctrl+G(Mac은 Cmd+G)로 그래프 뷰. 페이지 종류가 색으로 구분됩니다.
+6. **공부·연구에 쓰기**
+   - 학습용: `$wiki-quiz`(퀴즈 복습), `$wiki-exam`(시험 대비 요약), 또는 "3주차에 나온 테브난 등가회로를 쉽게 설명해줘"
+   - 연구자용: `$wiki-compare`(선행연구 비교표), `$wiki-novelty`(아이디어 중복 확인), 또는 "전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘"
 
 ## 명령
 
@@ -162,7 +169,7 @@ LLM Wiki는 한 번 소화한 내용이 페이지로 남아 다음 질문, 다�
 
 ## 보안
 
-- **설치 스크립트가 하는 일**: GitHub에서 이 저장소 압축 파일을 받아 새 폴더에 복사하는 것이 전부입니다. 관리자 권한(sudo)을 쓰지 않고, 기존 폴더를 덮어쓰지 않으며, 어떤 정보도 외부로 보내지 않습니다. Obsidian 설치(공식 Homebrew·winget)와 보관소 등록은 물어본 뒤에만 하고, Obsidian 설정 파일은 고치기 전에 `.bak`으로 백업합니다.
+- **설치 스크립트가 하는 일**: GitHub에서 이 저장소 압축 파일을 받아 새 폴더에 복사하는 것이 전부입니다. 관리자 권한(sudo)을 쓰지 않고, 기존 폴더를 덮어쓰지 않으며, 어떤 정보도 외부로 보내지 않습니다. Obsidian 설치(공식 Homebrew·winget)와 보관함 등록은 물어본 뒤에만 하고, Obsidian 설정 파일은 고치기 전에 `.bak`으로 백업합니다.
 - **실행 전에 직접 확인하려면**: [install.sh](install.sh), [install.ps1](install.ps1)을 먼저 읽어 보거나, 명령 대신 ZIP으로 받으세요. `curl … | bash` 방식은 이 저장소를 믿는다는 전제이므로, 저장소 관리자는 GitHub 2단계 인증을 켜 두어야 합니다.
 - **포함된 스크립트**(`scripts/`): 내 PC의 PDF·PPT·위키 파일만 읽고 인터넷에 접속하지 않습니다. 추가 설치 없이 표준 Python으로 동작합니다(PDF는 `pypdf`가 있으면 사용).
 - **Codex 권한**: Codex는 위키 폴더 안에서 작업하도록 설정해 쓰세요. 기본 권한(작업 폴더 쓰기, 그 밖의 동작은 승인 요청)을 권장하며, "전체 접근(full access)" 모드는 필요하지 않습니다.

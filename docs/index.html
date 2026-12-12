@@ -83,6 +83,9 @@ h3{font-size:18px;margin:0 0 6px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
 .steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
 .steps p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.steps ol.sub{margin:6px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+.steps ol.sub li{display:list-item;background:none;border:0;padding:2px 0;counter-increment:none}
+.steps ol.sub li::before{content:none}
 /* examples */
 .ex-tabs{margin-bottom:16px}
 .chat{display:grid;gap:12px}
@@ -126,7 +129,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
     <nav class="links" aria-label="목차">
       <a href="#edition">판 고르기</a>
       <a href="#install">설치</a>
-      <a href="#start">3분 시작</a>
+      <a href="#start">설치 후</a>
       <a href="#examples">예시</a>
       <a href="#commands">명령</a>
       <a href="#faq">FAQ</a>
@@ -219,17 +222,34 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 </section>
 
 <section id="start">
-  <div class="wrap">
+  <div class="wrap" id="after">
     <div class="eyebrow">3단계</div>
-    <h2>3분 시작하기</h2>
-    <p class="sub">설치한 다음 이 순서대로 하면 첫 답변까지 갑니다.</p>
+    <h2>설치 후 처음 할 일</h2>
+    <p class="sub">설치 창 마지막에 나온 <b>위키 폴더 경로</b>(예: <code>C:\Users\내이름\<span class="destDir">Study-Wiki</span></code>)를 Obsidian과 Codex 양쪽에서 엽니다. 괄호 안은 영어 화면의 이름입니다.</p>
     <ol class="steps">
-      <li><div><h3>자료 넣기</h3><p id="stepRaw">강의 슬라이드는 <code>raw/lectures/과목이름/</code>, 교재는 <code>raw/textbooks/</code>, 필기는 <code>raw/notes/</code>에 넣습니다. 파일 탐색기에서 끌어다 놓으면 됩니다.</p></div></li>
-      <li><div><h3>Codex로 위키 폴더 열기</h3><p>ChatGPT 데스크톱 앱의 Codex, VS Code 확장, 또는 터미널에서 위키 폴더로 이동해 <code>codex</code>. 학교 계정(ChatGPT Edu)으로 로그인합니다.</p></div></li>
-      <li><div><h3><code>$wiki-setup</code> 입력</h3><p id="stepSetup">이번 학기 과목을 묻고 과목 허브 페이지를 만들어 줍니다. 강의계획서가 있으면 같이 읽습니다.</p></div></li>
-      <li><div><h3><code>$wiki-ingest</code> 입력</h3><p>넣은 자료를 하나씩 읽고 페이지를 만들어 서로 연결합니다. 자료가 많으면 "1~3주차만 먼저"처럼 나눠서 시키세요.</p></div></li>
-      <li><div><h3>그냥 질문하기</h3><p id="stepAsk">"3주차 테브난 등가회로 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘"</p></div></li>
-      <li><div><h3>(선택) 위키 보기</h3><p>브라우저에서 바로 보려면 <a href="viewer.html">위키 뷰어</a>에서 위키 폴더를 여세요. 위키 폴더를 Obsidian 보관소로 열면 페이지 사이 연결을 그래프로 볼 수 있습니다. 폴더 안의 <code>Obsidian 사용법.md</code>를 참고하세요.</p></div></li>
+      <li><div><h3>Obsidian에서 위키 폴더 열기 (그래프로 보기)</h3>
+        <p>설치 중 Obsidian 질문에 y라고 했고 Obsidian이 꺼져 있었다면 이미 열려 있습니다. 아니라면 직접 엽니다.</p>
+        <ol class="sub">
+          <li><b>왼쪽 아래 보관함 이름</b>을 누르고 <b>"보관함 관리하기..."</b>(Manage vaults...)를 고릅니다. Obsidian을 처음 켜서 시작 화면이 보이면 이 단계는 건너뜁니다. 사이드바가 접혀 있으면 <kbd>Ctrl</kbd>+<kbd>P</kbd>(Mac은 <kbd>Cmd</kbd>+<kbd>P</kbd>) 후 "보관함 관리"를 입력해도 됩니다.</li>
+          <li><b>"보관함 폴더 열기"</b>(Open folder as vault) 줄의 <b>[열기]</b>(Open)를 누릅니다. "새 보관함 생성"(Create new vault)이 아닙니다.</li>
+          <li>폴더 선택 창에서 위키 폴더 <b><span class="destDir">Study-Wiki</span></b> 자체를 고릅니다. 경로로 바로 가려면 Windows는 창 위쪽 주소창에 붙여넣고 <kbd>Enter</kbd>, Mac은 <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>G</kbd> 후 붙여넣고 <kbd>Enter</kbd>. 폴더 안에 들어간 상태에서 <b>[폴더 선택]</b>(Mac은 [열기]). 안쪽의 <code>wiki</code>나 <code>raw</code>를 고르면 안 됩니다.</li>
+          <li><b>"이 보관함의 작성자를 신뢰하시나요?"</b> 창이 뜨면 어느 버튼이든 괜찮습니다. 이 위키는 커뮤니티 플러그인을 쓰지 않습니다.</li>
+          <li>왼쪽 파일 목록에 <code>wiki</code>, <code>raw</code>, <code>AGENTS.md</code>가 보이면 성공입니다.</li>
+        </ol></div></li>
+      <li><div><h3>Codex에서 같은 폴더 열기</h3>
+        <ol class="sub">
+          <li><b>ChatGPT 데스크톱 앱</b>을 열고 <b>학교 ChatGPT Edu 계정</b>으로 로그인합니다. 앱이 없으면 Windows는 Microsoft Store, Mac은 <a href="https://chatgpt.com/download">chatgpt.com/download</a>에서 받습니다.</li>
+          <li>Codex 화면에서 <b>새 프로젝트 추가</b>(Add new project, <kbd>Ctrl</kbd>+<kbd>O</kbd> / Mac은 <kbd>Cmd</kbd>+<kbd>O</kbd>)를 누르고 1단계와 <b>같은 위키 폴더</b>를 고릅니다.</li>
+          <li>터미널을 쓴다면 위키 폴더로 이동해 <code>codex</code>를 실행해도 같습니다. VS Code의 Codex 확장이라면 VS Code에서 위키 폴더를 엽니다.</li>
+          <li>작업 폴더가 위키 폴더가 아니면 <code>$wiki-setup</code> 같은 명령을 찾지 못합니다. 그럴 땐 폴더를 다시 고르고 Codex를 다시 시작하세요.</li>
+        </ol></div></li>
+      <li><div><h3><code>$wiki-setup</code> 입력 (처음 한 번)</h3><p id="stepSetup">이번 학기 과목을 묻고 과목 허브 페이지를 만들어 줍니다. 강의계획서가 있으면 같이 읽습니다.</p></div></li>
+      <li><div><h3><code>$wiki-ingest</code> 입력</h3><p>설치 때 예시 자료를 받았다면 이미 <code>raw/</code>에 들어 있으니 바로 입력하면 됩니다. 자료를 하나씩 읽고 <code>wiki/</code>에 페이지를 만들어 서로 연결합니다. 자료 3개면 보통 몇 분 걸립니다.</p>
+        <p id="stepRaw">강의 슬라이드는 <code>raw/lectures/과목이름/</code>, 교재는 <code>raw/textbooks/</code>, 필기는 <code>raw/notes/</code>에 넣습니다. 파일 탐색기에서 끌어다 놓으면 됩니다.</p>
+        <p>내 자료를 더 넣을 때마다 다시 <code>$wiki-ingest</code>. 자료가 많으면 "1~3주차만 먼저"처럼 나눠서 시키세요.</p></div></li>
+      <li><div><h3>Obsidian에서 결과 확인</h3><p>Obsidian 왼쪽의 <code>wiki</code> 폴더에 새 페이지가 생깁니다. <code>wiki/index.md</code>부터 열고, 보라색 링크를 눌러 따라가 보세요. <kbd>Ctrl</kbd>+<kbd>G</kbd>(Mac은 <kbd>Cmd</kbd>+<kbd>G</kbd>) 또는 왼쪽 막대의 그래프 아이콘으로 <b>그래프 뷰</b>를 열면 페이지 종류별 색으로 연결이 보입니다.</p></div></li>
+      <li><div><h3>공부·연구에 쓰기</h3><p id="stepAsk">"3주차 테브난 등가회로 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘"</p></div></li>
+      <li><div><h3>(선택) 브라우저로 보기</h3><p>Obsidian 없이 보려면 <a href="viewer.html">위키 뷰어</a>에서 위키 폴더를 여세요. 더 자세한 Obsidian 사용법은 위키 폴더 안의 <code>Obsidian 사용법.md</code>에 있습니다.</p></div></li>
     </ol>
   </div>
 </section>
@@ -507,13 +527,13 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
   var ED = {
     study:{label:"학습용", dir:"Study-Wiki", folder:"editions/study",
       raw:'강의 슬라이드는 <code>raw/lectures/과목이름/</code>, 교재는 <code>raw/textbooks/</code>, 필기는 <code>raw/notes/</code>에 넣습니다. 파일 탐색기에서 끌어다 놓으면 됩니다.',
-      setup:'이번 학기 과목을 묻고 과목 허브 페이지를 만들어 줍니다. 강의계획서가 있으면 같이 읽습니다.',
-      ask:'"3주차 테브난 등가회로 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘". 예시 자료라면 "6.034 1장을 한 장으로 요약하고 퀴즈 3개 내줘"',
+      setup:'이번 학기 과목과 시험 일정, 설명 수준을 묻고 과목 허브 페이지를 만들어 줍니다. 강의계획서가 있으면 같이 읽습니다. 예시 자료로 시험해 본다면 "MIT 6.034 인공지능 한 과목, 예시 자료 폴더 그대로 써줘, 설명은 쉽게"라고 답하면 됩니다.',
+      ask:'$wiki-quiz 로 퀴즈 복습, $wiki-exam 으로 시험 대비 요약, 아니면 그냥 질문하세요. 예: "3주차 테브난 등가회로 쉽게 설명해줘", "중간고사 범위로 퀴즈 5개 내줘". 예시 자료라면 "6.034 1장을 한 장으로 요약하고 퀴즈 3개 내줘"',
       examples:'<h3>예시 자료로 바로 시험해 보기</h3><p class="howto" style="margin:4px 0 8px">설치 중 <b>"예시 자료를 받아 둘까요?"</b>에 <b>y</b>라고 하면 MIT OpenCourseWare <b>6.034 인공지능</b>(2005) 강의자료 3개가 <code>raw/lectures/MIT-6.034-인공지능/</code>에 들어갑니다. 원 출처에서 내 PC로 직접 받고, 저자·라이선스는 위키 폴더의 <code>예시 자료 출처.md</code>에 적힙니다. 그다음 <code>$wiki-setup</code>, <code>$wiki-ingest</code>를 하면 됩니다.</p><ul class="howto" style="margin:0;padding-left:20px"><li><a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-spring-2005/7bb598caab8f1df57f35ddc4016afbb0_ch1_intro.pdf">Ch.1 Introduction</a> · <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-spring-2005/be60e17a17a8f2be3bd6446cb976212f_ch4_learnintro.pdf">Ch.4 Learning Introduction</a> · <a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-spring-2005/894733be41a38af4bba08fbcaac52bec_ch5_mach1.pdf">Ch.5 Machine Learning I</a></li><li>Leslie Kaelbling, Tomás Lozano-Pérez, MIT OCW, CC BY-NC-SA 4.0</li><li>설치할 때 안 받았다면 Codex에서 <code>$wiki-examples</code>라고 입력하면 받아 줍니다.</li></ul>'},
     research:{label:"연구자용", dir:"LLM-Wiki", folder:"editions/research",
       raw:'논문 PDF는 <code>raw/papers/</code>, 웹 자료는 <code>raw/web/</code>, 미발표 메모는 <code>raw/notes/</code>(비공개로 다룸)에 넣습니다.',
-      setup:'연구 분야, 중요하게 보는 지표, 측정 조건, 내 연구 요약을 묻고 위키를 맞춰 줍니다.',
-      ask:'"전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘". 예시 자료라면 "세 서베이가 RAG를 어떻게 분류하는지 비교표로 정리해줘"',
+      setup:'연구 분야, 중요하게 보는 지표, 측정 조건, 내 연구 요약을 묻고 위키를 맞춰 줍니다. 예시 자료로 시험해 본다면 "분야는 RAG(검색 증강 생성), 지표는 정확도와 지연 시간"처럼 답하면 됩니다.',
+      ask:'$wiki-compare 로 선행연구 비교표, $wiki-novelty 로 아이디어 중복 확인, 아니면 그냥 질문하세요. 예: "전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘". 예시 자료라면 "세 서베이가 RAG를 어떻게 분류하는지 비교표로 정리해줘"',
       examples:'<h3>예시 자료로 바로 시험해 보기</h3><p class="howto" style="margin:4px 0 8px">설치 중 <b>"예시 자료를 받아 둘까요?"</b>에 <b>y</b>라고 하면 RAG(검색 증강 생성) <b>서베이 논문 3편</b>이 arXiv에서 <code>raw/papers/</code>로 들어갑니다. 저자·라이선스는 위키 폴더의 <code>예시 자료 출처.md</code>에 적힙니다. 그다음 <code>$wiki-setup</code>, <code>$wiki-ingest</code>, <code>$wiki-compare</code>를 해 보세요.</p><ul class="howto" style="margin:0;padding-left:20px"><li><a href="https://arxiv.org/abs/2312.10997">Gao 외, RAG for LLMs: A Survey (arXiv:2312.10997)</a></li><li><a href="https://arxiv.org/abs/2404.10981">Huang &amp; Huang, The Survey of Retrieval-Augmented Text Generation in LLMs (arXiv:2404.10981)</a></li><li><a href="https://arxiv.org/abs/2405.06211">Fan 외, A Survey on RAG Meeting LLMs (arXiv:2405.06211)</a></li><li><b>벤치마크 세트(선택)</b>: RAG 대표 논문 21편을 더 받아 24편으로 만듭니다. 한 채팅에 다 담기 어려운 양에서 위키가 얼마나 정확한지 직접 비교해 볼 수 있습니다. 설치 중 "벤치마크 논문도 받을까요?"에 y.</li><li>설치할 때 안 받았다면 Codex에서 <code>$wiki-examples</code> (벤치마크는 "벤치마크 논문 받아줘")라고 입력하면 받아 줍니다.</li></ul>'}
   };
 
@@ -527,7 +547,7 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
       html = block(cmd) + '<div class="howto"><ol>'+
         '<li><kbd>시작</kbd> 메뉴에서 <b>PowerShell</b>을 검색해 엽니다 (관리자 권한 필요 없음).</li>'+
         '<li>위 명령을 <b>복사</b>해 붙여넣고 Enter.</li>'+
-        '<li>"Obsidian을 설치할까요?"에 <b>y</b>라고 하면 설치와 보관소 등록까지 해 줍니다.</li></ol>'+
+        '<li>"Obsidian을 설치할까요?"에 <b>y</b>라고 하면 설치와 보관함 등록까지 해 줍니다.</li></ol>'+
         '다른 위치에 만들려면 먼저 <code>$env:LLM_WIKI_DIR = "D:\\'+e.dir+'"</code>를 실행하세요.</div>';
     } else if (state.os === "mac"){
       var flag = state.ed === "study" ? "--study" : "--research";
@@ -535,7 +555,7 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
         '<div class="howto"><ol>'+
         '<li><b>터미널</b> 앱을 엽니다 (macOS: Spotlight에서 "터미널").</li>'+
         '<li>위 명령을 <b>복사</b>해 붙여넣고 Enter.</li></ol>'+
-        '<code>--with-obsidian</code>은 Homebrew가 있을 때 Obsidian을 설치하고 보관소로 등록합니다. 필요 없으면 지우세요. 다른 위치에 만들려면 끝에 경로를 붙입니다. 예: <code>… '+flag+' ~/Documents/'+e.dir+'</code></div>';
+        '<code>--with-obsidian</code>은 Homebrew가 있을 때 Obsidian을 설치하고 보관함으로 등록합니다. 필요 없으면 지우세요. 다른 위치에 만들려면 끝에 경로를 붙입니다. 예: <code>… '+flag+' ~/Documents/'+e.dir+'</code></div>';
     } else if (state.os === "zip"){
       html = '<div class="card"><ol style="margin:0;padding-left:20px">'+
         '<li><a href="'+ZIP+'"><b>ZIP 다운로드</b></a>를 눌러 받고 압축을 풉니다.</li>'+
@@ -547,6 +567,7 @@ wiki/references.bib · index.md · log.md   (갱신)</div>
     }
     document.getElementById("installBody").innerHTML = html;
     document.getElementById("destName").textContent = e.dir;
+    document.querySelectorAll(".destDir").forEach(function(x){ x.textContent = e.dir; });
     document.getElementById("exampleBox").innerHTML = e.examples;
     var firstVisible = null, currentOk = false;
     document.querySelectorAll("[data-ex]").forEach(function(b){

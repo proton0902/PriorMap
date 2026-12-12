@@ -117,8 +117,8 @@ has_obsidian() {
 }
 OBS_APP=""; has_obsidian && OBS_APP="yes"
 if [ -z "$OBSIDIAN" ]; then
-  if [ -n "$OBS_APP" ]; then q="Obsidian 보관소로 등록하고 바로 열까요? [Y/n]: "
-  else q="위키를 그래프로 보는 Obsidian(무료)을 설치하고 보관소로 등록할까요? [Y/n]: "; fi
+  if [ -n "$OBS_APP" ]; then q="위키를 Obsidian 보관함으로 등록하고 바로 열까요? [Y/n]: "
+  else q="위키를 그래프로 보는 Obsidian(무료)을 설치하고 보관함으로 등록할까요? [Y/n]: "; fi
   case "$(ask "$q" y)" in y|Y|yes|예|ㅇ) OBSIDIAN="yes" ;; *) OBSIDIAN="no" ;; esac
 fi
 
@@ -141,14 +141,24 @@ install_obsidian_mac() {
   hdiutil detach "$mnt" -quiet || true
 }
 
+obsidian_running() { pgrep -xq Obsidian 2>/dev/null || pgrep -x obsidian >/dev/null 2>&1; }
+
 register_vault() {
   # Obsidian 보관소 목록(obsidian.json)에 이 폴더를 추가한다. 기존 파일은 .bak으로 백업.
   local cfg
   if [ -n "$IS_MAC" ]; then cfg="$HOME/Library/Application Support/obsidian/obsidian.json"
   else cfg="${XDG_CONFIG_HOME:-$HOME/.config}/obsidian/obsidian.json"; fi
   has_python3 || return 1
-  if pgrep -xq Obsidian 2>/dev/null || pgrep -x obsidian >/dev/null 2>&1; then
-    say "  [안내] Obsidian이 실행 중이라 자동 등록을 건너뜁니다. Obsidian에서 '폴더를 보관소로 열기'로 여세요."
+  # Obsidian이 켜져 있으면 끌 때 보관함 목록을 다시 덮어쓰므로, 먼저 닫아 달라고 한 번 묻는다.
+  if obsidian_running && [ -r /dev/tty ] && [ -z "${LLM_WIKI_NONINTERACTIVE:-}" ]; then
+    say "  Obsidian이 열려 있어서 이 위키를 보관함 목록에 넣을 수 없습니다."
+    case "$(ask "  Obsidian을 완전히 종료(Mac은 Cmd+Q)한 뒤 Enter를 누르세요 (그냥 넘어가려면 n): " "")" in
+      n|N|no|아니*) ;;
+      *) sleep 2 ;;
+    esac
+  fi
+  if obsidian_running; then
+    say "  [안내] Obsidian이 아직 실행 중이라 자동 등록을 건너뜁니다. 끝에 나오는 '다음 단계 1'대로 직접 여세요."
     return 1
   fi
   python3 - "$cfg" "$DEST" <<'PY' || return 1
@@ -240,9 +250,9 @@ if [ "$OBSIDIAN" = "yes" ]; then
   fi
   if register_vault; then
     VAULT_OK="yes"
-    say "  [OK] Obsidian 보관소로 등록했습니다."
+    say "  [OK] Obsidian 보관함으로 등록했습니다."
   else
-    say "  [안내] 자동 등록을 건너뛰었습니다. Obsidian에서 '폴더를 보관소로 열기'로 $DEST 를 여세요."
+    say "  [안내] 자동 등록을 건너뛰었습니다. 끝에 나오는 '다음 단계 1'대로 직접 여세요."
   fi
 fi
 
@@ -294,31 +304,67 @@ if [ -f "$BENCH" ]; then
 fi
 [ "$GOT_EXAMPLES" -gt 0 ] && cp "$CREDITS" "$DEST/예시 자료 출처.md"
 
+SITE="https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/#after"
+DEST="$(cd "$DEST" && pwd)"
 if [ "$EDITION" = "study" ]; then
-  PUT="강의자료는 $DEST/raw/lectures/<과목>/ , 교재는 $DEST/raw/textbooks/"
-  NEXT='$wiki-quiz      ← 퀴즈로 복습,   $wiki-exam ← 시험 대비 요약'
+  PUT="강의자료는 $DEST/raw/lectures/<과목>/ , 교재는 $DEST/raw/textbooks/ 에 넣고 다시 \$wiki-ingest"
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then SETUP_SAY='예) "MIT 6.034 인공지능 한 과목, 예시 자료 폴더 그대로 써줘"'
+  else SETUP_SAY='예) "이번 학기 과목은 회로이론, 신호와 시스템"'; fi
+  USE='$wiki-quiz (퀴즈로 복습), $wiki-exam (시험 대비 요약), 또는 그냥 질문'
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then ASK_EX='예) "1장에서 말하는 AI의 정의를 쉽게 설명해줘"'
+  else ASK_EX='예) "3주차 테브난 등가회로 쉽게 설명해줘"'; fi
 else
-  PUT="논문 PDF는 $DEST/raw/papers/"
-  NEXT='$wiki-compare   ← 선행연구 비교표,   $wiki-novelty ← 아이디어 중복 확인'
+  PUT="논문 PDF는 $DEST/raw/papers/ 에 넣고 다시 \$wiki-ingest"
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then SETUP_SAY='예) "분야는 RAG(검색 증강 생성)"'
+  else SETUP_SAY='예) "분야는 저전력 무선 송수신기"'; fi
+  USE='$wiki-compare (선행연구 비교표), $wiki-novelty (아이디어 중복 확인), 또는 그냥 질문'
+  if [ "$GOT_EXAMPLES" -gt 0 ]; then ASK_EX='예) "세 서베이가 RAG를 어떻게 분류하는지 비교해줘"'
+  else ASK_EX='예) "전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘"'; fi
 fi
-[ "$GOT_EXAMPLES" -gt 0 ] && PUT="(예시 자료가 이미 들어 있으니 이 단계는 건너뛰어도 됩니다.) $PUT"
+if [ "$GOT_EXAMPLES" -gt 0 ]; then INGEST="raw 폴더의 예시 자료를 읽어 wiki 폴더에 페이지를 만듭니다 (몇 분 걸림)"
+else INGEST="raw 폴더에 넣은 자료를 읽어 wiki 폴더에 페이지를 만듭니다"; fi
+
+if [ -n "$VAULT_OK" ]; then
+  OBS_STEPS="  1. Obsidian에서 위키 열기
+     Obsidian이 이 위키를 열어 둡니다. 다른 보관함이 보이면 왼쪽 아래 보관함 이름을 눌러
+     목록에서 $(basename "$DEST")를 고르세요."
+else
+  CLIP_NOTE=""
+  if [ -n "$IS_MAC" ] && printf '%s' "$DEST" | pbcopy 2>/dev/null; then CLIP_NOTE="   (이 경로를 클립보드에 복사해 두었습니다)"; fi
+  GET_OBS=""
+  has_obsidian || GET_OBS="     (Obsidian이 없으면 먼저 https://obsidian.md/download 에서 설치)
+"
+  if [ -n "$IS_MAC" ]; then PICK="폴더 선택 창에서 Cmd+Shift+G → 아래 경로 붙여넣기(Cmd+V) → Enter → [열기]"
+  else PICK="폴더 선택 창에서 Ctrl+L → 아래 경로 입력 → Enter → [열기]"; fi
+  OBS_STEPS="  1. Obsidian에서 위키 열기 (영어 화면은 괄호 안 이름)
+${GET_OBS}     ① 왼쪽 아래 보관함 이름 클릭 → '보관함 관리하기...' (Manage vaults...)
+        (처음 실행이라 시작 화면이 보이면 바로 ②로)
+     ② '보관함 폴더 열기' (Open folder as vault) 옆 [열기] (Open)
+     ③ $PICK
+        $DEST$CLIP_NOTE
+     ④ '이 보관함의 작성자를 신뢰하시나요?' 창이 뜨면 아무 버튼이나 눌러도 됩니다 (플러그인 없음)"
+fi
 
 cat <<MSG
 
 설치 완료 ($LABEL): $DEST
 
-다음 단계 (3분)
-  1. 자료를 넣습니다: $PUT
-  2. Codex에서 이 폴더를 엽니다. (학교 ChatGPT Edu 계정으로 로그인)
-       - ChatGPT 데스크톱 앱: Codex > 폴더 열기 > $DEST
-       - 터미널:  cd "$DEST" && codex
-  3. Codex에 입력합니다:
-       \$wiki-setup     ← 처음 한 번 맞춤 설정
-       \$wiki-ingest    ← 넣은 자료 소화
-       $NEXT
-     그다음엔 그냥 질문하면 됩니다.
-     (Codex가 "스킬을 찾을 수 없다"고 하면 작업 폴더가 이 위키 폴더인지 확인하고 Codex를 다시 시작하세요.)
-  4. Obsidian 사용법: $DEST/Obsidian 사용법.md
+다음 단계
+$OBS_STEPS
+  2. Codex에서 같은 폴더 열기
+     ChatGPT 데스크톱 앱(Codex)에서 'Add new project'(새 프로젝트, Cmd+O) → 같은 폴더 선택
+     터미널이라면:  cd "$DEST" && codex
+     학교 ChatGPT Edu 계정으로 로그인되어 있어야 합니다.
+  3. Codex 입력창에 차례로 입력
+     \$wiki-setup     처음 한 번. 묻는 말에 답합니다. $SETUP_SAY
+     \$wiki-ingest    $INGEST
+  4. Obsidian에서 결과 보기: 왼쪽 wiki 폴더 → index.md, Cmd+G(Windows·Linux는 Ctrl+G)로 그래프 뷰
+  5. 공부·연구하기: $USE
+     $ASK_EX
+  자료 추가: $PUT
+
+  더 자세한 안내: $SITE
+  (위키 폴더 안 'Obsidian 사용법.md'에도 같은 내용이 있습니다)
 
 MSG
 
