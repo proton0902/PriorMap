@@ -22,5 +22,5 @@ tags: [paper, channel]
 | 귀환 경로 커패시턴스 | 수 pF | p.1 |
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

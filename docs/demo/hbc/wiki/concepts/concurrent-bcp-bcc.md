@@ -11,3 +11,4 @@ tags: [concept]
 - [[papers/sen-jssc2022]] : EQS Res-HBC (JSSC 2022)
 - [[papers/bae-jssc2022]] : Neural implant BC power+data (JSSC 2022)
 - [[papers/bae-asscc2021]] : Wirelessly-powered BCC (A-SSCC 2021)
+- [[papers/yoo-vlsi2023]] : Wireless Body-Area Network Transceiver ICs with Concurrent Body-Coupled Powering and Communication using Single Electrode (VLSI Symposium 2023)

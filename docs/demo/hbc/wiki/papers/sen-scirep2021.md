@@ -22,5 +22,6 @@ tags: [paper, channel]
 | 이전 실험의 도청 실패 거리 | 몸 표면 1 cm, 기기 15 cm 밖 | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2021:1) |
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-physical-security]]
+- [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

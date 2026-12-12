@@ -25,5 +25,4 @@ tags: [paper, power]
 
 ## 관련 페이지
 - [[concepts/body-coupled-powering]]
-- [[concepts/body-coupled-powering]]
 - [[groups/yoo]] : 소속 연구 그룹

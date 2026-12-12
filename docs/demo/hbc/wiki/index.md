@@ -23,6 +23,8 @@ type: index
 - [[concepts/concurrent-bcp-bcc]] — 전력·통신 동시 전송 (BCP+BCC)
 - [[concepts/body-coupled-powering]] — 바디 커플링 전력 전달 (BCP)
 - [[concepts/multi-node-access]] — 다중 노드 접속
+- [[concepts/hbc-channel-model]] — 인체 채널 모델·측정
+- [[concepts/hbc-physical-security]] — HBC 물리적 보안
 - [[concepts/p-ofdm]] — 의사 OFDM (P-OFDM)
 
 ## 연구 그룹

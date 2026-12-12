@@ -22,5 +22,5 @@ tags: [paper, channel]
 | 누설 증가 (표준 대비) | 최대 32.4 dB | p.1 |
 
 ## 관련 페이지
-- [[concepts/eqs-hbc]]
+- [[concepts/hbc-physical-security]]
 - [[groups/sen]] : 소속 연구 그룹

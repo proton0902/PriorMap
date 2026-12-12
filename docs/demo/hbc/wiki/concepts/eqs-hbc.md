@@ -12,3 +12,7 @@ tags: [concept]
 - [[papers/sen-isscc2022]] : Adiabatic CPPM TRX (ISSCC 2022)
 - [[papers/sen-cicc2026]] : SB-CDMA adiabatic TX (CICC 2026)
 - [[papers/sen-jssc2019]] : BodyWire (JSSC 2019)
+- [[papers/sen-ojsscs2026b]] : e-NFC (IEEE OJ-SSCS 2026)
+- [[papers/sen-natelec2023]] : Biphasic quasistatic brain communication for energy-efficient wireless neural implants (Nature Electronics 2023)
+- [[papers/sen-scirep2019]] : Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication (Scientific Reports 2019)
+- [[papers/sen-tbe2019]] : Bio-Physical Modeling, Characterization, and Optimization of Electro-Quasistatic Human Body Communication (IEEE TBME 2019)

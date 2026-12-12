@@ -22,5 +22,6 @@ tags: [paper, channel]
 | 저주파 손실 개선 | 최대 50 dB | p.1 |
 
 ## 관련 페이지
+- [[concepts/hbc-channel-model]]
 - [[concepts/eqs-hbc]]
 - [[groups/sen]] : 소속 연구 그룹
