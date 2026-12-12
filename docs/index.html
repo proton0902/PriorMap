@@ -79,7 +79,7 @@ table.fom th:hover .sa{opacity:1}
 .cf.oa{background:var(--hl-soft)}
 .cf .th{width:132px;height:170px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden;font-size:12px;color:#555;text-align:center;padding:6px}
 .cf .th canvas{width:100%;height:auto;display:block}
-.cf .th.closed{background:var(--warn-soft);color:var(--text);border:2px dashed var(--warn)}
+.cf .th.closed{background:var(--surface-2);color:var(--muted);border:1px dashed var(--line)}
 .cf .cite{font-weight:700}
 .cf .fig{display:inline-block;margin:4px 0;font-weight:700;color:var(--accent)}
 .cf .cap{font-size:13px;color:var(--muted);font-style:italic}
@@ -266,11 +266,12 @@ table.fom td .cite{font-weight:700}
 #whyDlg .does li{border-left:3px solid var(--accent);background:var(--bg);padding:8px 10px;font-size:13.5px}
 #whyDlg form{margin-top:14px;text-align:right}
 @media (max-width:700px){#whyDlg .figs,#whyDlg .does{grid-template-columns:1fr}}
+.hero p.flip{margin-top:8px;color:#fff;border-left:3px solid #f2a0ac;padding-left:10px;font-size:14px}
 </style>
 </head>
 <body>
 <header>
-  <div class="util"><a href="https://github.com/proton0902/PriorMap" target="_blank" rel="noopener">GitHub</a><span class="spacer"></span><span>회로 선행연구 조사를 근거 쪽까지</span></div>
+  <div class="util"><a href="https://github.com/proton0902/PriorMap" target="_blank" rel="noopener">GitHub</a><span class="spacer"></span><span>회로 논문 비교표의 모든 숫자를 원문 쪽까지</span></div>
   <div class="bar">
     <a class="brand" href="./"><span class="mark">PM</span><span><b>PriorMap</b><small>선행연구 지도 · Prior-Art Map for Circuit Papers</small></span></a>
     <span class="spacer"></span>
@@ -283,8 +284,7 @@ table.fom td .cite{font-weight:700}
     <button data-tab="circ"><span class="no">4.</span> 회로 기법 찾기 <span class="n" id="nCirc"></span></button>
     <button data-tab="list"><span class="no">5.</span> 전체 논문 목록 <span class="n" id="nAll"></span></button>
     <button data-tab="qa"><span class="no">6.</span> 질의응답 예시</button>
-    <button data-tab="own"><span class="no">7.</span> 내 위키로 쓰기</button>
-    <span class="hint">▲ 탭을 눌러 보기를 바꾸세요</span>
+    <button data-tab="own"><span class="no">7.</span> 내 논문으로 만들기</button>
   </nav>
 </header>
 
@@ -296,6 +296,7 @@ table.fom td .cite{font-weight:700}
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
         <h1 id="title">Pareto Frontier와 Research Gap: 아직 연구되지 않은 설계 영역은 어디인가?</h1>
         <p id="lead">점 하나가 논문 하나입니다. 점을 누르면 오른쪽에 그 숫자가 적힌 원문 쪽이 열립니다.</p>
+        <p class="flip">제목의 pJ/b만 비교하면 순위가 뒤집힙니다. T. He et al. (JSSC 2025)의 9.5 pJ/b는 수신기(RX)만 센 값이고, 송신기(TX)끼리 보면 J. Lee et al. (ISSCC 2014)와 같은 31 pJ/b입니다. PriorMap은 이렇게 센 범위를 나눠 그립니다.</p>
         <button class="whyBtn" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
         <div class="stats" id="stats"></div>
       </div>
@@ -327,7 +328,7 @@ table.fom td .cite{font-weight:700}
     <!-- CIRCUIT FINDER -->
     <div data-panel="circ" hidden>
       <h1>회로 기법 찾기: 이 기법을 쓴 논문과 그 그림</h1>
-      <div class="cfHero"><b class="q">"이 50편 중 LNA를 쓴 논문은? 그 회로도는 몇 쪽 몇 번 그림에?"</b>보통은 PDF 수십 개를 하나씩 열어 그림을 넘겨 봐야 답할 수 있는 질문입니다. 위키는 논문을 읽을 때 그림 캡션과 쪽 번호를 함께 정리해 두기 때문에, 회로 블록을 고르면 바로 목록이 나옵니다. 아래 목록은 위키가 뽑은 캡션을 원문 쪽과 다시 대조한 것입니다.</div>
+      <div class="cfHero"><b class="q">"이 50편 중 정류기(Rectifier)를 쓴 논문은? 그 회로도는 몇 쪽 몇 번 그림에?"</b>보통은 PDF 수십 개를 하나씩 열어 그림을 넘겨 봐야 답할 수 있는 질문입니다. 위키는 논문을 읽을 때 그림 캡션과 쪽 번호를 함께 정리해 두기 때문에, 회로 블록을 고르면 바로 목록이 나옵니다. 아래 목록은 위키가 뽑은 캡션을 원문 쪽과 다시 대조한 것입니다.</div>
       <div class="cfBar" id="cfBar"></div>
       <p class="small" id="cfLead"></p>
       <div class="cfList" id="cfList"></div>
@@ -346,9 +347,9 @@ table.fom td .cite{font-weight:700}
     <div data-panel="table" hidden>
       <h1>Comparison Table: 근거가 달린 비교표</h1>
       <button class="whyBtn light" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
-      <p class="lead">모든 칸 아래에 원문 위치가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <span style="color:var(--info)">파란 글씨</span>는 논문의 두 값을 나눠 계산한 값, <span style="color:var(--warn)">주황 글씨</span>는 사람이 원문 그림에서 확인해야 하는 칸, <span class="src est" style="display:inline">보라 글씨</span>는 칩 측정이 아닌 추정값·상한값입니다.</p>
+      <p class="lead">모든 칸 아래에 원문 쪽 번호가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <button class="helpLink" type="button" data-help="colors">글씨 색 읽는 법</button></p>
       <div class="controls"><div class="legend" id="tLegend" style="margin:0"></div><span class="spacer"></span><button class="btn" id="dlCsv" type="button">CSV 내려받기</button></div>
-      <details class="fomBox" open><summary><b>맞춤 FoM 만들기</b> <span class="small">ISSCC 비교표처럼 새 지표를 정의해 열로 추가하고 정렬합니다</span></summary>
+      <details class="fomBox"><summary><b>맞춤 FoM 만들기</b> <span class="small">ISSCC 비교표처럼 새 지표를 정의해 열로 추가하고 정렬합니다</span></summary>
         <div class="controls" style="margin:8px 0"><select id="fomPreset"></select><input id="fomExpr" type="text" placeholder="예) R / (E * A)" style="min-width:220px;padding:5px 8px;border:1px solid var(--line);background:var(--surface);color:var(--text)"><select id="fomDir"><option value="1">클수록 좋음</option><option value="-1">작을수록 좋음</option></select><button class="btn primary" id="fomApply" type="button">열 추가</button><button class="btn" id="fomClear" type="button">지우기</button></div>
         <p class="small" id="fomVars"></p><p class="small" id="fomWhy" style="font-weight:600"></p><div id="fomMsg"></div>
       </details>
@@ -367,7 +368,7 @@ table.fom td .cite{font-weight:700}
     <!-- QA -->
     <div data-panel="qa" hidden>
       <h1>예시: 22편을 가로지르는 조사형 질문</h1>
-      <p class="lead">Codex에게 <code>$wiki-query</code>로 물어 위키에 저장된 답입니다. 초록색 쪽 번호를 누르면 오른쪽에 원문이 열립니다.</p>
+      <p class="lead">Codex에게 <code>$wiki-query</code>로 물어 위키에 저장된 답입니다. 빨간 쪽 번호를 누르면 오른쪽에 원문이 열립니다.</p>
       <div class="qaNote"><b>예시 질의응답입니다.</b> 아래 4개는 이 데모 위키(지도에 오른 통신 회로 논문 22편)에 실제로 물어 저장한 답의 예시입니다. 일부러 <b>여러 논문을 한꺼번에 뒤져야 하는 조사형 질문</b>을 골랐습니다. 일반 채팅에 PDF를 그대로 넣으면 토큰을 많이 쓰거나, 범위(TX·RX·시스템)를 섞은 숫자를 지어내기 쉬운 질문입니다. 쪽 번호를 눌러 직접 확인해 보세요.</div>
       <div id="qaList"></div>
     </div>
@@ -375,7 +376,7 @@ table.fom td .cite{font-weight:700}
     <!-- OWN -->
     <div data-panel="own" hidden>
       <h1>내 논문으로 PriorMap 만들기</h1>
-      <p class="lead">지금까지 본 예시를 내 분야 논문으로 만들 수 있습니다. 네 단계면 됩니다. PDF와 숫자는 내 컴퓨터 밖으로 나가지 않습니다.</p>
+      <p class="lead">지금까지 본 예시를 내 분야 논문으로 만들 수 있습니다. 네 단계면 됩니다. 이 사이트는 내 폴더를 브라우저 안에서만 읽고 서버로 올리지 않습니다. 논문 정리는 학교 ChatGPT Edu 계정의 Codex(ChatGPT의 코딩 에이전트)가 합니다.</p>
       <p class="small">바탕 방식: Andrej Karpathy가 공개한 <b>LLM Wiki</b> 방식(AI가 논문을 읽어 서로 연결된 마크다운 위키로 정리)으로 위키를 만들고, PriorMap이 그 위에 숫자 표·Pareto 지도·근거 쪽을 얹습니다.</p>
       <ol class="ownSteps">
         <li><h3>PriorMap 설치</h3>
@@ -386,6 +387,7 @@ table.fom td .cite{font-weight:700}
         <li><h3>Codex에게 시키기</h3>
           <p>Codex에서 <code>PriorMap-Wiki</code> 폴더를 열고, 아래 버튼을 <b>순서대로</b> 눌러 복사한 명령을 붙여 넣습니다.</p>
           <div class="cmds">
+            <button class="btn cmd" type="button" data-cmd="$wiki-setup 처음 설정해줘. 분야는 (여기에 적기), 중요한 지표는 pJ/b와 전송률"><span class="no">0</span><code>$wiki-setup</code><small>처음 한 번: 분야와 지표 등록</small></button>
             <button class="btn cmd" type="button" data-cmd="$wiki-ingest raw/papers 에 새로 넣은 논문을 소화해줘"><span class="no">①</span><code>$wiki-ingest</code><small>논문을 읽혀 위키 만들기</small></button>
             <button class="btn cmd" type="button" data-cmd="$wiki-map PriorMap 만들어줘"><span class="no">②</span><code>$wiki-map</code><small>지도·비교표용 숫자 표 만들기</small></button>
             <button class="btn cmd" type="button" data-cmd="$wiki-lint 위키 검진해줘"><span class="no">③</span><code>$wiki-lint</code><small>(선택) 쪽 번호 빠짐·모순 검사</small></button>
@@ -395,8 +397,8 @@ table.fom td .cite{font-weight:700}
           <p class="small">②가 만드는 숫자 표(<code>wiki/metrics/fom.csv</code>)가 이 사이트가 읽는 파일입니다. 논문마다 전송률·pJ/b·전력 같은 값과 그 값의 원문 쪽 번호가 한 줄씩 들어 있습니다. 직접 만들 필요는 없습니다.</p></li>
         <li><h3>이 사이트에 내 위키 연결</h3>
           <p>아래 버튼을 누르고 <code>PriorMap-Wiki</code> 폴더를 고르면, 지도·비교표가 내 논문으로 바뀌고 원문 PDF도 함께 열립니다. Codex가 숫자 표를 고치면 3초 안에 저절로 다시 그립니다.</p>
-          <div class="controls"><button class="btn primary" id="pickDir" type="button">내 위키 폴더 연결</button><span class="small" id="ownStatus"></span></div>
-          <details class="small"><summary>Chrome·Edge가 아니라 폴더 연결이 안 된다면</summary>
+          <div class="controls"><button class="btn primary" id="pickDir" type="button">위키 폴더 연결</button><span class="small" id="ownStatus"></span></div>
+          <details class="small"><summary>폴더 연결이 안 되나요? (Chrome·Edge 외 브라우저)</summary>
             <p>숫자 표 파일과 PDF 폴더를 따로 고르세요. 이 경우 자동으로 다시 그리지는 않습니다.</p>
             <div class="controls"><button class="btn" id="pickCsv" type="button">숫자 표 파일 고르기 (wiki/metrics/fom.csv)</button><button class="btn" id="pickPdf" type="button">PDF 폴더 고르기 (raw/papers)</button></div>
           </details>
@@ -515,7 +517,7 @@ function setRows(rows){
 /* ---------- legends / filters ---------- */
 function drawLegends(){
   ["legend","tLegend"].forEach(function(id){
-    var el = $(id); el.innerHTML = "";
+    var el = $(id); el.innerHTML = '<span class="small" style="align-self:center">연구 그룹 (논문 수, 눌러서 숨기기):</span>';
     GROUP_ORDER.forEach(function(g){
       var n = S.rows.filter(function(r){ return r.group===g; }).length;
       var c = document.createElement("span"); c.className = "chip"+(S.hiddenGroups[g]?" off":"");
@@ -525,8 +527,8 @@ function drawLegends(){
     });
     var k = document.createElement("span"); k.className = "oaKey";
     k.innerHTML = id==="legend"
-      ? '<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--hl)" stroke-width="2.5"/><circle cx="8" cy="8" r="3" fill="var(--muted)"/></svg>노란 테두리 = 원문 PDF를 바로 열어 형광펜으로 확인 가능'
-      : '<span class="pdfb" style="margin:0">PDF</span>노란 칸 = 원문 PDF를 바로 열어 형광펜으로 확인 가능';
+      ? '<svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--hl)" stroke-width="2.5"/><circle cx="8" cy="8" r="3" fill="var(--muted)"/></svg>노란 테두리 = 공개 논문(Open Access): 원문을 바로 열어 형광펜으로 확인'
+      : '<span class="pdfb" style="margin:0">PDF</span>노란 칸 = 공개 논문(Open Access): 원문을 바로 열어 형광펜으로 확인';
     el.appendChild(k);
   });
 }
@@ -644,8 +646,8 @@ function drawMap(){
     + '<br><span class="small">전송률과 pJ/b만으로는 공정한 비교가 아닙니다. 결합 방식(정전·갈바닉), 채널 거리, 송신 진폭, BER 조건이 논문마다 다릅니다.</span>'
     + (front30 ? '<br><span class="small"><b>Pareto frontier (실선)</b>: '+front30+'</span>' : "");
   var nIn = inside.length + cin.length;
-  $("gapSum").innerHTML = (nIn ? '판정: <b>Research Gap 아님</b> · 이 영역의 성능을 이미 보고한 논문이 있습니다 ('+(inside.length?'폴더 논문 '+inside.length+'편':'')+(inside.length&&cin.length?', ':'')+(cin.length?'폴더 밖 인용 논문 '+cin.length+'편':'')+')'
-                              : '판정: <b>Research Gap</b> · 이 논문들 중 이 영역의 성능을 보고한 논문이 없습니다') + '<small>자세히 ▸</small>';
+  $("gapSum").innerHTML = (nIn ? '판정: <b>이미 선행연구 있음 (Research Gap 아님)</b> · '+(inside.length?'폴더 논문 '+inside.length+'편':'')+(inside.length&&cin.length?', ':'')+(cin.length?'폴더 밖 인용 논문 '+cin.length+'편':'')+'이 이 영역을 이미 보고했습니다'
+                              : '판정: <b>Research Gap</b> · 이 논문들 중 이 영역의 성능을 보고한 논문이 없습니다') + ' <small>자세히 ▸</small>';
   var nTRX = S.rows.filter(function(r){ return r.e_trx && !r.e_tx && !r.e_rx; }).length;
   $("scopeBox").hidden = !S.scopes.tx || S.scopes.trx || !nTRX;
   $("scopeBox").innerHTML = "지금은 TX만 보고 있어, TRX·시스템으로만 보고한 "+nTRX+"편은 지도에 없습니다. ①에서 TRX·시스템을 켜면 보입니다.";
@@ -785,7 +787,7 @@ function openEvidence(id, page, key){
   } else {
     body.innerHTML = '<div class="evEmpty"><h3>원문은 여기서 열지 않습니다</h3>'
       + '<div class="big">'+(page? "p."+page : "쪽 정보 없음")+'</div><div>이 값이 적힌 위치</div>'
-      + '<p style="margin-top:16px">'+(r.pdf ? '이 논문 PDF를 보려면 「내 위키로 쓰기」에서 논문 폴더를 연결하세요. PDF는 내 컴퓨터 밖으로 나가지 않습니다.' : '구독 논문은 PDF를 공개할 수 없어 수치·쪽 번호·DOI만 남겼습니다. 내 위키에서는 내 PDF가 바로 열립니다.')+'</p>'
+      + '<p style="margin-top:16px">'+(r.pdf ? '이 논문 PDF를 보려면 「7. 내 논문으로 만들기」에서 논문 폴더를 연결하세요. PDF는 내 컴퓨터 밖으로 나가지 않습니다.' : '구독 논문은 PDF를 공개할 수 없어 수치·쪽 번호·DOI만 남겼습니다. 내 위키에서는 내 PDF가 바로 열립니다.')+'</p>'
       + (r.doi?'<p><a class="btn" href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">출판사 페이지 열기</a></p>':'')+'</div>';
   }
 }
@@ -866,10 +868,18 @@ async function loadQA(){
   if (!S.demo) { $("qaList").innerHTML = '<p class="small">내 위키의 답은 <code>wiki/answers/</code>에 저장됩니다. Obsidian에서 열어 보세요.</p>'; return; }
   var list = await (await fetch(S.base+"manifest.json")).json();
   var qs = list.filter(function(p){ return /^answers\//.test(p); });
-  var html = "";
+  var html = "", TITLE = {};
+  // wiki links to concept pages show the page's heading, not its file name
+  var refs = {};
+  var mds = await Promise.all(qs.map(async function(q){ return (await fetch(S.base+"wiki/"+q.split("/").map(encodeURIComponent).join("/"))).text(); }));
+  mds.forEach(function(md){ (md.match(/\[\[(?!papers\/)[^\]|]+/g)||[]).forEach(function(m){ refs[m.slice(2)] = 1; }); });
+  await Promise.all(Object.keys(refs).map(async function(k){
+    try { var t = await (await fetch(S.base+"wiki/"+k.split("/").map(encodeURIComponent).join("/")+".md")).text(); var h = /^#\s+(.+)$/m.exec(t); if (h) TITLE[k] = h[1].trim(); } catch(e){}
+  }));
   for (var i=0;i<qs.length;i++){
-    var md = await (await fetch(S.base+"wiki/"+qs[i].split("/").map(encodeURIComponent).join("/"))).text();
+    var md = mds[i];
     md = md.replace(/^---[\s\S]*?---\s*/,"");
+    if (i>0) md = md.split("\n").filter(function(l){ return l.indexOf("이 22편(약 200쪽)")<0; }).join("\n");
     md = md.replace(/\[!example\]\s*/g, "**예시** · ");
     // a page number belongs to the last paper named on the same line
     md = md.split("\n").map(function(line){
@@ -878,7 +888,7 @@ async function loadQA(){
         if (pid){ last = pid; var r = rowById(pid); return '<a href="#ev='+pid+':" class="pl" data-id="'+pid+'">'+esc(r ? citeOf(r) : pid)+'</a>'; }
         if (last) return '<a class="ev" href="#ev='+last+':'+pg+'">p.'+pg+'</a>';
         return m;
-      }).replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, function(m, k, lbl){ return '<b>'+esc((lbl||"").slice(1) || k.split("/").pop())+'</b>'; });
+      }).replace(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g, function(m, k, lbl){ return '<b>'+esc((lbl||"").slice(1) || TITLE[k] || k.split("/").pop())+'</b>'; });
     }).join("\n");
     html += '<div class="qa">'+DOMPurify.sanitize(marked.parse(md), {ADD_ATTR:["target","data-id"]})+'</div>';
   }
@@ -892,7 +902,7 @@ function catBadges(cat){ return cat==="map" ? '<span class="cat k-map">지도</s
 function drawStats(){
   var nOA = S.rows.filter(function(r){ return r.pdf; }).length + (S.lib||[]).filter(function(e){ return e.pdf; }).length;
   var nAll = S.rows.length + (S.lib||[]).length;
-  $("stats").innerHTML = '<div><b>'+nAll+'편</b><span>HBC 관련 논문 (전체 목록)</span></div><div><b>'+S.rows.length+'편</b><span>지도·비교표의 통신 회로 논문</span></div><div><b>'+nOA+'편</b><span>원문 PDF 바로 열기 (지도 점 '+S.rows.filter(function(r){ return r.pdf; }).length+'편 + 목록 '+(S.lib||[]).filter(function(e){ return e.pdf; }).length+'편)</span></div><div><b>'+GROUP_ORDER.length+'개</b><span>연구 그룹</span></div>';
+  $("stats").innerHTML = '<div><b>'+nAll+'편</b><span>HBC 관련 논문 (전체 목록)</span></div><div><b>'+S.rows.length+'편</b><span>지도·비교표의 통신 회로 논문</span></div><div><b>'+nOA+'편</b><span>원문을 바로 열 수 있는 공개 논문 (Open Access)</span></div><div><b>'+GROUP_ORDER.length+'개</b><span>연구 그룹</span></div>';
   $("nTable").textContent = S.rows.length; $("nAll").textContent = nAll;
 }
 var LISTCAT = "all";
@@ -986,6 +996,8 @@ function fomWarn(){
 var CF = { key:"lna", q:"" }, THUMB = {};
 function drawCirc(){
   var B = S.circ; if (!B.length) return;
+  var nOA = function(b){ return b.items.filter(function(it){ return pdfURLof(rowById(it.id)); }).length; };
+  if (!CF.sorted){ B.sort(function(a,c){ return nOA(c)-nOA(a); }); CF.key = B[0].key; CF.sorted = true; }
   $("nCirc").textContent = B.length;
   $("cfBar").innerHTML = B.map(function(b){ var oa=b.items.filter(function(it){ return pdfURLof(rowById(it.id)); }).length; return '<span class="chip'+(CF.key===b.key&&!CF.q?'':' off')+'" data-k="'+b.key+'" role="button" tabindex="0"><b>'+esc(b.label)+'</b>&nbsp;<small>'+esc(b.ko)+' · '+b.items.length+'편'+(oa?' · PDF '+oa:'')+'</small></span>'; }).join("")
     + '<input id="cfQ" type="search" placeholder="직접 입력: 예) rectifier, 공진, DFE" value="'+esc(CF.q)+'">';
@@ -1052,7 +1064,8 @@ window.addEventListener("message", function(ev){
 });
 var HELP = {
   pareto: '<h3>Pareto frontier (파레토 경계)</h3><p>지금까지 보고된 설계 중 <b>"같은 전송률 이상에서 에너지가 가장 낮은"</b> 점들을 이은 계단 모양의 실선입니다.</p><p>지도에서는 <b>오른쪽 아래로 갈수록 좋은 설계</b>입니다 (더 빠르고, 비트당 에너지가 적음). 실선보다 오른쪽 아래는 이 폴더의 논문 중 아무도 보고하지 않은 영역입니다.</p><p class="small">추정값·상한값(빈 기호)은 실선을 그릴 때 뺍니다.</p>',
-  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기".</p><p>②에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 이 논문들과 이 논문들이 인용한 논문 중 상자 안에 든 설계가 하나도 없습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
+  colors: '<h3>비교표 글씨 색 읽는 법</h3><ul><li><span style="color:var(--info)"><b>파란 글씨</b></span>: 논문에 적힌 두 값을 나눠 계산한 값 (예: 전력 ÷ 전송률)</li><li><span style="color:var(--warn)"><b>주황 글씨</b></span>: 숫자가 그림에만 있어 사람이 원문 그림에서 확인해야 하는 칸</li><li><span class="src est" style="display:inline"><b>보라 글씨</b></span>: 칩 측정이 아닌 추정값·상한값</li><li><b>노란 칸 · PDF</b>: 공개 논문(Open Access). 누르면 원문이 열리고 숫자에 형광펜이 칠해집니다</li></ul>',
+  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기".</p><p>지도 위 「2 Research Gap 영역」에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 폴더의 논문과 그 논문들이 인용한 논문 어디에도 상자 안 설계가 없습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
   iso: '<h3>대각 점선: 등전력선 (Iso-power line)</h3><p>전력 = 비트당 에너지 × 전송률 이므로, 같은 대각선 위의 설계들은 <b>소비 전력이 같습니다</b>. 선마다 1 µW, 1 mW처럼 전력이 적혀 있습니다.</p><p>같은 선 위에서 오른쪽 아래로 갈수록, 같은 전력으로 더 빠르게 보내는 설계입니다.</p>',
   marks: '<h3>점 모양 읽는 법</h3><p>● 색칠한 점: 칩으로 측정한 값. 색은 연구 그룹입니다.</p><p>○ 빈 기호: <b>추정값이나 상한값</b>입니다 (예: AWG 신호로 추정, "&lt;1 mW"에서 나눈 값). Pareto 실선 계산에서 뺍니다.</p><p>◇ 회색: 이 폴더에는 없지만 <b>폴더 논문의 비교표에 인용된 논문</b>입니다. 누르면 그 값을 읽은 비교표 쪽이 열립니다.</p><p>노란 테두리: 원문 PDF를 바로 열어 형광펜으로 확인할 수 있는 논문입니다.</p>'
 };
@@ -1144,7 +1157,7 @@ async function loadDemo(){
   }
 }
 introPane();
-if (location.protocol==="file:"){ $("gapLine").open = true; $("gapBox").innerHTML = "이 파일을 직접 열면 예시를 불러올 수 없습니다. 인터넷 주소로 열거나 「내 위키로 쓰기」에서 내 위키 폴더를 연결하세요."; setTab("own"); }
+if (location.protocol==="file:"){ $("gapLine").open = true; $("gapBox").innerHTML = "이 파일을 직접 열면 예시를 불러올 수 없습니다. 인터넷 주소로 열거나 「7. 내 논문으로 만들기」에서 내 위키 폴더를 연결하세요."; setTab("own"); }
 else loadDemo().then(route);
 </script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>LLM Wiki 뷰어</title>
+<title>PriorMap · Knowledge Graph</title>
 <meta name="description" content="내 PC의 LLM Wiki 폴더를 지식 그래프로 보는 읽기 전용 뷰어. 파일은 PC 밖으로 나가지 않습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,7 +201,7 @@ body.embed .home{height:100vh;height:100dvh}
     <button class="btn" id="demoHBtn" type="button">예시 보기: 논문 50편 (PriorMap)</button>
     <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
   </div>
-  <p class="hint">설치할 때 만든 폴더(예: <code>LLM-Wiki</code>, <code>Study-Wiki</code>)를 고르세요.<a href="#" id="demoBtn" hidden></a></p>
+  <p class="hint">설치할 때 만든 폴더(예: <code>PriorMap-Wiki</code>)를 고르세요.<a href="#" id="demoBtn" hidden></a></p>
   <div id="loadErr"></div>
   <div class="trust"><span>파일은 PC 밖으로 나가지 않습니다</span><span>읽기 전용</span><span><code>wiki/</code> 폴더의 마크다운만 읽습니다</span></div>
   <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: HBC 논문 50편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
@@ -359,7 +359,7 @@ async function loadFromHandle(handle){
   await walk(handle, "", list);
   if (!list.length){
     // maybe the user picked the wiki/ folder itself
-    try { await handle.getFileHandle("index.md"); } catch(e){ throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: Study-Wiki)를 고르세요."); }
+    try { await handle.getFileHandle("index.md"); } catch(e){ throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: PriorMap-Wiki)를 고르세요."); }
     await walkFlat(handle, "", list);
     return finishLoad(list.map(function(x){ return { path:x.path, file:x.file }; }), handle.name);
   }
@@ -385,7 +385,7 @@ async function loadFromInput(fileList){
     if (flat.some(function(f){ return (f.webkitRelativePath||"").split("/").slice(1).join("/")==="index.md"; }))
       list = flat.map(function(f){ return { path:(f.webkitRelativePath||f.name).split("/").slice(1).join("/"), file:f }; });
   }
-  if (!list.length) throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: Study-Wiki)를 고르세요.");
+  if (!list.length) throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: PriorMap-Wiki)를 고르세요.");
   return finishLoad(list, root);
 }
 async function finishLoad(list, name){
@@ -779,7 +779,7 @@ function showApp(){
   $("demoFlag").textContent = W.demo==="hbc" ? "예시 · HBC 논문 50편" : W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
   $("vaultName").textContent = W.name;
   if (EMBED) $("ovHelp").textContent = "점을 누르면 요약 · 논문 점을 두 번 누르면 수치와 원문 근거 · 휠로 확대";
-  document.title = W.name + " · LLM Wiki 뷰어";
+  document.title = W.name + " · PriorMap";
   hidden = {}; yearMode = false;
   buildGraph(); renderLegend(); renderOverlay();
   $("home").hidden = false; mountGraph();
@@ -858,7 +858,7 @@ $("closeBtn").addEventListener("click", function(){
   W.files=new Map(); W.handle=null; W.demo=false;
   $("home").hidden=true; $("pageView").hidden=true; $("pageView").innerHTML=""; $("panel").hidden=true; $("landing").hidden=false;
   ["closeBtn","reloadBtn","demoFlag","searchBox","graphBtn","indexBtn"].forEach(function(id){ $(id).hidden=true; });
-  $("vaultName").textContent=""; document.title="LLM Wiki 뷰어"; history.replaceState(null,"",location.pathname); initResume(); initPreview();
+  $("vaultName").textContent=""; document.title="PriorMap · Knowledge Graph"; history.replaceState(null,"",location.pathname); initResume(); initPreview();
 });
 $("q").addEventListener("input", function(){ runSearch(this.value.trim()); });
 $("q").addEventListener("keydown", function(e){
