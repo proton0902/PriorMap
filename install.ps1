@@ -1,16 +1,16 @@
-# LLM Wiki Kit 설치 스크립트 (Windows PowerShell)
+# PriorMap 설치 스크립트 (Windows PowerShell)
 #
-#   연구자용:  irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install.ps1 | iex
-#   학습용:    irm https://raw.githubusercontent.com/proton0902/llm-wiki-kit-ChatGPT-Edu/main/install-study.ps1 | iex
+#   irm https://raw.githubusercontent.com/proton0902/PriorMap/main/install.ps1 | iex
 #
-# 환경 변수로 미리 정할 수 있음:  $env:LLM_WIKI_EDITION = "research" | "study"
+# PriorMap은 Karpathy의 LLM Wiki 방식으로 논문을 위키로 정리하고, 그 위에 비교표·Pareto 지도를 그립니다.
+# 환경 변수로 미리 정할 수 있음:  $env:LLM_WIKI_EDITION = "research" (기본값)
 #                                 $env:LLM_WIKI_DIR = "D:\MyWiki"
 #                                 $env:LLM_WIKI_OBSIDIAN = "yes" | "no"       (Obsidian 설치·등록)
 #                                 $env:LLM_WIKI_INSTALL_DEPS = "yes" | "no"   (Python·pypdf 자동 설치)
 #                                 $env:LLM_WIKI_EXAMPLES = "yes" | "no"       (예시 자료 내려받기)
 & {
 $ErrorActionPreference = "Stop"
-$Owner = "proton0902"; $Repo = "llm-wiki-kit-ChatGPT-Edu"; $Branch = "main"
+$Owner = "proton0902"; $Repo = "PriorMap"; $Branch = "main"
 $Edition = $env:LLM_WIKI_EDITION
 $Obsidian = $env:LLM_WIKI_OBSIDIAN
 $Interactive = -not $env:LLM_WIKI_NONINTERACTIVE
@@ -71,16 +71,12 @@ function Find-Obsidian {
     Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
-Write-Host "`nLLM Wiki Kit 설치를 시작합니다."
-if (-not $Edition) {
-  Write-Host ""
-  Write-Host "  1) 연구자용 - 논문 정리, 선행연구 비교, 연구 동향"
-  Write-Host "  2) 학습용   - 강의자료·교재 정리, 개념 카드, 퀴즈, 시험 대비"
-  $Edition = if ((Ask "어떤 판을 설치할까요? [1/2, 기본 1]" "1") -match '^(2|s|study|학습)') { "study" } else { "research" }
-}
+Write-Host "`nPriorMap 설치를 시작합니다. (논문 위키 + 비교표·Pareto 지도)"
+# 학습용(study)은 숨은 옵션으로만 남겨 둔다. 기본은 연구자용.
+if (-not $Edition) { $Edition = "research" }
 if ($Edition -notin @("research", "study")) { Fail "판 이름은 research 또는 study 입니다."; return }
 if ($Edition -eq "study") { $Label = "학습용"; $DefaultDest = Join-Path $HOME "Study-Wiki" }
-else { $Label = "연구자용"; $DefaultDest = Join-Path $HOME "LLM-Wiki" }
+else { $Label = "연구자용"; $DefaultDest = Join-Path $HOME "PriorMap-Wiki" }
 $Dest = if ($env:LLM_WIKI_DIR) { $env:LLM_WIKI_DIR } else { $DefaultDest }
 Write-Host "판: $Label"
 Write-Host "설치 위치: $Dest"
@@ -215,7 +211,7 @@ if (Get-Command codex -ErrorAction SilentlyContinue) { Write-Host "  [OK] Codex 
 else { Write-Host "  [안내] Codex CLI가 없습니다. ChatGPT 데스크톱 앱의 Codex나 VS Code 확장으로도 쓸 수 있습니다." }
 
 # ---------------------------------------------------------------- 예시 자료 (선택)
-# 파일은 이 키트에 들어 있지 않고, 원 출처(arXiv, MIT OpenCourseWare)에서 사용자 PC로 직접 받는다.
+# 파일은 이 템플릿에 들어 있지 않고, 목록(examples/*.tsv)의 주소에서 사용자 PC로 직접 받는다.
 $GotExamples = 0
 $Lines = @("# 예시 자료 출처", "", "아래 원 출처에서 이 PC로 직접 내려받은 자료입니다. 개인 학습·연구 체험용으로만 쓰고, 다시 배포할 때는 각 라이선스를 따르세요.", "")
 function Get-ExampleRows($Rows) {
@@ -224,7 +220,7 @@ function Get-ExampleRows($Rows) {
       $Dir = Join-Path $Dest ($r.Dir -replace '/', '\')
       New-Item -ItemType Directory -Force -Path $Dir | Out-Null
       $Out = Join-Path $Dir $r.File
-      Invoke-WebRequest -UseBasicParsing -UserAgent "llm-wiki-kit-installer" $r.Url -OutFile $Out
+      Invoke-WebRequest -UseBasicParsing -UserAgent "priormap-installer" $r.Url -OutFile $Out
       if ((Get-Item $Out).Length -gt 10000) { Write-Host "  [OK] $($r.Dir)/$($r.File)" }
       else { Remove-Item $Out -Force; throw "too small" }
       Write-Output "- **$($r.Dir)/$($r.File)**: $($r.Title)"; Write-Output "  - 저자·출처: $($r.Credit)"; Write-Output "  - 원본: $($r.Url)"; Write-Output "  - 라이선스: $($r.License)"
@@ -233,22 +229,22 @@ function Get-ExampleRows($Rows) {
   }
 }
 if ($ExampleRows.Count -gt 0) {
-  $What = if ($Edition -eq "study") { "MIT OpenCourseWare 인공지능 강의자료 $($ExampleRows.Count)개" } else { "검색 증강 생성(RAG) 분야 공개 논문 $($ExampleRows.Count)편" }
+  $What = if ($Edition -eq "study") { "MIT OpenCourseWare 인공지능 강의자료 $($ExampleRows.Count)개" } else { "인체 통신(HBC) Open Access 논문 $($ExampleRows.Count)편" }
   Write-Host "`n예시 자료"
   if (AskYes "  바로 시험해 볼 수 있게 예시 자료($What, 약 10MB)를 받아 둘까요?" $env:LLM_WIKI_EXAMPLES) { $Lines += @(Get-ExampleRows $ExampleRows) }
 }
 if ($BenchRows.Count -gt 0) {
-  Write-Host "`n벤치마크 자료 (선택): RAG 대표 논문 $($BenchRows.Count)편, 약 60MB, 2~3분"
-  Write-Host "  한 채팅에 다 담기 어려운 양의 논문에서 위키가 얼마나 정확한지 직접 비교해 볼 때 씁니다."
+  Write-Host "`n추가 예시 (선택): 같은 분야 Open Access 논문 $($BenchRows.Count)편 더, 약 37MB"
+  Write-Host "  기본 3편과 합치면 PriorMap 예시 지도에 쓴 공개 논문 8편 전체입니다."
   $WantBench = $false
   if ($env:LLM_WIKI_BENCHMARK) { $WantBench = $env:LLM_WIKI_BENCHMARK -match '^(y|yes|1|true)$' }
-  elseif ($Interactive) { $WantBench = (Ask "  벤치마크 논문도 받을까요? (나중에 Codex에서 `$wiki-examples 로도 받을 수 있습니다) [y/N]" "n") -match '^(y|yes|예|ㅇ)' }
+  elseif ($Interactive) { $WantBench = (Ask "  추가 예시 논문도 받을까요? (나중에 Codex에서 `$wiki-examples 로도 받을 수 있습니다) [y/N]" "n") -match '^(y|yes|예|ㅇ)' }
   if ($WantBench) { $Lines += @(Get-ExampleRows $BenchRows) }
 }
 $GotExamples = @($Lines | Where-Object { $_.StartsWith("- **") }).Count
 if ($GotExamples -gt 0) { [IO.File]::WriteAllLines((Join-Path $Dest "예시 자료 출처.md"), $Lines, (New-Object Text.UTF8Encoding $false)) }
 
-$Site = "https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/#after"
+$Site = "https://proton0902.github.io/PriorMap/install.html#after"
 $Full = (Resolve-Path $Dest).Path
 if ($Edition -eq "study") {
   $Put = "강의자료는 $Full\raw\lectures\<과목>\ , 교재는 $Full\raw\textbooks\ 에 넣고 다시 `$wiki-ingest"
@@ -257,9 +253,9 @@ if ($Edition -eq "study") {
   $AskEx = if ($GotExamples -gt 0) { "예) `"1장에서 말하는 AI의 정의를 쉽게 설명해줘`"" } else { "예) `"3주차 테브난 등가회로 쉽게 설명해줘`"" }
 } else {
   $Put = "논문 PDF는 $Full\raw\papers\ 에 넣고 다시 `$wiki-ingest"
-  $SetupSay = if ($GotExamples -gt 0) { "예) `"분야는 RAG(검색 증강 생성)`"" } else { "예) `"분야는 저전력 무선 송수신기`"" }
-  $Use = "`$wiki-compare (선행연구 비교표), `$wiki-novelty (아이디어 중복 확인), 또는 그냥 질문"
-  $AskEx = if ($GotExamples -gt 0) { "예) `"세 서베이가 RAG를 어떻게 분류하는지 비교해줘`"" } else { "예) `"전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘`"" }
+  $SetupSay = if ($GotExamples -gt 0) { "예) `"분야는 인체 통신(HBC) 송수신기, 지표는 pJ/b와 전송률`"" } else { "예) `"분야는 저전력 무선 송수신기, 지표는 pJ/b와 전송률`"" }
+  $Use = "`$wiki-fom (FoM 추천), `$wiki-novelty (아이디어 중복 확인)"
+  $AskEx = if ($GotExamples -gt 0) { "예) `"이 논문들의 TX pJ/b와 전송률을 쪽 번호와 함께 표로 정리해줘`"" } else { "예) `"전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘`"" }
 }
 $Ingest = if ($GotExamples -gt 0) { "raw 폴더의 예시 자료를 읽어 wiki 폴더에 페이지를 만듭니다 (몇 분 걸림)" } else { "raw 폴더에 넣은 자료를 읽어 wiki 폴더에 페이지를 만듭니다" }
 $Clip = $false
@@ -297,7 +293,9 @@ $Obs
      `$wiki-setup     처음 한 번. 묻는 말에 답합니다. $SetupSay
      `$wiki-ingest    $Ingest
   4. Obsidian에서 결과 보기: 왼쪽 wiki 폴더 → index.md, Ctrl+G 로 그래프 뷰
-  5. 공부·연구하기: $Use
+  5. 선행연구 지도 만들기: `$wiki-map 을 입력한 뒤, 아래 사이트 7번 탭에서 위키 폴더를 연결하면
+     비교표·Pareto 지도·원문 쪽이 내 논문으로 그려집니다.  https://proton0902.github.io/PriorMap/
+     그 밖에: $Use
      $AskEx
   자료 추가: $Put
 

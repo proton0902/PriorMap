@@ -5,7 +5,7 @@ description: 위키의 논문 수치로 PriorMap(근거 쪽수가 달린 FoM 비
 
 # PriorMap: 근거가 달린 FoM 표와 지도
 
-결과물은 `wiki/metrics/fom.csv` 하나다. 이 파일을 PriorMap(`https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html`의 「내 위키로 쓰기」)에서 열면 비교표, Pareto 지도, 원문 쪽 나란히 보기가 된다. PDF와 수치는 사용자 컴퓨터 밖으로 나가지 않는다.
+결과물은 `wiki/metrics/fom.csv` 하나다. 이 파일을 PriorMap(`https://proton0902.github.io/PriorMap/`의 「내 위키로 쓰기」)에서 열면 비교표, Pareto 지도, 원문 쪽 나란히 보기가 된다. PDF와 수치는 사용자 컴퓨터 밖으로 나가지 않는다.
 
 ## 절차
 1. 범위와 지표를 정한다. 지표는 `AGENTS.md` 9장의 "꼭 기록할 수치 지표"를 기본으로 하고, 사용자에게 4~6개를 확인받는다. 회로 송수신기라면 기본값: 공정(nm), 전송률(b/s), 비트당 에너지(pJ/b, TX/RX/TRX 분리), 전력(µW, 범위 표시), 변조, 반송파, 면적(mm²).

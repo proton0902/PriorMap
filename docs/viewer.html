@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>LLM Wiki 뷰어</title>
 <meta name="description" content="내 PC의 LLM Wiki 폴더를 지식 그래프로 보는 읽기 전용 뷰어. 파일은 PC 밖으로 나가지 않습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -172,7 +173,7 @@ body.embed .home{height:100vh;height:100dvh}
 </style>
 </head>
 <body>
-<script>var EMBED=/[?&]embed=1\b/.test(location.search); if (EMBED) document.body.classList.add("embed");</script>
+<script>var EMBED=/[?&]embed=1\b/.test(location.search); if (EMBED) document.body.classList.add("embed"); else location.replace("./");</script>
 <header class="top">
   <div class="bar">
     <a class="brand" href="./">LLM Wiki <span>뷰어</span></a>

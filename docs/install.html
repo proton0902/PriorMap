@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriorMap 설치</title>
+<meta name="description" content="PriorMap을 내 컴퓨터에 설치하고 내 논문으로 선행연구 지도를 만드는 방법">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f4f4;--surface:#fff;--surface-2:#ececec;--text:#1a1a1a;--muted:#595959;--line:#d6d6d6;--accent:#a6192e;--accent-soft:#f6e3e6;--accent-text:#fff}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--surface-2:#262626;--text:#ececec;--muted:#a8a8a8;--line:#363636;--accent:#f07a8c;--accent-soft:#3a1c22;--accent-text:#1a0a0d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 "Open Sans","Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent)}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+code{background:var(--surface-2);padding:1px 5px;border-radius:5px}
+kbd{border:1px solid var(--line);border-bottom-width:2px;padding:0 5px;border-radius:4px;background:var(--surface)}
+header{position:sticky;top:0;z-index:20;background:var(--surface);box-shadow:0 1px 0 var(--line)}
+.util{background:#000;color:#fff;font-size:12.5px;display:flex;gap:14px;align-items:center;padding:5px 24px}
+.util a{color:#fff;text-decoration:none;font-weight:600}
+.bar{display:flex;align-items:center;gap:14px;height:62px;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);white-space:nowrap}
+.brand .mark{width:34px;height:34px;border:3px solid var(--accent);display:grid;place-items:center;font:700 13px/1 "Open Sans",sans-serif;color:var(--accent)}
+.brand b{font:700 21px/1.1 "Open Sans",sans-serif;color:var(--accent);display:block}
+.brand small{display:block;font-size:12.5px;color:var(--muted)}
+.spacer{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+main{max-width:860px;margin:0 auto;padding:28px 24px 80px}
+h1{font-size:28px;line-height:1.3;margin:0 0 6px}
+h2{font-size:21px;margin:40px 0 6px;padding-top:8px;border-top:3px solid var(--accent)}
+h3{font-size:16px;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 18px}
+.seg{display:flex;flex-wrap:wrap;gap:0;margin:14px 0 10px}
+.seg button{border:1px solid var(--line);background:var(--surface);padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;margin-right:-1px;color:var(--text)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent);position:relative}
+.cmd{display:flex;align-items:stretch;border:1px solid var(--line);background:var(--surface);margin:8px 0}
+.cmd pre{flex:1;margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-all}
+.cmd button{border:0;border-left:1px solid var(--line);background:var(--accent-soft);color:var(--accent);font-weight:700;padding:0 16px;cursor:pointer}
+.card{background:var(--surface);border:1px solid var(--line);padding:16px 18px;margin:12px 0}
+.howto{color:var(--text)}
+.howto ol{padding-left:20px;margin:8px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0}
+ol.steps>li{counter-increment:s;position:relative;padding:14px 16px 14px 58px;background:var(--surface);border:1px solid var(--line);margin-bottom:10px}
+ol.steps>li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+ol.steps ol{padding-left:20px;margin:6px 0}
+.cmds{display:grid;gap:0;border:1px solid var(--line);background:var(--surface)}
+.cmdrow{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:10px 14px;border-top:1px solid var(--line)}
+.cmdrow:first-child{border-top:0}
+.say{color:var(--muted);font-size:13.5px}
+details{background:var(--surface);border:1px solid var(--line);padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+@media (max-width:600px){.bar{padding:0 14px}.util{padding:5px 14px}.cmdrow{grid-template-columns:1fr;gap:2px}main{padding:20px 14px 60px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="util"><a href="./">← PriorMap 예시로</a><span class="spacer"></span><a href="https://github.com/proton0902/PriorMap" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="bar"><a class="brand" href="./"><span class="mark">PM</span><span><b>PriorMap</b><small>선행연구 지도 · 설치 안내</small></span></a></div>
+</header>
+<main>
+  <h1>PriorMap 설치: 내 논문으로 선행연구 지도 만들기</h1>
+  <p class="lead">설치하면 내 컴퓨터에 <b>PriorMap-Wiki</b> 폴더가 생깁니다. 이 폴더에 논문 PDF를 넣고 Codex에게 정리를 맡기면, 예시와 같은 비교표·Pareto 지도·원문 근거 화면이 내 논문으로 그려집니다. 기존 폴더는 덮어쓰지 않습니다.</p>
+  <p class="small">바탕 방식: Andrej Karpathy가 공개한 <b>LLM Wiki</b> 방식(AI가 자료를 읽어 서로 연결된 마크다운 위키로 정리)으로 논문 위키를 만들고, PriorMap이 그 위에 숫자 표와 지도를 얹습니다.</p>
+
+  <h2 id="install">1. 설치</h2>
+  <div class="seg" role="group" aria-label="설치 방법">
+    <button type="button" data-os="codex" aria-pressed="true">Codex에게 맡기기 (추천)</button>
+    <button type="button" data-os="win" aria-pressed="false">Windows</button>
+    <button type="button" data-os="mac" aria-pressed="false">macOS / Linux</button>
+    <button type="button" data-os="zip" aria-pressed="false">터미널 없이</button>
+  </div>
+  <div id="installBody"></div>
+  <div class="card"><h3>예시 논문으로 바로 시험해 보기</h3>
+    <p class="howto" style="margin:4px 0 8px">설치 중 <b>"예시 자료를 받아 둘까요?"</b>에 <b>y</b>라고 하면 PriorMap 예시에 쓴 인체 통신(HBC) <b>Open Access 논문 3편</b>이 <code>raw/papers/</code>에 들어갑니다. 이어서 묻는 "추가 예시"에 y라고 하면 5편을 더 받아 공개 논문 8편 전체가 됩니다. 저자·라이선스는 위키 폴더의 <code>예시 자료 출처.md</code>에 적힙니다.</p>
+    <ul class="howto" style="margin:0;padding-left:20px">
+      <li>J. Li et al., IEEE JSSC 2024 (CC BY 4.0) · J. Li et al., IEEE TBioCAS 2020 (CC BY-NC-ND 4.0) · D. Das et al., Sci. Rep. 2019 (CC BY 4.0)</li>
+      <li>설치할 때 안 받았다면 Codex에서 <code>$wiki-examples</code>라고 입력하면 받아 줍니다.</li>
+    </ul></div>
+
+  <h2 id="after">2. 설치 후 처음 할 일</h2>
+  <p class="lead">설치 창 마지막에 나온 <b>위키 폴더 경로</b>(예: <code>C:\Users\내이름\PriorMap-Wiki</code>)를 Codex에서 엽니다. 괄호 안은 영어 화면의 이름입니다.</p>
+  <ol class="steps">
+    <li><h3>Codex에서 위키 폴더 열기</h3>
+      <ol>
+        <li><b>ChatGPT 데스크톱 앱</b>을 열고 <b>학교 ChatGPT Edu 계정</b>으로 로그인합니다. 앱이 없으면 Windows는 Microsoft Store, Mac은 <a href="https://chatgpt.com/download">chatgpt.com/download</a>에서 받습니다.</li>
+        <li>Codex 화면에서 <b>새 프로젝트 추가</b>(Add new project, <kbd>Ctrl</kbd>+<kbd>O</kbd> / Mac은 <kbd>Cmd</kbd>+<kbd>O</kbd>)를 누르고 <b>PriorMap-Wiki</b> 폴더를 고릅니다.</li>
+        <li>작업 폴더가 위키 폴더가 아니면 <code>$wiki-setup</code> 같은 명령을 찾지 못합니다.</li>
+      </ol></li>
+    <li><h3><code>$wiki-setup</code> 입력 (처음 한 번)</h3>
+      <p>연구 분야, 중요하게 보는 지표, 측정 조건을 묻습니다. 예: "분야는 인체 통신(HBC) 송수신기, 지표는 pJ/b와 전송률".</p></li>
+    <li><h3>논문 PDF를 넣고 <code>$wiki-ingest</code></h3>
+      <p>비교하고 싶은 논문 PDF를 <code>PriorMap-Wiki/raw/papers/</code>에 넣고 입력합니다. Codex가 논문을 하나씩 읽어 <code>wiki/</code>에 페이지를 만들고 서로 연결합니다. 논문이 많으면 "5편씩 나눠서"처럼 시키세요.</p></li>
+    <li><h3><code>$wiki-map</code>으로 숫자 표 만들기</h3>
+      <p>위키에서 전송률, pJ/b, 전력, 공정 같은 숫자를 <b>쪽 번호와 함께</b> 뽑아 숫자 표(<code>wiki/metrics/fom.csv</code>)를 만듭니다. PriorMap 지도와 비교표가 이 표를 읽습니다. 끝나면 <code>$wiki-lint</code>로 빠진 근거를 점검합니다.</p></li>
+    <li><h3>PriorMap 7번 탭에서 폴더 연결</h3>
+      <p><a href="./">PriorMap</a>의 <b>7. 내 위키로 쓰기</b> 탭에서 <b>위키 폴더 연결</b>을 누르고 PriorMap-Wiki 폴더를 고르면, 예시 대신 내 논문으로 지도·비교표·원문 근거가 그려집니다. Codex가 표를 고치면 자동으로 다시 그립니다. 파일은 내 브라우저 안에서만 읽습니다. (Chrome·Edge)</p></li>
+    <li><h3>(선택) Obsidian으로 위키 보기</h3>
+      <p>위키는 평범한 마크다운 파일이라 어떤 편집기로도 열립니다. Obsidian에서는 왼쪽 아래 보관함 이름 → <b>"보관함 관리하기..."</b>(Manage vaults...) → <b>"보관함 폴더 열기"</b>(Open folder as vault)로 PriorMap-Wiki 폴더를 열고, <kbd>Ctrl</kbd>+<kbd>G</kbd>(Mac은 <kbd>Cmd</kbd>+<kbd>G</kbd>)로 연결 그래프를 봅니다. 자세한 내용은 위키 폴더 안 <code>Obsidian 사용법.md</code>에 있습니다.</p></li>
+  </ol>
+
+  <h2 id="commands">3. 명령 모음</h2>
+  <p class="lead">Codex 입력창에 <code>$</code>를 치면 목록이 나옵니다. 명령 없이 "이 논문 소화해줘"처럼 말해도 됩니다.</p>
+  <div class="cmds">
+    <div class="cmdrow"><div><code>$wiki-setup</code></div><div>처음 한 번. 연구 분야와 지표를 등록합니다.</div></div>
+    <div class="cmdrow"><div><code>$wiki-ingest</code></div><div>새 논문을 읽어 위키 페이지로 만들고 연결합니다.<div class="say">"raw/papers에 새로 넣은 논문 소화해줘"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-map</code></div><div>쪽 번호가 달린 숫자 표를 만들어 PriorMap 지도·비교표로 봅니다.<div class="say">"PriorMap 만들어줘", "Research Gap 찾아줘"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-fom</code></div><div>내 칩의 장점에 맞는 FoM 2~3개를 선례(쪽 번호)와 함께 제안하고, 한 논문만 유리한 지표인지 경고합니다. 비교표의 「맞춤 FoM」에 바로 넣을 수 있습니다.<div class="say">"FoM 추천해줘"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-compare</code></div><div>선행연구 비교표 (LaTeX·CSV 내보내기).<div class="say">"이 논문들 성능 비교해줘"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-novelty</code></div><div>내 아이디어가 위키의 논문에 이미 있는지 확인합니다.<div class="say">"이 아이디어 이미 나온 거야?"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-lint</code></div><div>모순, 빠진 근거, 중복을 찾습니다.<div class="say">"위키 점검해줘"</div></div></div>
+    <div class="cmdrow"><div><code>$wiki-query</code></div><div>출처 달린 답. 그냥 질문해도 이 방식으로 답합니다.</div></div>
+    <div class="cmdrow"><div><code>$wiki-eval</code></div><div>정답 세트로 위키 답변 정확도를 잽니다.</div></div>
+    <div class="cmdrow"><div><code>$wiki-examples</code></div><div>예시 논문(HBC Open Access)을 <code>raw/papers/</code>에 받습니다.</div></div>
+  </div>
+
+  <h2 id="faq">4. 막히면 여기부터</h2>
+  <details><summary><code>$wiki-setup</code>을 쳤더니 "스킬을 찾을 수 없다"고 해요.</summary>
+    <ul><li>Codex의 작업(프로젝트) 폴더가 <code>AGENTS.md</code>가 있는 PriorMap-Wiki 폴더여야 합니다. 상위 폴더에서 열면 명령을 못 찾습니다.</li>
+    <li>Codex를 껐다 켜거나 최신 버전으로 업데이트한 뒤 <code>$</code>를 쳐서 목록을 확인하세요.</li>
+    <li>"<code>.agents/skills/wiki-setup/SKILL.md</code>를 읽고 그대로 실행해줘"라고 입력해도 같은 일을 합니다.</li></ul></details>
+  <details><summary>"폴더가 이미 있고 비어 있지 않습니다"라고 나와요.</summary>
+    <p>기존 위키를 덮어쓰지 않으려고 멈춘 것입니다. 다른 위치에 만들려면 macOS·Linux는 명령 끝에 경로를 붙이고(<code>… | bash -s -- ~/Documents/My-PriorMap</code>), Windows는 먼저 <code>$env:LLM_WIKI_DIR = "D:\My-PriorMap"</code>를 실행한 뒤 설치 명령을 실행하세요.</p></details>
+  <details><summary>Windows에서 설치 중 Python 관련 오류가 나요.</summary>
+    <p>Python은 선택 사항입니다. 명령을 다시 실행하고, 그래도 안 되면 "터미널 없이" 방법을 쓰세요.</p></details>
+  <details><summary>내 논문과 숫자는 어디로 가나요?</summary>
+    <ul><li>원본 PDF와 위키 파일은 내 PC 폴더에만 있습니다. 설치 스크립트는 아무 정보도 외부로 보내지 않습니다.</li>
+    <li>PriorMap 사이트의 7번 탭은 폴더를 브라우저 안에서만 읽습니다. 서버로 올리지 않습니다.</li>
+    <li>Codex가 읽은 내용은 답변 생성을 위해 OpenAI로 전송되므로 학교 ChatGPT Edu 계정으로 쓰고, 학교·연구실 방침상 올리면 안 되는 자료는 넣지 마세요.</li></ul></details>
+  <details><summary>숫자가 맞는지 어떻게 믿나요?</summary>
+    <p>숫자 표의 모든 칸에 원문 쪽 번호가 붙습니다. PriorMap에서 칸을 누르면 그 쪽이 열리니 바로 확인할 수 있습니다. 추정값·상한값은 속이 빈 점으로 따로 표시합니다.</p></details>
+  <details><summary>설치 스크립트가 무슨 일을 하는지 먼저 보고 싶어요.</summary>
+    <p><a href="https://github.com/proton0902/PriorMap/blob/main/install.sh">install.sh</a>, <a href="https://github.com/proton0902/PriorMap/blob/main/install.ps1">install.ps1</a>을 읽어 보거나 ZIP으로 받으세요. 관리자 권한을 쓰지 않고, 템플릿을 받아 새 폴더에 복사하며, Obsidian 설치는 물어본 뒤에만 합니다.</p></details>
+</main>
+<script>
+(function(){
+  var RAW = "https://raw.githubusercontent.com/proton0902/PriorMap/main/";
+  var ZIP = "https://github.com/proton0902/PriorMap/archive/refs/heads/main.zip";
+  var REPO = "https://github.com/proton0902/PriorMap";
+  var os = "codex";
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function block(cmd){ return '<div class="cmd"><pre>'+esc(cmd)+'</pre><button class="copy" type="button">복사</button></div>'; }
+  function render(){
+    var html;
+    if (os === "win"){
+      html = block("irm "+RAW+"install.ps1 | iex") + '<div class="howto"><ol>'+
+        '<li><kbd>시작</kbd> 메뉴에서 <b>PowerShell</b>을 검색해 엽니다 (관리자 권한 필요 없음).</li>'+
+        '<li>위 명령을 <b>복사</b>해 붙여넣고 Enter.</li>'+
+        '<li>"Obsidian을 설치할까요?"에 <b>y</b>라고 하면 설치와 보관함 등록까지 해 줍니다.</li></ol></div>';
+    } else if (os === "mac"){
+      html = block("curl -fsSL "+RAW+"install.sh | bash -s -- --with-obsidian") + '<div class="howto"><ol>'+
+        '<li><b>터미널</b> 앱을 엽니다 (macOS: Spotlight에서 "터미널").</li>'+
+        '<li>위 명령을 <b>복사</b>해 붙여넣고 Enter.</li></ol>'+
+        '<code>--with-obsidian</code>은 Homebrew가 있을 때 Obsidian을 설치하고 보관함으로 등록합니다. 필요 없으면 지우세요.</div>';
+    } else if (os === "zip"){
+      html = '<div class="card"><ol style="margin:0;padding-left:20px">'+
+        '<li><a href="'+ZIP+'"><b>ZIP 다운로드</b></a>를 눌러 받고 압축을 풉니다.</li>'+
+        '<li>안에 있는 <code>editions/research</code> 폴더를 원하는 곳(예: 문서)에 복사합니다.</li>'+
+        '<li>폴더 이름을 <code>PriorMap-Wiki</code>로 바꿉니다. 이 폴더가 내 논문 위키입니다.</li></ol></div>';
+    } else {
+      html = block(REPO+" 의 README를 읽고, PriorMap 위키를 내 홈 폴더에 설치해줘.") + '<div class="howto"><ol>'+
+        '<li><b>ChatGPT 데스크톱 앱</b>을 열고 학교 <b>ChatGPT Edu 계정</b>으로 로그인합니다.</li>'+
+        '<li>Codex에서 아무 폴더(예: 문서)나 프로젝트로 열고, 위 문장을 <b>복사</b>해 보냅니다.</li>'+
+        '<li>Codex가 설치 명령을 찾아 실행합니다. 명령 실행이나 인터넷 사용 승인을 물으면 내용을 확인하고 허락하세요.</li>'+
+        '<li>끝나면 새로 생긴 <code>PriorMap-Wiki</code> 폴더를 Codex에서 프로젝트로 다시 열고 아래 2단계로 넘어갑니다.</li></ol></div>';
+    }
+    document.getElementById("installBody").innerHTML = html;
+    document.querySelectorAll("[data-os]").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.os===os); });
+    document.querySelectorAll(".copy").forEach(function(b){ b.onclick = async function(){
+      var t = b.previousElementSibling.textContent;
+      try { await navigator.clipboard.writeText(t); b.textContent = "복사됨"; } catch(e){ b.textContent = "직접 복사"; }
+      setTimeout(function(){ b.textContent = "복사"; }, 1500);
+    }; });
+  }
+  document.querySelectorAll("[data-os]").forEach(function(b){ b.onclick = function(){ os = b.dataset.os; render(); }; });
+  if (/Win/.test(navigator.platform||"")) {} // Codex stays the default for everyone
+  render();
+})();
+</script>
+</body>
+</html>
