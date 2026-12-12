@@ -246,6 +246,26 @@ table.fom td .cite{font-weight:700}
 .qaNote{border:2px dashed var(--warn);background:var(--warn-soft);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
 .qaNote b{color:var(--warn)}
 @media (max-width:640px){ .bar{height:auto;padding:8px 12px;flex-wrap:wrap} .bar .spacer{display:none} .flag{white-space:normal} }
+.whyBtn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:1px solid #f2a0ac;background:transparent;color:#fff;font:700 14px/1.2 "Noto Sans KR",sans-serif;padding:7px 14px;cursor:pointer}
+.whyBtn:hover{background:rgba(255,255,255,.08)}
+.whyBtn.light{color:var(--accent);border-color:var(--accent);margin:0 0 12px}
+.whyBtn.light:hover{background:var(--accent-soft)}
+.whyBtn svg{flex:none}
+#whyDlg{max-width:900px;width:calc(100% - 32px);border:1px solid var(--line);border-top:5px solid var(--band);padding:20px 24px;background:var(--surface);color:var(--text);font-size:14.5px;line-height:1.65}
+#whyDlg::backdrop{background:rgba(0,0,0,.5)}
+#whyDlg h3{margin:0 0 6px;font-size:20px}
+#whyDlg h4{margin:18px 0 6px;font-size:15.5px}
+#whyDlg .bd{width:100%;height:auto;display:block;margin:6px 0 2px}
+#whyDlg .bd text{font-family:"Noto Sans KR","Open Sans",sans-serif}
+#whyDlg .figs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#whyDlg figure{margin:0;border:1px solid var(--line);background:var(--bg);padding:10px}
+#whyDlg figure img{width:100%;height:auto;display:block;background:#fff}
+#whyDlg figcaption{font-size:13.5px;margin-top:6px}
+#whyDlg figcaption .cr{display:block;color:var(--muted);font-size:12px;margin-top:4px;text-align:left}
+#whyDlg .does{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 0;padding:0;list-style:none}
+#whyDlg .does li{border-left:3px solid var(--accent);background:var(--bg);padding:8px 10px;font-size:13.5px}
+#whyDlg form{margin-top:14px;text-align:right}
+@media (max-width:700px){#whyDlg .figs,#whyDlg .does{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -276,6 +296,7 @@ table.fom td .cite{font-weight:700}
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
         <h1 id="title">Pareto Frontier와 Research Gap: 아직 연구되지 않은 설계 영역은 어디인가?</h1>
         <p id="lead">점 하나가 논문 하나입니다. 점을 누르면 오른쪽에 그 숫자가 적힌 원문 쪽이 열립니다.</p>
+        <button class="whyBtn" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
         <div class="stats" id="stats"></div>
       </div>
       <div class="helpRow"><span class="small">처음이라면:</span>
@@ -324,6 +345,7 @@ table.fom td .cite{font-weight:700}
     <!-- TABLE -->
     <div data-panel="table" hidden>
       <h1>Comparison Table: 근거가 달린 비교표</h1>
+      <button class="whyBtn light" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
       <p class="lead">모든 칸 아래에 원문 위치가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <span style="color:var(--info)">파란 글씨</span>는 논문의 두 값을 나눠 계산한 값, <span style="color:var(--warn)">주황 글씨</span>는 사람이 원문 그림에서 확인해야 하는 칸, <span class="src est" style="display:inline">보라 글씨</span>는 칩 측정이 아닌 추정값·상한값입니다.</p>
       <div class="controls"><div class="legend" id="tLegend" style="margin:0"></div><span class="spacer"></span><button class="btn" id="dlCsv" type="button">CSV 내려받기</button></div>
       <details class="fomBox" open><summary><b>맞춤 FoM 만들기</b> <span class="small">ISSCC 비교표처럼 새 지표를 정의해 열로 추가하고 정렬합니다</span></summary>
@@ -385,6 +407,56 @@ table.fom td .cite{font-weight:700}
     </div>
   </section>
 
+  <dialog id="whyDlg" aria-labelledby="whyH">
+    <h3 id="whyH">왜 회로 설계에 필요한가?</h3>
+    <p>ISSCC·JSSC 같은 Solid-State Circuits 논문은 마지막에 <b>Comparison Table</b>로 "내 칩이 기존 칩보다 어디가 나은가"를 보입니다. 그런데 회로 논문의 숫자는 <b>칩의 어느 블록까지 셌는지</b>에 따라 같은 칩도 몇 배씩 달라집니다. 선행연구 조사에서 가장 시간이 드는 일이 이 범위를 원문에서 하나하나 확인하는 일입니다.</p>
+    <h4>송수신기 블록과 FoM이 세는 범위</h4>
+    <svg class="bd" viewBox="0 0 860 250" role="img" aria-label="인체 통신 송수신기 블록도와 각 FoM이 세는 범위">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--text)">
+    <rect x="10" y="92" width="74" height="44"/><rect x="104" y="92" width="86" height="44"/><rect x="210" y="92" width="80" height="44"/>
+    <rect x="474" y="92" width="104" height="44"/><rect x="598" y="92" width="76" height="44"/><rect x="694" y="92" width="64" height="44"/><rect x="778" y="92" width="72" height="44"/>
+    <rect x="300" y="88" width="10" height="52" fill="currentColor"/><rect x="454" y="88" width="10" height="52" fill="currentColor"/>
+    <path d="M84 114H102M190 114H208M290 114H298M464 114H472M578 114H596M674 114H692M758 114H776" marker-end="url(#ar)"/>
+    <rect x="330" y="186" width="140" height="40"/>
+    <path d="M400 186V172H150V138M400 172H716V138" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+  </g>
+  <rect x="314" y="98" width="136" height="32" rx="16" style="fill:var(--surface-2);stroke:var(--muted)" stroke-width="1.2"/>
+  <g style="fill:var(--text)" font-size="13" text-anchor="middle">
+    <text x="47" y="118">데이터</text><text x="147" y="118">변조기</text><text x="250" y="118">드라이버</text>
+    <text x="382" y="119" style="fill:var(--muted)">인체 채널</text>
+    <text x="526" y="110">프런트엔드</text><text x="526" y="126" font-size="11.5" style="fill:var(--muted)">LNA·적분기</text>
+    <text x="636" y="118">샘플러</text><text x="726" y="118">CDR</text><text x="814" y="118">데이터</text>
+    <text x="400" y="204">클록 생성</text><text x="400" y="219" font-size="11.5" style="fill:var(--muted)">PLL·발진기</text>
+    <text x="305" y="160" font-size="11.5" style="fill:var(--muted)">전극</text><text x="459" y="160" font-size="11.5" style="fill:var(--muted)">전극</text>
+  </g>
+  <g font-size="13" font-weight="700">
+    <path d="M104 70V62H290V70" fill="none" stroke="#c0392b" stroke-width="2"/><text x="197" y="54" text-anchor="middle" fill="#c0392b">TX pJ/b = 송신 전력 ÷ 전송률</text>
+    <path d="M474 70V62H758V70" fill="none" stroke="#2f5d8a" stroke-width="2"/><text x="616" y="54" text-anchor="middle" fill="#2f5d8a">RX pJ/b = 수신 전력 ÷ 전송률</text>
+    <path d="M10 26V18H850V26" fill="none" stroke="#7a5a00" stroke-width="2" stroke-dasharray="6 3"/><text x="430" y="12" text-anchor="middle" fill="#7a5a00">TRX·시스템 pJ/b: 송신 + 수신 + 클록까지</text>
+  </g>
+  <text x="490" y="200" font-size="12.5" style="fill:var(--muted)">클록을 어느 쪽에 넣었는지는 논문마다 다릅니다.</text>
+  <text x="490" y="217" font-size="12.5" style="fill:var(--muted)">그래서 같은 칩도 pJ/b가 몇 배씩 달라집니다.</text>
+  <text x="490" y="234" font-size="12.5" style="fill:var(--muted)">전송률은 CDR·채널 대역이, 면적·공정은 칩 사진이 근거입니다.</text>
+</svg>
+    <h4>실제 칩에서는</h4>
+    <div class="figs">
+      <figure><img src="demo/hbc/fig/ray-ojsscs2026-fig6.jpg" alt="인체 통신 수신기 전체 회로도: 프런트엔드 이퀄라이저, 적분 증폭기, 샘플러, CDR, 클록 생성 PLL" loading="lazy"><img src="demo/hbc/fig/ray-ojsscs2026-fig13.jpg" alt="같은 수신기의 칩 사진과 전력·면적 분해 원그래프" loading="lazy" style="margin-top:8px">
+        <figcaption><b>제목의 0.7 pJ/b는 프런트엔드만입니다.</b> 전력 분해 그림에서 가장 큰 몫은 링 발진기(클록)이고, 클록을 넣으면 4.5 pJ/b입니다(p.1). PriorMap은 두 값을 다른 범위로 나눠 적습니다. <a href="#" data-ev="sen-ojsscs2026:10">원문 p.10 열기</a>
+        <span class="cr">Y. Ray et al., IEEE OJ-SSCS 2026, Fig. 6·13 (일부). CC BY 4.0</span></figcaption></figure>
+      <figure><img src="demo/hbc/fig/li-jssc2024-fig14.jpg" alt="기지국 칩과 센서 노드 칩 사진, 블록별 전력·면적 원그래프" loading="lazy">
+        <figcaption><b>송신기 전력 18 µW는 표가 아니라 이 원그래프에만 있습니다.</b> 18 µW ÷ 100 kb/s = 180 pJ/b. 면적(1 mm × 1.5 mm)도 칩 사진에서 읽습니다. PriorMap은 그림이 있는 쪽까지 이어 줍니다. <a href="#" data-ev="yoo-jssc2024:7">원문 p.7 열기</a>
+        <span class="cr">J. Li et al., IEEE JSSC 2024, Fig. 14. CC BY 4.0</span></figcaption></figure>
+    </div>
+    <h4>그래서 PriorMap은</h4>
+    <ul class="does">
+      <li><b>범위를 나눕니다</b><br>TX · RX · TRX·시스템 pJ/b를 섞지 않고 따로 그리고, 같은 범위끼리만 비교합니다.</li>
+      <li><b>측정과 추정을 나눕니다</b><br>칩 측정값은 속이 찬 점, 추정값·상한값은 속이 빈 점입니다.</li>
+      <li><b>모든 숫자에 쪽 번호</b><br>점이나 칸을 누르면 원문의 그 쪽이 열리고, 공개 논문은 숫자에 형광펜이 칠해집니다.</li>
+    </ul>
+    <p class="small" style="margin-top:10px">블록도는 PriorMap이 그린 개념도입니다. 그림은 Open Access(CC BY 4.0) 논문에서 일부를 잘라 실었고, 구독 논문의 그림은 싣지 않습니다.</p>
+    <form method="dialog"><button class="btn primary" type="submit">닫기</button></form>
+  </dialog>
   <dialog id="helpDlg"><div id="helpBody"></div><form method="dialog"><button class="btn primary" type="submit">닫기</button></form></dialog>
   <aside id="right">
     <div id="evHead"><div class="t">근거 보기</div><div class="m">지도의 점, 표의 칸, 답의 쪽 번호를 누르면 여기에 원문이 열립니다.</div><div id="evVals"></div></div>
@@ -980,12 +1052,18 @@ window.addEventListener("message", function(ev){
 });
 var HELP = {
   pareto: '<h3>Pareto frontier (파레토 경계)</h3><p>지금까지 보고된 설계 중 <b>"같은 전송률 이상에서 에너지가 가장 낮은"</b> 점들을 이은 계단 모양의 실선입니다.</p><p>지도에서는 <b>오른쪽 아래로 갈수록 좋은 설계</b>입니다 (더 빠르고, 비트당 에너지가 적음). 실선보다 오른쪽 아래는 이 폴더의 논문 중 아무도 보고하지 않은 영역입니다.</p><p class="small">추정값·상한값(빈 기호)은 실선을 그릴 때 뺍니다.</p>',
-  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기".</p><p>①에서 원하는 목표를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 이 논문들과 이 논문들이 인용한 논문 중 상자 안에 든 설계가 하나도 없습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
+  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기".</p><p>②에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 이 논문들과 이 논문들이 인용한 논문 중 상자 안에 든 설계가 하나도 없습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
   iso: '<h3>대각 점선: 등전력선 (Iso-power line)</h3><p>전력 = 비트당 에너지 × 전송률 이므로, 같은 대각선 위의 설계들은 <b>소비 전력이 같습니다</b>. 선마다 1 µW, 1 mW처럼 전력이 적혀 있습니다.</p><p>같은 선 위에서 오른쪽 아래로 갈수록, 같은 전력으로 더 빠르게 보내는 설계입니다.</p>',
   marks: '<h3>점 모양 읽는 법</h3><p>● 색칠한 점: 칩으로 측정한 값. 색은 연구 그룹입니다.</p><p>○ 빈 기호: <b>추정값이나 상한값</b>입니다 (예: AWG 신호로 추정, "&lt;1 mW"에서 나눈 값). Pareto 실선 계산에서 뺍니다.</p><p>◇ 회색: 이 폴더에는 없지만 <b>폴더 논문의 비교표에 인용된 논문</b>입니다. 누르면 그 값을 읽은 비교표 쪽이 열립니다.</p><p>노란 테두리: 원문 PDF를 바로 열어 형광펜으로 확인할 수 있는 논문입니다.</p>'
 };
 document.querySelectorAll(".helpLink").forEach(function(b){ b.onclick = function(){ $("helpBody").innerHTML = HELP[b.dataset.help]; $("helpDlg").showModal(); }; });
 $("helpDlg").addEventListener("click", function(e){ if (e.target === this) this.close(); });
+document.querySelectorAll("[data-why]").forEach(function(b){ b.onclick = function(){ $("whyDlg").showModal(); }; });
+$("whyDlg").addEventListener("click", function(e){
+  if (e.target === this){ this.close(); return; }
+  var a = e.target.closest("[data-ev]"); if (!a) return;
+  e.preventDefault(); var m = a.dataset.ev.split(":"); this.close(); openEvidence(m[0], +m[1]);
+});
 fomUI();
 $("showCited").onchange = function(){ drawMap(); };
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ drawLegends(); drawMap(); });
