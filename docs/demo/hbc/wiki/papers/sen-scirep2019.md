@@ -10,7 +10,7 @@ tags: [paper, channel]
 ---
 # Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication (Scientific Reports 2019)
 
-**D. Das et al., Sci. Rep. 2019** · **Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication** · Scientific Reports 2019 · [doi:10.1038/s41598-018-38303-x](https://doi.org/10.1038/s41598-018-38303-x) · CC BY 4.0 · 원문 PDF는 공개하지 않음(쪽수만 표시)
+**D. Das et al., Sci. Rep. 2019** · **Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication** · Scientific Reports 2019 · [doi:10.1038/s41598-018-38303-x](https://doi.org/10.1038/s41598-018-38303-x) · CC BY 4.0 · 원문 PDF는 이 예시에 포함
 
 분류: 채널·안전·보안
 
@@ -19,8 +19,8 @@ tags: [paper, channel]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 몸만 있을 때 누설 감지 거리 | ~0.01 m | p.1 |
-| 일반 무선 대비 | > 5 m | p.1 |
+| 몸만 있을 때 누설 감지 거리 | ~0.01 m | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2019:1) |
+| 몸 위 일반 무선 감지 거리 | > 5 m | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2019:1) |
 
 ## 관련 페이지
 - [[concepts/eqs-hbc]]

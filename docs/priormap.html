@@ -594,7 +594,7 @@ function loadPDFJS(){
   if (!PDFJS) PDFJS = import("./vendor/pdfjs/pdf.min.mjs").then(function(m){ m.GlobalWorkerOptions.workerSrc = "vendor/pdfjs/pdf.worker.min.mjs"; return m; });
   return PDFJS;
 }
-function normT(t){ return String(t||"").replace(/\s+/g,"").replace(/[μ]/g,"µ").replace(/[–−]/g,"-").toLowerCase(); }
+function normT(t){ return String(t||"").replace(/\s+/g,"").replace(/[μ]/g,"µ").replace(/[–−]/g,"-").replace(/[∼～]/g,"~").toLowerCase(); }
 async function showPDF(url, page, term, r){
   var body = $("evBody");
   if (!body.querySelector(".pv")){

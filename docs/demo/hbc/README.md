@@ -10,6 +10,9 @@
   - `yoo-tbiocas2020.pdf`: J. Li, Y. Dong, J. H. Park, L. Lin, T. Tang, J. Yoo, "Body-Area Powering With Human Body-Coupled Power Transmission and Energy Harvesting ICs," IEEE TBioCAS, 2020. doi:10.1109/TBCAS.2020.3039191. CC BY-NC-ND 4.0 (수정 없이 비상업 재배포).
   - `sen-ojsscs2026.pdf`: Y. Ray, S. Sarkar, S. Sen, "A 50 Mbps Human Body Communication Receiver with 0.7 pJ/b Front-End and Integrating Clock-Data Recovery in 65nm CMOS," IEEE OJ-SSCS, 2026. doi:10.1109/OJSSCS.2026.3727553. CC BY 4.0.
   - `sen-ojsscs2026b.pdf`: L. Ding, A. Ghosh, S. Sen, "e-NFC: A Hardware-Enforced Mutual Authentication Architecture for ULP Wearables Using Capacitive EQS-HBC," IEEE OJ-SSCS, 2026. doi:10.1109/OJSSCS.2026.3687843. CC BY 4.0 (출판 전 저자 수정본).
+  - `sen-scirep2019.pdf`: D. Das, S. Maity, B. Chatterjee, S. Sen, "Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication," Scientific Reports 9:4160, 2019. doi:10.1038/s41598-018-38303-x. CC BY 4.0.
+  - `sen-scirep2021.pdf`: M. Nath, S. Maity, S. Avlani, S. Weigand, S. Sen, "Inter-body coupling in electro-quasistatic human body communication: theory and analysis of security and interference properties," Scientific Reports 11:4378, 2021. doi:10.1038/s41598-020-79788-9. CC BY 4.0.
+  - `sen-ncomeng2025.pdf`: S. Sarkar, Q. Huang, S. Antal, M. Nath, S. Sen, "Body-resonance: transmission line-like wireless links enabling high-speed wearable communication," Communications Engineering, 2025. doi:10.1038/s44172-025-00533-z. CC BY 4.0.
   - `yoo-ojsscs2025.pdf`: J. S. Y. Tan, Z. Li 외, J. Yoo, "A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting," IEEE OJ-SSCS, 2025. doi:10.1109/OJSSCS.2025.3642796. CC BY-NC-ND 4.0 (수정 없이 비상업 재배포).
 - 각 PDF는 원문 그대로이며 고치지 않았습니다. 그 밖의 논문은 구독 논문이거나 재배포 사본이 없어서 PDF를 싣지 않고 수치, 쪽 번호, DOI만 공개합니다.
 - `eval/gold-template.csv`: 정답 세트 검증용 빈 양식(13편 × 7지표). 채우는 방법은 `editions/research/eval/fom-gold/README.md`.
