@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Dual-band full-duplex (JSSC 2016)
 
-**A 79 pJ/b 80 Mb/s Full-Duplex Transceiver and a 42.5-µW 100-kb/s Super-Regenerative Transceiver for Body Channel Communication** · JSSC 2016 · [doi:10.1109/JSSC.2015.2498761](https://doi.org/10.1109/JSSC.2015.2498761) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**H. Cho et al., JSSC 2016** · **A 79 pJ/b 80 Mb/s Full-Duplex Transceiver and a 42.5-µW 100-kb/s Super-Regenerative Transceiver for Body Channel Communication** · JSSC 2016 · [doi:10.1109/JSSC.2015.2498761](https://doi.org/10.1109/JSSC.2015.2498761) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

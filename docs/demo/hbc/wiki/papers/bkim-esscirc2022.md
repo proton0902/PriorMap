@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Adaptive DFE HBC TRX (ESSCIRC 2022)
 
-**A 50 Mb/s Full HBC TRX with Adaptive DFE and Variable-Interval 3x Oversampling CDR in 28nm CMOS** · ESSCIRC 2022 · [doi:10.1109/ESSCIRC55480.2022.9911296](https://doi.org/10.1109/ESSCIRC55480.2022.9911296) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**J. Ko et al., ESSCIRC 2022** · **A 50 Mb/s Full HBC TRX with Adaptive DFE and Variable-Interval 3x Oversampling CDR in 28nm CMOS** · ESSCIRC 2022 · [doi:10.1109/ESSCIRC55480.2022.9911296](https://doi.org/10.1109/ESSCIRC55480.2022.9911296) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

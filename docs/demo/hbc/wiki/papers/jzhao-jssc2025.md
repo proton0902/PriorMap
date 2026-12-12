@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Quasi-static PAM-4 TRX (JSSC 2025)
 
-**A 9.5-pJ/bit 40-Mbps Quasi-Static Body Channel Transceiver With Compact Adaptive Equalization** · JSSC 2025 · [doi:10.1109/JSSC.2025.3602683](https://doi.org/10.1109/JSSC.2025.3602683) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**T. He et al., JSSC 2025** · **A 9.5-pJ/bit 40-Mbps Quasi-Static Body Channel Transceiver With Compact Adaptive Equalization** · JSSC 2025 · [doi:10.1109/JSSC.2025.3602683](https://doi.org/10.1109/JSSC.2025.3602683) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

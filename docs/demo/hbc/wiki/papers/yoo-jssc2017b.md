@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # P-OFDM ground-effect (JSSC 2017)
 
-**A 1.1-mW Ground Effect-Resilient Body-Coupled Communication Transceiver With Pseudo OFDM for Head and Body Area Network** · JSSC 2017 · [doi:10.1109/JSSC.2017.2713522](https://doi.org/10.1109/JSSC.2017.2713522) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**W. Saadeh et al., JSSC Oct. 2017** · **A 1.1-mW Ground Effect-Resilient Body-Coupled Communication Transceiver With Pseudo OFDM for Head and Body Area Network** · JSSC 2017 · [doi:10.1109/JSSC.2017.2713522](https://doi.org/10.1109/JSSC.2017.2713522) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

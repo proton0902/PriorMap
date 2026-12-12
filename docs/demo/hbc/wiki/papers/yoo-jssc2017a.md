@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # P-OFDM hearing aid (JSSC 2017)
 
-**A Pseudo OFDM With Miniaturized FSK Demodulation Body-Coupled Communication Transceiver for Binaural Hearing Aids in 65 nm CMOS** · JSSC 2017 · [doi:10.1109/JSSC.2016.2639536](https://doi.org/10.1109/JSSC.2016.2639536) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**W. Saadeh et al., JSSC Mar. 2017** · **A Pseudo OFDM With Miniaturized FSK Demodulation Body-Coupled Communication Transceiver for Binaural Hearing Aids in 65 nm CMOS** · JSSC 2017 · [doi:10.1109/JSSC.2016.2639536](https://doi.org/10.1109/JSSC.2016.2639536) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

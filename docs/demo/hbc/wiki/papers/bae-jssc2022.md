@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Neural implant BC power+data (JSSC 2022)
 
-**A Miniaturized Wireless Neural Implant With Body-Coupled Power Delivery and Data Transmission** · JSSC 2022 · [doi:10.1109/JSSC.2022.3202795](https://doi.org/10.1109/JSSC.2022.3202795) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**C. Lee et al., JSSC 2022** · **A Miniaturized Wireless Neural Implant With Body-Coupled Power Delivery and Data Transmission** · JSSC 2022 · [doi:10.1109/JSSC.2022.3202795](https://doi.org/10.1109/JSSC.2022.3202795) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

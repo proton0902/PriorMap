@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Four-node limb ExG BCC (JSSC 2026)
 
-**Human Limb ExG Monitoring System Using Four-Node Body Channel Communication With Adaptive Gain Control** · JSSC 2026 · [doi:10.1109/JSSC.2025.3583005](https://doi.org/10.1109/JSSC.2025.3583005) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**S.-I. Cheon et al., JSSC 2026** · **Human Limb ExG Monitoring System Using Four-Node Body Channel Communication With Adaptive Gain Control** · JSSC 2026 · [doi:10.1109/JSSC.2025.3583005](https://doi.org/10.1109/JSSC.2025.3583005) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

@@ -10,10 +10,10 @@ type: index
 - [[log]] — 작업 일지
 
 ## 질의응답
-- [[answers/Q1-가장-효율적인-송신기]]
-- [[answers/Q2-연구-빈칸]]
-- [[answers/Q3-전력과-통신-동시]]
-- [[answers/Q4-배터리-없는-센서]]
+- [[answers/Q1-pJb는-무엇을-센-값인가]]
+- [[answers/Q2-반송파-유무-같은-조건-비교]]
+- [[answers/Q3-그룹별-연구-흐름]]
+- [[answers/Q4-공정과-송신-에너지]]
 
 ## 개념
 - [[concepts/energy-per-bit-scope]] — pJ/b는 어디까지 센 값인가
@@ -26,13 +26,13 @@ type: index
 - [[concepts/p-ofdm]] — 의사 OFDM (P-OFDM)
 
 ## 연구 그룹
-- [[groups/yoo]] — Jerald Yoo 그룹
+- [[groups/yoo]] — Jerald Yoo 계열
 - [[groups/hjyoo]] — Hoi-Jun Yoo 그룹
 - [[groups/je]] — Minkyu Je 그룹
 - [[groups/bae]] — Joonsung Bae 그룹
 - [[groups/bkim]] — Byungsub Kim 그룹
 - [[groups/jzhao]] — Jian Zhao 그룹
-- [[groups/sen]] — Shreyas Sen 그룹
+- [[groups/sen]] — Shreyas Sen 계열
 - [[groups/saligane]] — Mehdi Saligane 그룹
 
 ## 논문

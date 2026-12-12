@@ -3,7 +3,7 @@ type: paper
 title: "A 60Mb/s Wideband BCC Transceiver with 150pJ/b RX and 31pJ/b TX for Emerging Wearable Applications"
 year: 2014
 venue: ISSCC
-doi: 확인 필요
+doi: 10.1109/ISSCC.2014.6757529
 access: 구독
 group: "[[groups/je]]"
 tags: [paper, communication]
@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Wideband Walsh BCC (ISSCC 2014)
 
-**A 60Mb/s Wideband BCC Transceiver with 150pJ/b RX and 31pJ/b TX for Emerging Wearable Applications** · ISSCC 2014 · ISSCC 2014 (DOI 확인 필요) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**J. Lee et al., ISSCC 2014** · **A 60Mb/s Wideband BCC Transceiver with 150pJ/b RX and 31pJ/b TX for Emerging Wearable Applications** · ISSCC 2014 · [doi:10.1109/ISSCC.2014.6757529](https://doi.org/10.1109/ISSCC.2014.6757529) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

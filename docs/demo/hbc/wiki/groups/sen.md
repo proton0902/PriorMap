@@ -2,7 +2,7 @@
 type: group
 tags: [group]
 ---
-# Shreyas Sen 그룹 (Purdue)
+# Shreyas Sen 계열 (Purdue, 제자 그룹 공동 포함)
 
 전기준정적(EQS) HBC. 광대역 '몸을 도선처럼' 쓰는 BodyWire, 단열(adiabatic) 구동, 보안 노드, Body-Resonance까지.
 

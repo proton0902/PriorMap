@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Wirelessly-powered BCC (A-SSCC 2021)
 
-**A Wirelessly-Powered 10Mbps 46-pJ/b Body Channel Communication System with 45% PCE Multi-Stage and Multi-Source Rectifier** · A-SSCC 2021 · [doi:10.1109/A-SSCC53895.2021.9634761](https://doi.org/10.1109/A-SSCC53895.2021.9634761) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**B. Kim et al., A-SSCC 2021** · **A Wirelessly-Powered 10Mbps 46-pJ/b Body Channel Communication System with 45% PCE Multi-Stage and Multi-Source Rectifier** · A-SSCC 2021 · [doi:10.1109/A-SSCC53895.2021.9634761](https://doi.org/10.1109/A-SSCC53895.2021.9634761) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

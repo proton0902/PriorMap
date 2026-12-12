@@ -2,7 +2,7 @@
 type: group
 tags: [group]
 ---
-# Jerald Yoo 그룹 (서울대(이전 NUS))
+# Jerald Yoo 계열 (서울대(이전 NUS), 공동연구 포함)
 
 바디 커플링 전력 전달(BCP)과 통신(BCC)을 한 시스템에서 함께 다룬다. 2017년 P-OFDM 송수신기에서 2024년 단일 전극 동시 BCP+BCC IC로 이어진다.
 

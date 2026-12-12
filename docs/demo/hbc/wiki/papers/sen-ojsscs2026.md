@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Body-Resonance RX (OJ-SSCS 2026)
 
-**A 50 Mbps Human Body Communication Receiver with 0.7 pJ/b Front-End and Integrating CDR** · OJ-SSCS 2026 · [doi:10.1109/OJSSCS.2026.3727553](https://doi.org/10.1109/OJSSCS.2026.3727553) · CC BY 4.0 (타 그룹) · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**Y. Ray et al., OJ-SSCS 2026** · **A 50 Mbps Human Body Communication Receiver with 0.7 pJ/b Front-End and Integrating CDR** · OJ-SSCS 2026 · [doi:10.1109/OJSSCS.2026.3727553](https://doi.org/10.1109/OJSSCS.2026.3727553) · CC BY 4.0 (타 그룹) · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

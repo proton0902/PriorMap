@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # EQS Res-HBC (JSSC 2022)
 
-**EQS Res-HBC: A 65-nm Electro-Quasistatic Resonant 5–240 µW Human Whole-Body Powering and 2.19 µW Communication SoC With Automatic Maximum Resonant Power Tracking** · JSSC 2022 · [doi:10.1109/JSSC.2022.3142177](https://doi.org/10.1109/JSSC.2022.3142177) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**N. Modak et al., JSSC 2022** · **EQS Res-HBC: A 65-nm Electro-Quasistatic Resonant 5–240 µW Human Whole-Body Powering and 2.19 µW Communication SoC With Automatic Maximum Resonant Power Tracking** · JSSC 2022 · [doi:10.1109/JSSC.2022.3142177](https://doi.org/10.1109/JSSC.2022.3142177) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

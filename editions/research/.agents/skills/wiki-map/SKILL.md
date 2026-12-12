@@ -17,7 +17,8 @@ description: 위키의 논문 수치로 PriorMap(근거 쪽수가 달린 FoM 비
    - 같은 논문 안에서 값이 다르면(제목·초록·본문) `note`에 셋 다 쓰고, 표에는 정의가 분명한 값을 넣는다.
 4. **pJ/b는 범위를 나눠 적는다.** `e_tx`(송신기만), `e_rx`(수신기만), `e_trx`(송수신기 전체 또는 시스템 전체). 범위를 모르면 넣지 말고 `note`에 "범위 불명"이라고 쓴다. 제목의 숫자를 그대로 TX 열에 넣지 않는다.
 5. 아래 열 이름으로 저장한다(UTF-8, 첫 줄 머리). 없는 값은 빈칸.
-   `id,short,title,venue,year,group,doi,access,pdf,process_nm,process_src,rate_bps,rate_src,e_tx,e_tx_src,e_rx,e_rx_src,e_trx,e_trx_src,power_uW,power_scope,power_src,carrier,carrier_src,modulation,mod_src,area_mm2,area_src,note`
+   `id,short,cite,title,venue,year,group,doi,access,pdf,process_nm,process_src,rate_bps,rate_src,e_tx,e_tx_src,e_rx,e_rx_src,e_trx,e_trx_src,power_uW,power_scope,power_src,carrier,carrier_src,modulation,mod_src,area_mm2,area_src,note`
+   - `cite`는 지도와 표에 붙는 이름표: `첫 저자 이니셜. 성 et al., 학회 연도` (예: `J. Li et al., JSSC 2024`). 원문 첫 쪽의 저자 줄에서 옮긴다.
    - `rate_bps`는 b/s 숫자(10 Mb/s → 10000000), `power_uW`는 µW 숫자.
    - `pdf`에는 `raw/papers/` 안의 파일 이름만 쓴다. PriorMap에서 그 폴더를 연결하면 칸을 누를 때 그 쪽이 열린다.
    - `group`은 짧은 영문 키(예: `sen`). 지도의 색이 그룹별로 고정된다.

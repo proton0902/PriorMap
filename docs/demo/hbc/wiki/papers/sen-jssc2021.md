@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Sub-µWRComm (JSSC 2021)
 
-**Sub-µWRComm: 415-nW 1–10-kb/s Physically and Mathematically Secure Electro-Quasi-Static HBC Node for Authentication and Medical Applications** · JSSC 2021 · [doi:10.1109/JSSC.2020.3041874](https://doi.org/10.1109/JSSC.2020.3041874) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**S. Maity et al., JSSC 2021** · **Sub-µWRComm: 415-nW 1–10-kb/s Physically and Mathematically Secure Electro-Quasi-Static HBC Node for Authentication and Medical Applications** · JSSC 2021 · [doi:10.1109/JSSC.2020.3041874](https://doi.org/10.1109/JSSC.2020.3041874) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

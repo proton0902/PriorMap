@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Biopotential node + BCC (CICC 2025)
 
-**A Wireless Biopotential Sensing Node with Simultaneous Body-Channel Communication by TX-Coupled 21 Vpp Common-Mode Interference Suppression** · CICC 2025 · [doi:10.1109/CICC63670.2025.10983597](https://doi.org/10.1109/CICC63670.2025.10983597) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**Y. Zhu et al., CICC 2025** · **A Wireless Biopotential Sensing Node with Simultaneous Body-Channel Communication by TX-Coupled 21 Vpp Common-Mode Interference Suppression** · CICC 2025 · [doi:10.1109/CICC63670.2025.10983597](https://doi.org/10.1109/CICC63670.2025.10983597) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |
@@ -26,7 +26,7 @@ relation: prior-art
 `계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
 
 > [!note] 비교할 때 주의
-> ECG 프런트엔드 포함 시스템 전력. 전송률은 비교표 기준이며 본문과 대조 필요.
+> ECG 프런트엔드 포함 시스템 전력. 전송률은 비교표 기준이며 본문과 대조 필요. SUSTech Jiamin Li 그룹과 공동(Yoo 공저).
 
 ## 관련 페이지
 - [[metrics/energy-per-bit]]

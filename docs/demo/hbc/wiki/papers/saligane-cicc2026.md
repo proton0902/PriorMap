@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # DMPPM resonant TRX (CICC 2026)
 
-**A 16nm 2.2pJ/b High Efficiency Pulse-Position Modulated Resonance Transceiver for 15Mbps Multi-Source HBC** · CICC 2026 · CICC 2026 (DOI 확인 필요) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**A. Li et al., CICC 2026** · **A 16nm 2.2pJ/b High Efficiency Pulse-Position Modulated Resonance Transceiver for 15Mbps Multi-Source HBC** · CICC 2026 · CICC 2026 (DOI 확인 필요) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # BodyWire (JSSC 2019)
 
-**BodyWire: A 6.3-pJ/b 30-Mb/s −30-dB SIR-Tolerant Broadband Interference-Robust Human Body Communication Transceiver** · JSSC 2019 · [doi:10.1109/JSSC.2019.2932852](https://doi.org/10.1109/JSSC.2019.2932852) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**S. Maity et al., JSSC 2019** · **BodyWire: A 6.3-pJ/b 30-Mb/s −30-dB SIR-Tolerant Broadband Interference-Robust Human Body Communication Transceiver** · JSSC 2019 · [doi:10.1109/JSSC.2019.2932852](https://doi.org/10.1109/JSSC.2019.2932852) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

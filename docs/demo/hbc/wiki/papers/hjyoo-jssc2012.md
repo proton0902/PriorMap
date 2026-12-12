@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Double-FSK WBAN (JSSC 2012)
 
-**A 0.24-nJ/b Wireless Body-Area-Network Transceiver With Scalable Double-FSK Modulation** · JSSC 2012 · [doi:10.1109/JSSC.2011.2170632](https://doi.org/10.1109/JSSC.2011.2170632) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**J. Bae et al., JSSC 2012** · **A 0.24-nJ/b Wireless Body-Area-Network Transceiver With Scalable Double-FSK Modulation** · JSSC 2012 · [doi:10.1109/JSSC.2011.2170632](https://doi.org/10.1109/JSSC.2011.2170632) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

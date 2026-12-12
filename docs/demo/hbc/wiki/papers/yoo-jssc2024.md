@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Concurrent BCP+BCC (JSSC 2024)
 
-**Concurrent Body-Coupled Powering and Communication ICs With a Single Electrode** · JSSC 2024 · [doi:10.1109/JSSC.2024.3353386](https://doi.org/10.1109/JSSC.2024.3353386) · CC BY 4.0 · 원문 PDF 포함
+**J. Li et al., JSSC 2024** · **Concurrent Body-Coupled Powering and Communication ICs With a Single Electrode** · JSSC 2024 · [doi:10.1109/JSSC.2024.3353386](https://doi.org/10.1109/JSSC.2024.3353386) · CC BY 4.0 · 원문 PDF 포함
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |

@@ -11,7 +11,7 @@ relation: prior-art
 ---
 # Adiabatic CPPM TRX (ISSCC 2022)
 
-**A 65nm 63.3µW 15Mbps Transceiver with Switched-Capacitor Adiabatic Signaling and Combinatorial-Pulse-Position Modulation for Body-Worn Video-Sensing AR Nodes** · ISSCC 2022 · [doi:10.1109/ISSCC42614.2022.9731793](https://doi.org/10.1109/ISSCC42614.2022.9731793) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
+**B. Chatterjee et al., ISSCC 2022** · **A 65nm 63.3µW 15Mbps Transceiver with Switched-Capacitor Adiabatic Signaling and Combinatorial-Pulse-Position Modulation for Body-Worn Video-Sensing AR Nodes** · ISSCC 2022 · [doi:10.1109/ISSCC42614.2022.9731793](https://doi.org/10.1109/ISSCC42614.2022.9731793) · 구독 · 원문 PDF는 공개하지 않음(수치와 쪽수만)
 
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |
