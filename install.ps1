@@ -122,9 +122,10 @@ try {
 
 # ---------------------------------------------------------------- Obsidian (선택)
 $ObsExe = Find-Obsidian
+$VaultOk = $false
 if (-not $Obsidian) {
-  if ($ObsExe) { $q = "Obsidian 보관소로 등록하고 바로 열까요? [Y/n]" }
-  else { $q = "위키를 그래프로 보는 Obsidian(무료)을 설치하고 보관소로 등록할까요? [Y/n]" }
+  if ($ObsExe) { $q = "위키를 Obsidian 보관함으로 등록하고 바로 열까요? [Y/n]" }
+  else { $q = "위키를 그래프로 보는 Obsidian(무료)을 설치하고 보관함으로 등록할까요? [Y/n]" }
   $Obsidian = if ((Ask $q "y") -match '^(y|yes|예|ㅇ)') { "yes" } else { "no" }
 }
 if ($Obsidian -eq "yes") {
@@ -153,8 +154,15 @@ if ($Obsidian -eq "yes") {
     if ($ObsExe) { Write-Host "  [OK] Obsidian을 설치했습니다." }
     else { Write-Host "  [안내] Obsidian 자동 설치에 실패했습니다. https://obsidian.md/download 에서 받아 설치해 주세요." }
   }
-  if (Get-Process Obsidian -ErrorAction SilentlyContinue) {
-    Write-Host "  [안내] Obsidian이 실행 중이라 자동 등록을 건너뜁니다. Obsidian에서 '폴더를 보관소로 열기'로 여세요."
+  # Obsidian이 켜져 있으면 끌 때 보관함 목록을 다시 덮어쓰므로, 먼저 닫아 달라고 한 번 묻는다.
+  $Running = Get-Process Obsidian -ErrorAction SilentlyContinue
+  if ($Running -and $Interactive) {
+    Write-Host "  Obsidian이 열려 있어서 이 위키를 보관함 목록에 넣을 수 없습니다."
+    $a = Ask "  Obsidian 창을 모두 닫은 뒤 Enter를 누르세요 (그냥 넘어가려면 n)" ""
+    if ($a -notmatch '^(n|no|아니)') { Start-Sleep -Seconds 2; $Running = Get-Process Obsidian -ErrorAction SilentlyContinue }
+  }
+  if ($Running) {
+    Write-Host "  [안내] Obsidian이 아직 실행 중이라 자동 등록을 건너뜁니다. 끝에 나오는 '다음 단계 1'대로 직접 여세요."
   } else {
     try {
       $Cfg = Join-Path $env:APPDATA "obsidian\obsidian.json"
@@ -169,8 +177,9 @@ if ($Obsidian -eq "yes") {
         $Data.vaults | Add-Member -NotePropertyName $Id -NotePropertyValue ([pscustomobject]@{ path = $Full; ts = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds(); open = $true })
       }
       [IO.File]::WriteAllText($Cfg, ($Data | ConvertTo-Json -Depth 10 -Compress), (New-Object Text.UTF8Encoding $false))
-      Write-Host "  [OK] Obsidian 보관소로 등록했습니다."
-    } catch { Write-Host "  [안내] 자동 등록에 실패했습니다. Obsidian에서 '폴더를 보관소로 열기'로 여세요." }
+      Write-Host "  [OK] Obsidian 보관함으로 등록했습니다."
+      $VaultOk = $true
+    } catch { Write-Host "  [안내] 자동 등록에 실패했습니다. 끝에 나오는 '다음 단계 1'대로 직접 여세요." }
   }
 }
 
@@ -239,32 +248,65 @@ if ($BenchRows.Count -gt 0) {
 $GotExamples = @($Lines | Where-Object { $_.StartsWith("- **") }).Count
 if ($GotExamples -gt 0) { [IO.File]::WriteAllLines((Join-Path $Dest "예시 자료 출처.md"), $Lines, (New-Object Text.UTF8Encoding $false)) }
 
+$Site = "https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/#after"
+$Full = (Resolve-Path $Dest).Path
 if ($Edition -eq "study") {
-  $Put = "강의자료는 $Dest\raw\lectures\<과목>\ , 교재는 $Dest\raw\textbooks\"
-  $Next = "`$wiki-quiz      <- 퀴즈로 복습,   `$wiki-exam <- 시험 대비 요약"
+  $Put = "강의자료는 $Full\raw\lectures\<과목>\ , 교재는 $Full\raw\textbooks\ 에 넣고 다시 `$wiki-ingest"
+  $SetupSay = if ($GotExamples -gt 0) { "예) `"MIT 6.034 인공지능 한 과목, 예시 자료 폴더 그대로 써줘`"" } else { "예) `"이번 학기 과목은 회로이론, 신호와 시스템`"" }
+  $Use = "`$wiki-quiz (퀴즈로 복습), `$wiki-exam (시험 대비 요약), 또는 그냥 질문"
+  $AskEx = if ($GotExamples -gt 0) { "예) `"1장에서 말하는 AI의 정의를 쉽게 설명해줘`"" } else { "예) `"3주차 테브난 등가회로 쉽게 설명해줘`"" }
 } else {
-  $Put = "논문 PDF는 $Dest\raw\papers\"
-  $Next = "`$wiki-compare   <- 선행연구 비교표,   `$wiki-novelty <- 아이디어 중복 확인"
+  $Put = "논문 PDF는 $Full\raw\papers\ 에 넣고 다시 `$wiki-ingest"
+  $SetupSay = if ($GotExamples -gt 0) { "예) `"분야는 RAG(검색 증강 생성)`"" } else { "예) `"분야는 저전력 무선 송수신기`"" }
+  $Use = "`$wiki-compare (선행연구 비교표), `$wiki-novelty (아이디어 중복 확인), 또는 그냥 질문"
+  $AskEx = if ($GotExamples -gt 0) { "예) `"세 서베이가 RAG를 어떻게 분류하는지 비교해줘`"" } else { "예) `"전력 효율 50% 이상을 보고한 논문을 측정 조건과 함께 표로 정리해줘`"" }
 }
-if ($GotExamples -gt 0) { $Put = "(예시 자료가 이미 들어 있으니 이 단계는 건너뛰어도 됩니다.) $Put" }
+$Ingest = if ($GotExamples -gt 0) { "raw 폴더의 예시 자료를 읽어 wiki 폴더에 페이지를 만듭니다 (몇 분 걸림)" } else { "raw 폴더에 넣은 자료를 읽어 wiki 폴더에 페이지를 만듭니다" }
+$Clip = $false
+if (-not $VaultOk) { try { Set-Clipboard -Value $Full -ErrorAction Stop; $Clip = $true } catch { } }
+$GetObs = if ($ObsExe) { "" } else { "     (Obsidian이 없으면 먼저 https://obsidian.md/download 에서 설치)`n" }
+$ClipNote = if ($Clip) { "   (이 경로를 클립보드에 복사해 두었습니다)" } else { "" }
+
+if ($VaultOk) {
+  $Obs = @"
+  1. Obsidian에서 위키 열기
+     Obsidian이 이 위키를 열어 둡니다. 다른 보관함이 보이면 왼쪽 아래 보관함 이름을 눌러
+     목록에서 $(Split-Path $Full -Leaf)를 고르세요.
+"@
+} else {
+  $Obs = @"
+  1. Obsidian에서 위키 열기 (영어 화면은 괄호 안 이름)
+$GetObs     ① 왼쪽 아래 보관함 이름 클릭 → '보관함 관리하기...' (Manage vaults...)
+        (처음 실행이라 시작 화면이 보이면 바로 ②로)
+     ② '보관함 폴더 열기' (Open folder as vault) 옆 [열기] (Open)
+     ③ 폴더 선택 창 위쪽 주소창에 붙여넣기(Ctrl+V) → Enter → [폴더 선택]
+        $Full$ClipNote
+     ④ '이 보관함의 작성자를 신뢰하시나요?' 창이 뜨면 아무 버튼이나 눌러도 됩니다 (플러그인 없음)
+"@
+}
 Write-Host @"
 
-설치 완료 ($Label): $Dest
+설치 완료 ($Label): $Full
 
-다음 단계 (3분)
-  1. 자료를 넣습니다: $Put
-  2. Codex에서 이 폴더를 엽니다 (ChatGPT 데스크톱 앱 Codex 또는 VS Code 확장). 학교 ChatGPT Edu 계정으로 로그인.
-  3. Codex에 입력합니다:
-       `$wiki-setup     <- 처음 한 번 맞춤 설정
-       `$wiki-ingest    <- 넣은 자료 소화
-       $Next
-     그다음엔 그냥 질문하면 됩니다.
-     (Codex가 "스킬을 찾을 수 없다"고 하면 작업 폴더가 이 위키 폴더인지 확인하고 Codex를 다시 시작하세요.)
-  4. Obsidian 사용법: $Dest\Obsidian 사용법.md
+다음 단계
+$Obs
+  2. Codex에서 같은 폴더 열기
+     ChatGPT 데스크톱 앱(Codex)에서 'Add new project'(새 프로젝트, Ctrl+O) → 같은 폴더 선택
+     학교 ChatGPT Edu 계정으로 로그인되어 있어야 합니다.
+  3. Codex 입력창에 차례로 입력
+     `$wiki-setup     처음 한 번. 묻는 말에 답합니다. $SetupSay
+     `$wiki-ingest    $Ingest
+  4. Obsidian에서 결과 보기: 왼쪽 wiki 폴더 → index.md, Ctrl+G 로 그래프 뷰
+  5. 공부·연구하기: $Use
+     $AskEx
+  자료 추가: $Put
+
+  더 자세한 안내: $Site
+  (위키 폴더 안 'Obsidian 사용법.md'에도 같은 내용이 있습니다)
 
 "@
 if (-not $env:LLM_WIKI_NO_OPEN) {
-  if ($Obsidian -eq "yes" -and $ObsExe -and $Full) {
+  if ($Obsidian -eq "yes" -and $ObsExe -and $VaultOk) {
     Start-Process ("obsidian://open?path=" + [uri]::EscapeDataString((Join-Path $Full "wiki\index.md")))
   } else { Start-Process explorer.exe $Dest }
 }

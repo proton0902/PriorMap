@@ -13,16 +13,32 @@ Obsidian은 이 위키 폴더를 **읽기 좋게 보여 주는 무료 노트 앱
 | Windows | [obsidian.md/download](https://obsidian.md/download)에서 설치 파일 실행. 또는 PowerShell에서 `winget install -e --id Obsidian.Obsidian` |
 | Linux | [obsidian.md/download](https://obsidian.md/download)의 AppImage 또는 Flatpak |
 
-설치 스크립트로 위키를 만들 때 Obsidian 질문에 "예"라고 답했다면 설치와 보관소 등록까지 자동으로 끝나 있습니다.
+설치 스크립트로 위키를 만들 때 Obsidian 질문에 "예"라고 답했다면 설치와 보관함 등록까지 자동으로 끝나 있습니다.
 
-## 2. 위키를 보관소(vault)로 열기
+## 2. 위키를 보관함(vault)으로 열기
 
-1. Obsidian을 엽니다.
-2. 첫 화면에서 **"폴더를 보관소로 열기"**(Open folder as vault)를 누릅니다.
-3. 위키 폴더(기본 `LLM-Wiki` 또는 `Study-Wiki`)를 고릅니다.
-4. 왼쪽에 `wiki`, `raw` 폴더가 보이면 성공입니다. **`wiki/index.md`부터 여세요.**
+Obsidian은 폴더 하나를 **보관함**(영어 화면: vault)이라고 부릅니다. 이 위키 폴더를 보관함으로 한 번 열어 두면, 다음부터는 Obsidian을 켤 때 바로 열립니다.
 
-> 이 템플릿은 커뮤니티 플러그인을 쓰지 않습니다. "플러그인을 신뢰하시겠습니까?" 같은 창이 뜨면 기본(제한 모드)으로 두어도 됩니다.
+설치 스크립트에서 Obsidian 질문에 "예"라고 답했고 그때 Obsidian이 꺼져 있었다면, 이미 등록되어 있습니다. 왼쪽 아래 보관함 이름을 눌러 목록에서 위키 폴더 이름(`LLM-Wiki` 또는 `Study-Wiki`)을 고르면 됩니다.
+
+직접 여는 방법 (괄호 안은 영어 화면의 이름):
+
+1. **Obsidian을 켭니다.**
+   - 처음 켜서 시작 화면이 보이면 3번으로 갑니다.
+   - 다른 보관함이 이미 열려 있으면 2번으로 갑니다.
+2. **왼쪽 아래의 보관함 이름**(지금 열린 보관함 이름과 작은 화살표)을 누르고 **"보관함 관리하기..."**(Manage vaults...)를 고릅니다.
+   - 왼쪽 사이드바가 접혀 있어 안 보이면 Ctrl+P(Mac은 Cmd+P)를 누르고 "보관함 관리"를 입력해도 됩니다.
+3. 보관함 창에서 **"보관함 폴더 열기"**(Open folder as vault) 줄의 **[열기]**(Open) 버튼을 누릅니다.
+   - "새 보관함 생성"(Create new vault)이 아닙니다. 새로 만들면 빈 폴더가 생깁니다.
+4. 폴더 선택 창에서 **위키 폴더 자체**를 고릅니다. 설치가 끝날 때 화면에 나온 경로입니다. 기본 위치:
+   - Windows: `C:\Users\<사용자 이름>\Study-Wiki` (연구자용은 `LLM-Wiki`)
+   - macOS: `/Users/<사용자 이름>/Study-Wiki`
+   - 경로를 아는 경우 빠르게 가는 법: Windows는 창 위쪽 주소창을 클릭하고 경로를 붙여넣은 뒤 Enter, macOS는 Cmd+Shift+G 후 경로를 붙여넣고 Enter, Linux는 Ctrl+L 후 경로 입력.
+   - 폴더 **안으로 들어간 상태**에서 **[폴더 선택]**(Mac은 [열기])을 누릅니다. 안에 있는 `wiki`나 `raw` 폴더를 고르면 안 됩니다.
+5. **"이 보관함의 작성자를 신뢰하시나요?"**(Do you trust the author of this vault?) 창이 뜨면 어느 버튼을 눌러도 됩니다. 이 템플릿은 커뮤니티 플러그인을 쓰지 않습니다. 잘 모르겠으면 **"보관함을 제한 모드로 탐색하기"**(Browse vault in Restricted Mode)를 누르세요.
+6. 왼쪽 파일 목록에 `wiki`, `raw` 폴더와 `AGENTS.md`가 보이면 성공입니다. **`wiki/index.md`부터 여세요.**
+
+> Obsidian 화면 언어는 설정(왼쪽 아래 톱니바퀴) → 일반(General) → 언어(Language)에서 한국어로 바꿀 수 있습니다.
 
 ## 3. 꼭 알아야 할 기능 6가지
 
