@@ -166,9 +166,13 @@ mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
   .searchbox{width:auto;flex:1}
   .panel{top:auto;height:55%;left:8px;right:8px;bottom:8px;width:auto}
 }
+/* embed mode: PriorMap shows only the graph */
+body.embed header.top,body.embed .ov-title,body.embed #landing{display:none!important}
+body.embed .home{height:100vh;height:100dvh}
 </style>
 </head>
 <body>
+<script>var EMBED=/[?&]embed=1\b/.test(location.search); if (EMBED) document.body.classList.add("embed");</script>
 <header class="top">
   <div class="bar">
     <a class="brand" href="./">LLM Wiki <span>뷰어</span></a>
@@ -611,7 +615,7 @@ function mountGraph(){
     .onNodeHover(function(n){ hoverId = n ? n.id : null; el.style.cursor = n ? "pointer" : ""; })
     .onNodeClick(function(n){
       var t = Date.now();
-      if (lastClick.id===n.id && t-lastClick.t < 400){ location.hash = "#/"+encodeURI(n.id); return; }
+      if (lastClick.id===n.id && t-lastClick.t < 400){ if (EMBED){ embedOpen(n.id); return; } location.hash = "#/"+encodeURI(n.id); return; }
       lastClick = { id:n.id, t:t }; select(n.id);
     })
     .onBackgroundClick(function(){ select(null); })
@@ -632,9 +636,11 @@ function select(id){
     '<div class="ph"><div class="kind">'+dotHTML(n.folder)+esc(FOLDER_LABEL[n.folder]||n.folder||"맨 위")+'</div><h2>'+esc(f.title)+'</h2>'+badgesHTML(f, true)+'</div>'+
     '<div class="pb">'+(summaryOf(f) ? '<p class="sum">'+summaryOf(f)+'</p>' : '')+
     '<h3>연결된 페이지 '+nb.length+'</h3>'+nb.map(function(m){ return '<button class="nb" type="button" data-id="'+esc(m.id)+'">'+dotHTML(m.folder)+'<span class="t">'+esc(m.title)+'</span></button>'; }).join("")+'</div>'+
-    '<div class="pf"><a class="btn primary" href="#/'+encodeURI(id)+'">페이지 열기</a></div>';
+    (EMBED ? (/^papers\//.test(id) ? '<div class="pf"><button class="btn primary" type="button" id="embedEv">수치와 원문 근거 보기</button></div>' : '')
+           : '<div class="pf"><a class="btn primary" href="#/'+encodeURI(id)+'">페이지 열기</a></div>');
   p.hidden = false;
   p.querySelector(".x").onclick = function(){ select(null); };
+  if ($("embedEv")) $("embedEv").onclick = function(){ embedOpen(id); };
   p.querySelectorAll(".nb").forEach(function(b){
     b.onclick = function(){ var m = G.byId[b.dataset.id]; select(m.id); if (FG && m.x!=null){ FG.centerAt(m.x, m.y, 600); } };
     b.onmouseenter = function(){ hoverId = b.dataset.id; }; b.onmouseleave = function(){ hoverId = null; };
@@ -771,14 +777,21 @@ function showApp(){
   $("demoFlag").hidden = !W.demo;
   $("demoFlag").textContent = W.demo==="hbc" ? "예시 · HBC 논문 50편" : W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
   $("vaultName").textContent = W.name;
+  if (EMBED) $("ovHelp").textContent = "점을 누르면 요약 · 논문 점을 두 번 누르면 수치와 원문 근거 · 휠로 확대";
   document.title = W.name + " · LLM Wiki 뷰어";
   hidden = {}; yearMode = false;
   buildGraph(); renderLegend(); renderOverlay();
   $("home").hidden = false; mountGraph();
   route();
 }
+function embedOpen(id){
+  // inside PriorMap: a paper opens its evidence pane there; other pages just show the preview panel
+  if (/^papers\//.test(id)){ try { parent.postMessage({priormap:"evidence", id:id.replace(/^papers\//,"")}, location.origin); } catch(e){} }
+  else select(id);
+}
 function route(){
   closeResults();
+  if (EMBED && location.hash.replace(/^#\/?/,"")){ history.replaceState(null,"",location.pathname+location.search); }
   if ($("landing").hidden===false) return;
   var h = decodeURI(location.hash.replace(/^#\/?/,""));
   var onHome = !h;
