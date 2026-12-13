@@ -75,7 +75,7 @@ Codex에서 `PriorMap-Wiki` 폴더를 프로젝트로 열고 차례로 입력합
 | 2 | `$wiki-ingest` | `raw/papers/`의 논문 PDF를 읽어 위키 페이지로 만들고 연결 |
 | 3 | `$wiki-map` | 쪽 번호가 달린 숫자 표(`wiki/metrics/fom.csv`) 만들기 |
 | 4 | `$wiki-lint` | 빠진 근거, 모순, 중복 점검 |
-| 5 | (사이트) | [PriorMap](https://proton0902.github.io/PriorMap/) 7번 탭 「내 위키로 쓰기」에서 위키 폴더 연결 → 내 논문으로 지도·비교표·원문 근거 |
+| 5 | (사이트) | [PriorMap](https://proton0902.github.io/PriorMap/) 7번 탭 「7. 내 논문으로 만들기」에서 위키 폴더 연결 → 내 논문으로 지도·비교표·원문 근거 |
 
 그 밖의 명령: `$wiki-fom`(내 칩에 맞는 FoM 제안, 선례 쪽 번호와 함께), `$wiki-compare`(비교표 LaTeX·CSV), `$wiki-novelty`(아이디어 중복 확인), `$wiki-query`, `$wiki-eval`, `$wiki-examples`.
 
