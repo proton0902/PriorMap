@@ -19,11 +19,11 @@ tags: [paper, power]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 변환당 에너지 | 0.5 nJ/conversion | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-ojsscs2025:1) |
-| 측정 범위 | −10 °C ~ 110 °C | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-ojsscs2025:1) |
-| 대기 모드 전력 절감 | 97.3 % | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-ojsscs2025:1) |
-| 정류기 누설 억제 | 1000× | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-ojsscs2025:1) |
-| 공정 | 0.18 µm CMOS | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-ojsscs2025:1) |
+| 변환당 에너지 | 0.5 nJ/conversion | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-ojsscs2025:1) |
+| 측정 범위 | −10 °C ~ 110 °C | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-ojsscs2025:1) |
+| 대기 모드 전력 절감 | 97.3 % | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-ojsscs2025:1) |
+| 정류기 누설 억제 | 1000× | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-ojsscs2025:1) |
+| 공정 | 0.18 µm CMOS | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-ojsscs2025:1) |
 
 ## 관련 페이지
 - [[concepts/rectifier]]

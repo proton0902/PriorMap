@@ -19,8 +19,8 @@ tags: [paper, channel]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| EQS 대비 채널 이득 | 약 20 dB 높음 | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ncomeng2025:1) |
-| 측정 경로 손실 | ~40–50 dB | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ncomeng2025:1) |
+| EQS 대비 채널 이득 | 약 20 dB 높음 | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ncomeng2025:1) |
+| 측정 경로 손실 | ~40–50 dB | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ncomeng2025:1) |
 
 ## 관련 페이지
 - [[concepts/body-resonance]]

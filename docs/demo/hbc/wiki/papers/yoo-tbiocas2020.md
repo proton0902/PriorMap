@@ -19,9 +19,9 @@ tags: [paper, power]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| BCP 회수 전력 | 최대 100 µW | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-tbiocas2020:1) |
-| 주변 전자파 수확 | 2.5 µW | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-tbiocas2020:1) |
-| 공정 | 40 nm 1P8M CMOS | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-tbiocas2020:1) |
+| BCP 회수 전력 | 최대 100 µW | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-tbiocas2020:1) |
+| 주변 전자파 수확 | 2.5 µW | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-tbiocas2020:1) |
+| 공정 | 40 nm 1P8M CMOS | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-tbiocas2020:1) |
 
 ## 관련 페이지
 - [[concepts/rectifier]]

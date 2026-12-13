@@ -16,11 +16,11 @@ relation: prior-art
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 공정 | 65 nm | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026:1) |
-| 데이터 전송률 | 50 Mb/s | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026:1) |
-| 에너지/비트 · RX | 4.5 pJ/b | [p.1 (클록 생성 포함)](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026:1) |
-| 반송파/대역 | Body-Resonance 대역 | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026:1) |
-| 면적 | 0.04 mm² | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026:1) |
+| 공정 | 65 nm | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026:1) |
+| 데이터 전송률 | 50 Mb/s | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026:1) |
+| 에너지/비트 · RX | 4.5 pJ/b | [p.1 (클록 생성 포함)](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026:1) |
+| 반송파/대역 | Body-Resonance 대역 | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026:1) |
+| 면적 | 0.04 mm² | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026:1) |
 
 `계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
 

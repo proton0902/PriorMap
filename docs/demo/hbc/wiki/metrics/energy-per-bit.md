@@ -16,4 +16,4 @@ tags: [metric, fom]
 - 대각선은 같은 전력선이다 (전력 = pJ/b × 전송률). 1 µW부터 10 mW까지.
 - 왼쪽 아래(높은 전송률, 낮은 pJ/b)로 갈수록 좋다. 가장 바깥 점들을 이은 선이 지금까지의 한계(Pareto 경계).
 
-[PriorMap에서 보기](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc)
+[PriorMap에서 보기](https://proton0902.github.io/PriorMap/)

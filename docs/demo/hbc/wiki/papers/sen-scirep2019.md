@@ -19,8 +19,8 @@ tags: [paper, channel]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 몸만 있을 때 누설 감지 거리 | ~0.01 m | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2019:1) |
-| 몸 위 일반 무선 감지 거리 | > 5 m | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2019:1) |
+| 몸만 있을 때 누설 감지 거리 | ~0.01 m | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-scirep2019:1) |
+| 몸 위 일반 무선 감지 거리 | > 5 m | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-scirep2019:1) |
 
 ## 관련 페이지
 - [[concepts/hbc-physical-security]]
