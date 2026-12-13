@@ -805,6 +805,7 @@ function openEvidence(id, page, key){
   if (location.hash !== "#ev="+id+":"+(page||"")) history.replaceState(null,"","#ev="+id+":"+(page||""));
   var url = pdfURLof(r), oa = !!url;
   if (!oa && !key && SNIP[id]){ for (var fi=0; fi<FIELDS.length; fi++){ var sk=SNIP[id][FIELDS[fi][0]]; if (r[FIELDS[fi][0]] && sk && sk.img){ key = FIELDS[fi][0]; break; } } }
+  if (!oa && !key && SNIP[id] && r.facts){ for (var fj=0; fj<r.facts.length; fj++){ var sf=SNIP[id][r.facts[fj].k]; if (sf && sf.img){ key = r.facts[fj].k; if (!page) page = r.facts[fj].page; break; } } }
   $("evHead").innerHTML = '<div class="c">'+esc(citeOf(r))+'</div><div class="t">'+esc(r.title||r.short)+'</div><div class="m">'+esc(GROUP_NAME[r.group]||r.group||"")+' 계열 · '+esc(r.venue)+' '+esc(r.year)
     +(r.doi?' · <a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">doi:'+esc(r.doi)+'</a>':'')+'</div>'
     +(oa ? '<div class="evBanner oa"><b>공개 논문 · '+esc(r.access||"")+'</b>아래 숫자를 누르면 원문에서 그 숫자가 적힌 곳에 형광펜이 칠해집니다.</div>'
