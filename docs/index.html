@@ -328,7 +328,7 @@ table.fom td .cite{font-weight:700}
           <div><b class="k">방법</b>PriorMap은 <b>LLM Wiki</b>로 구동됩니다(OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 방식). 학교 <b>ChatGPT Edu</b>의 AI 에이전트 <b>Codex</b>가 논문 PDF를 읽어 서로 연결된 위키로 정리하고, 숫자마다 <b>원문 쪽 번호</b>를 붙입니다. 이 사이트는 그 위키를 지도와 표로 그립니다.</div>
           <div><b class="k">검증</b>화면의 어떤 숫자든 누르면, 오른쪽 <b>근거 화면</b>에 그 숫자가 적힌 원문 쪽이 형광펜과 함께 열립니다. AI가 정리한 숫자를 사람이 바로 확인할 수 있습니다.</div>
         </div>
-        <p class="foot">예시 데이터: <b>인체 통신</b>(사람 몸을 전선처럼 써서 웨어러블 기기끼리 데이터를 주고받는 기술) 칩 논문 50편. <button class="helpLink" type="button" data-help="terms">처음 보는 용어 풀이</button></p>
+        <p class="foot">예시 데이터: <b>인체 통신</b>(사람 몸을 전선처럼 써서 웨어러블 기기끼리 데이터를 주고받는 기술) 칩 논문 52편. <button class="helpLink" type="button" data-help="terms">처음 보는 용어 풀이</button></p>
       </details>
       <div class="hero">
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
@@ -359,7 +359,7 @@ table.fom td .cite{font-weight:700}
       </div>
       <div class="boxKey small"><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1" stroke="var(--gap)" stroke-width="1.5" stroke-dasharray="4 3"/></svg><b>점선 상자</b> = 내가 위에 적은 목표 영역 (Research Gap인지 판정하는 곳)</span><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1"/></svg><b>옅은 음영</b> = Pareto frontier(실선 계단) 너머, 이 논문들 중 아직 어떤 칩도 도달하지 못한 영역</span></div>
       <div class="legend" id="legend"></div>
-      <div class="controls" style="margin:4px 0 6px"><label class="small"><input type="checkbox" id="showCited" checked> 폴더에 없지만 폴더 논문의 비교표에 인용된 논문도 보기 (회색 ◇)</label><span class="small" style="margin-left:12px">점 옆 <b class="supk">*</b> 계산값 (논문의 두 숫자를 나눔) · <b class="supk">†</b> 추정·상한값 · <b class="supk">?</b> 원문 확인 필요. 모두 Pareto frontier 계산에 포함합니다</span></div>
+      <div class="controls" style="margin:4px 0 6px"><label class="small" id="citedCtl"><input type="checkbox" id="showCited" checked> 폴더에 없지만 폴더 논문의 비교표에 인용된 논문도 보기 (회색 ◇)</label><span class="small" style="margin-left:12px">점 옆 <b class="supk">*</b> 계산값 (논문의 두 숫자를 나눔) · <b class="supk">†</b> 추정·상한값 · <b class="supk">?</b> 원문 확인 필요. 모두 Pareto frontier 계산에 포함합니다</span></div>
       <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto 지도"></svg><div id="tip" hidden></div></div>
       <div class="gapLine" id="gapLine"><div id="gapSum"></div><div id="gapBox"></div><div id="scopeBox" class="small"></div></div>
     </div>
@@ -367,7 +367,7 @@ table.fom td .cite{font-weight:700}
     <!-- CIRCUIT FINDER -->
     <div data-panel="circ" hidden>
       <h1>회로 기법 찾기: 이 기법을 쓴 논문과 그 그림</h1>
-      <div class="cfHero"><b class="q">"이 50편 중 정류기(Rectifier)를 쓴 논문은? 그 회로도는 몇 쪽 몇 번 그림에?"</b>보통은 PDF 수십 개를 하나씩 열어 그림을 넘겨 봐야 답할 수 있는 질문입니다. 위키는 논문을 읽을 때 그림 캡션과 쪽 번호를 함께 정리해 두기 때문에, 회로 블록을 고르면 바로 목록이 나옵니다. 아래 목록은 위키가 뽑은 캡션을 원문 쪽과 다시 대조한 것입니다.</div>
+      <div class="cfHero"><b class="q">"이 52편 중 정류기(Rectifier)를 쓴 논문은? 그 회로도는 몇 쪽 몇 번 그림에?"</b>보통은 PDF 수십 개를 하나씩 열어 그림을 넘겨 봐야 답할 수 있는 질문입니다. 위키는 논문을 읽을 때 그림 캡션과 쪽 번호를 함께 정리해 두기 때문에, 회로 블록을 고르면 바로 목록이 나옵니다. 아래 목록은 위키가 뽑은 캡션을 원문 쪽과 다시 대조한 것입니다.</div>
       <div class="cfBar" id="cfBar"></div>
       <p class="small" id="cfLead"></p>
       <div class="cfList" id="cfList"></div>
@@ -401,7 +401,7 @@ table.fom td .cite{font-weight:700}
     <div data-panel="graph" hidden>
       <h1>Knowledge Graph: 논문, 개념, 연구 그룹이 이어진 지도</h1>
       <p class="lead">비교표와 지도의 근거가 되는 위키 자체입니다. 점을 누르면 요약과 연결된 페이지가 보이고, 논문 점을 두 번 누르면 그 논문의 수치와 원문 근거가 열립니다.</p>
-      <div class="kgWhy"><b>이 그래프가 PriorMap의 심장, LLM Wiki입니다.</b> AI가 논문 50편을 한 번 읽고 만든 89개 페이지가 515개의 링크로 서로 이어져 있습니다.
+      <div class="kgWhy"><b>이 그래프가 PriorMap의 심장, LLM Wiki입니다.</b> AI가 논문 52편을 한 번 읽고 만든 89개 페이지(논문 52 · 개념 28 · 연구 그룹 8 · 지표 1)가 253개의 연결로 서로 이어져 있습니다.
         <ul><li><b>한 번 읽은 지식이 쌓입니다.</b> 일반 AI 채팅은 대화가 끝나면 읽은 내용을 잊습니다. LLM Wiki는 논문마다 페이지를 남겨 두고, 다음 질문 때 처음부터 다시 읽지 않습니다.</li>
         <li><b>새 논문을 넣으면 위키 전체가 함께 자랍니다.</b> 논문 하나를 추가하면 그 논문 페이지만 생기는 것이 아니라, 관련 개념·연구 그룹 페이지와 비교표가 함께 고쳐집니다.</li>
         <li><b>연결이 곧 지식입니다.</b> "채널 이득 보상"을 누르면 네 그룹이 각자 다른 방식으로 푼 논문들이 한눈에 보입니다. 사람이 몇 주 걸려 머릿속에 그리던 지도를 바로 펼쳐 볼 수 있습니다.</li>
@@ -653,6 +653,7 @@ function drawMap(){
   // target box
   var gR = (num($("gapR").value)||30)*1e6, gE = num($("gapE").value)||10;
   var inside = pts.filter(function(p){ return p.rate>=gR && p.e<=gE; });
+  $("citedCtl").hidden = !S.cited.length;
   var cin = cpts.filter(function(p){ return p.rate>=gR && p.e<=gE; });
   var bx=sx(Math.max(gR,X0)), by=sy(Math.min(gE,Y1));
   h.push('<rect clip-path="url(#plot)" x="'+bx+'" y="'+by+'" width="'+Math.max(0,sx(X1)-bx)+'" height="'+Math.max(0,sy(Y0)-by)+'" fill="'+gapc+'" fill-opacity="'+(inside.length?0.05:0.12)+'" stroke="'+gapc+'" stroke-width="1.5" stroke-dasharray="6 4"/>');
@@ -1070,7 +1071,7 @@ function drawCircList(){
   });
   var b0 = S.circ.filter(function(b){ return b.key===CF.key; })[0];
   var nOA = items.filter(function(x){ return pdfURLof(x.r); }).length;
-  $("cfLead").innerHTML = q ? '"'+esc(CF.q)+'" 검색: 그림 '+items.length+'개' : '<b>'+esc(b0.label)+' ('+esc(b0.ko)+')</b>: '+esc(b0.desc)+'. 50편 중 <b>'+items.length+'편</b>에서 이 회로가 그림으로 나옵니다 (공개 PDF '+nOA+'편).';
+  $("cfLead").innerHTML = q ? '"'+esc(CF.q)+'" 검색: 그림 '+items.length+'개' : '<b>'+esc(b0.label)+' ('+esc(b0.ko)+')</b>: '+esc(b0.desc)+'. 52편 중 <b>'+items.length+'편</b>에서 이 회로가 그림으로 나옵니다 (공개 PDF '+nOA+'편).';
   items.sort(function(a,c){ return (pdfURLof(c.r)?1:0)-(pdfURLof(a.r)?1:0) || (+c.r.year)-(+a.r.year); });
   $("cfList").innerHTML = items.length ? items.map(function(x, i){
     var oa = pdfURLof(x.r), it = x.it;
@@ -1121,7 +1122,7 @@ var HELP = {
   terms: '<h3>처음 보는 용어 풀이</h3><ul><li><b>ISSCC · JSSC · CICC · OJ-SSCS</b>: 반도체 회로 분야의 대표 국제 학회와 학술지. 새 칩은 주로 여기서 발표됩니다.</li><li><b>Comparison Table (비교표)</b>: 새 칩 논문 끝에 기존 칩들과 성능을 나란히 놓은 표. 심사자가 가장 먼저 보는 부분입니다.</li><li><b>pJ/b (피코줄/비트)</b>: 데이터 1비트를 보내는 데 드는 에너지. 작을수록 배터리가 오래 갑니다.</li><li><b>전송률 (Mb/s)</b>: 1초에 보내는 데이터 양. 클수록 빠릅니다.</li><li><b>TX · RX · TRX</b>: 송신기(보내는 회로), 수신기(받는 회로), 송수신기 전체.</li><li><b>Pareto frontier</b>: "더 빠르면서 에너지도 덜 드는 칩이 없는" 최고 성능 칩들을 이은 선.</li><li><b>Research Gap</b>: 아직 어떤 논문도 달성하지 못한 성능 영역. 새 연구 주제 후보입니다.</li><li><b>FoM (Figure of Merit)</b>: 여러 성능을 하나로 묶은 점수.</li><li><b>Open Access</b>: 누구나 무료로 읽을 수 있게 공개된 논문. 이 사이트는 이런 논문만 원문을 보여 줍니다.</li><li><b>Codex</b>: 학교 ChatGPT Edu 계정으로 쓰는 OpenAI의 AI 에이전트. 내 컴퓨터 폴더의 파일을 읽고 정리합니다.</li><li><b>LLM Wiki</b>: OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 방식. AI가 자료를 한 번 읽어 서로 연결된 문서 모음(위키)으로 쌓아 둡니다.</li></ul>',
   colors: '<h3>비교표 글씨 색 읽는 법</h3><ul><li><span style="color:var(--info)"><b>파란 글씨</b></span>: 논문에 적힌 두 값을 나눠 계산한 값 (예: 전력 ÷ 전송률)</li><li><span style="color:var(--warn)"><b>주황 글씨</b></span>: 숫자가 그림에만 있어 사람이 원문 그림에서 확인해야 하는 칸</li><li><span class="src est" style="display:inline"><b>보라 글씨</b></span>: 칩 측정이 아닌 추정값·상한값</li><li><b>노란 칸 · PDF</b>: 공개 논문(Open Access). 원문 PDF 전체가 열리고 숫자에 형광펜이 칠해집니다. 다른 칸은 숫자가 적힌 원문 부분만 잘라 보여 줍니다</li></ul>',
   pdfaccess: '<h3>전체 원문과 발췌의 차이</h3><ul><li><b>전체 원문 (노란 테두리·노란 칸)</b>: 누구나 읽을 수 있는 공개 논문(Open Access)입니다. 원문 PDF 전체가 열리고, 숫자가 적힌 글자에 형광펜이 칠해집니다. 앞뒤 쪽도 넘겨 볼 수 있습니다.</li><li><b>발췌 (나머지)</b>: 구독 논문입니다. 저작권 때문에 PDF 전체는 올리지 않고, 숫자가 적힌 줄이나 그림·표 부분만 잘라 출처와 함께 보여 줍니다.</li></ul><p><b>내 논문으로 쓸 때는 모든 논문을 전체 원문으로 봅니다.</b> 「7. 내 논문으로 만들기」에서 내 컴퓨터의 논문 폴더를 연결하면, 구독 논문도 내 PDF가 바로 열리고 형광펜이 칠해집니다. PDF는 내 컴퓨터 밖으로 나가지 않습니다.</p>',
-  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기". 아무도 가지 않은 곳이므로, 새 연구 목표를 정할 때 출발점이 됩니다.</p><p>지도 위 「2 Research Gap 영역」에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 폴더의 논문과 그 논문들이 인용한 논문 어디에도 상자 안 설계가 없습니다. 아직 아무도 보고하지 않았으므로 <b>새로 연구해 볼 수 있는 주제 후보</b>입니다. 그 목표에 닿는 회로 기법을 찾으면 다음 논문의 기여가 될 수 있습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
+  gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기". 아무도 가지 않은 곳이므로, 새 연구 목표를 정할 때 출발점이 됩니다.</p><p>지도 위 「2 Research Gap 영역」에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 폴더의 논문과 그 논문들이 인용한 논문 어디에도 상자 안 설계가 없습니다. 아직 아무도 보고하지 않았으므로 <b>새로 연구해 볼 수 있는 주제 후보</b>입니다. 그 목표에 닿는 회로 기법을 찾으면 다음 논문의 기여가 될 수 있습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
   iso: '<h3>대각 점선: 등전력선 (Iso-power line)</h3><p>전력 = 비트당 에너지 × 전송률 이므로, 같은 대각선 위의 설계들은 <b>소비 전력이 같습니다</b>. 선마다 1 µW, 1 mW처럼 전력이 적혀 있습니다.</p><p>같은 선 위에서 오른쪽 아래로 갈수록, 같은 전력으로 더 빠르게 보내는 설계입니다.</p>',
   marks: '<h3>점 모양 읽는 법</h3><p>● 색칠한 점: 칩으로 측정한 값. 색은 연구 그룹입니다.</p><p><b>점 옆 윗첨자</b>: <b>*</b> 계산값 (예: 전력 ÷ 전송률), <b>†</b> 추정값·상한값 (예: AWG 신호로 추정, "&lt;1 mW"에서 나눈 값), <b>?</b> 원문 확인 필요. 모두 Pareto 실선 계산에 포함합니다.</p><p>◇ 회색: 이 폴더에는 없지만 <b>폴더 논문의 비교표에 인용된 논문</b>입니다. 누르면 그 값을 읽은 비교표 쪽이 열립니다.</p><p>노란 테두리: 원문 PDF 전체를 열 수 있는 공개 논문입니다. 테두리가 없는 점도 누르면 숫자가 적힌 원문 부분이 보입니다.</p>'
 };

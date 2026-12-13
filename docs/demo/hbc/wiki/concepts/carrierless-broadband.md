@@ -16,3 +16,5 @@ tags: [concept]
 - [[papers/hjyoo-isscc2018]] : 4-Camera VGA-Resolution Capsule Endoscope with 80Mb/s Body-Channel Communication Transceiver and Sub-cm Range Capsule Localization (ISSCC 2018)
 - [[papers/je-tmtt2014a]] : High Bandwidth Efficiency and Low Power Consumption Walsh Code Implementation Methods for Body Channel Communication (IEEE TMTT 2014)
 - [[papers/je-tmtt2014b]] : A Reference-Less Injection-Locked Clock-Recovery Scheme for Multilevel-Signaling-Based Wideband BCC Receivers (IEEE TMTT 2014)
+- [[papers/bkim-vlsi2017]] : DFE BCC TRX 150 Mb/s (VLSI 2017)
+- [[papers/je-vlsi2019]] : GC-BCC TRX for bionic arms (VLSI 2019)

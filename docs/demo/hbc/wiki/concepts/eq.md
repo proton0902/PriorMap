@@ -10,6 +10,7 @@ tags: [concept, circuit]
 - [[papers/bkim-esscirc2022]] : Adaptive DFE HBC TRX (ESSCIRC 2022) · 회로도 Fig. 2 (p.2)
 - [[papers/jzhao-jssc2025]] : Quasi-static PAM-4 TRX (JSSC 2025) · 회로도 Fig. 10 (p.6)
 - [[papers/je-isscc2014]] : Wideband Walsh BCC (ISSCC 2014) · 회로도 Fig. 30.7.3 (p.2)
+- [[papers/bkim-vlsi2017]] : DFE BCC TRX 150 Mb/s (VLSI 2017) · 회로도 Fig. 3(b) (p.2) · 인체 통신에 DFE를 처음 적용
 
 ## 관련 개념
 - [[concepts/multilevel-mod]]

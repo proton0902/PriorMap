@@ -762,5 +762,111 @@
 "how": "text",
 "term": "16-QAM-bas"
 }
+},
+"bkim-vlsi2017": {
+"process_nm": {
+"img": "bkim-vlsi2017__process_nm.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "65 nm"
+},
+"rate_bps": {
+"img": "bkim-vlsi2017__e_trx.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "150 Mb/s"
+},
+"e_trx": {
+"img": "bkim-vlsi2017__e_trx.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "16.6 pJ/b"
+},
+"e_tx": {
+"img": "bkim-vlsi2017__power.png",
+"loc": "p.1 · 오른쪽 단 Results and Discussion",
+"how": "text",
+"term": "0.49 mW"
+},
+"e_rx": {
+"img": "bkim-vlsi2017__power.png",
+"loc": "p.1 · 오른쪽 단 Results and Discussion",
+"how": "text",
+"term": "2.0 mW"
+},
+"power_uW": {
+"img": "bkim-vlsi2017__power.png",
+"loc": "p.1 · 오른쪽 단 Results and Discussion",
+"how": "text",
+"term": "0.49 mW"
+},
+"modulation": {
+"img": "bkim-vlsi2017__table.png",
+"loc": "p.2 · Table I",
+"how": "fig",
+"term": "Table I"
+},
+"area_mm2": {
+"img": "bkim-vlsi2017__table.png",
+"loc": "p.2 · Table I",
+"how": "fig",
+"term": "Table I"
+}
+},
+"je-vlsi2019": {
+"process_nm": {
+"img": "je-vlsi2019__energy.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "0.18µm"
+},
+"rate_bps": {
+"img": "je-vlsi2019__table.png",
+"loc": "p.2 · Fig.8",
+"how": "fig",
+"term": "Fig.8"
+},
+"e_tx": {
+"img": "je-vlsi2019__energy.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "4.75pJ/b"
+},
+"e_rx": {
+"img": "je-vlsi2019__energy.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "26.8pJ/b"
+},
+"e_trx": {
+"img": "je-vlsi2019__energy.png",
+"loc": "p.1 · 왼쪽 단 초록",
+"how": "text",
+"term": "4.75pJ/b"
+},
+"power_uW": {
+"img": "je-vlsi2019__fig9.png",
+"loc": "p.2 · Fig.9",
+"how": "fig",
+"term": "Fig.9"
+},
+"area_mm2": {
+"img": "je-vlsi2019__fig9.png",
+"loc": "p.2 · Fig.9",
+"how": "fig",
+"term": "Fig.9"
+},
+"modulation": {
+"img": "je-vlsi2019__table.png",
+"loc": "p.2 · Fig.8",
+"how": "fig",
+"term": "Fig.8"
+},
+"carrier": {
+"img": "je-vlsi2019__table.png",
+"loc": "p.2 · Fig.8",
+"how": "fig",
+"term": "Fig.8"
+}
 }
 }

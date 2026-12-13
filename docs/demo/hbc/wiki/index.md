@@ -3,9 +3,9 @@ type: index
 ---
 # HBC 선행연구 위키 (PriorMap 예시)
 
-> 인체 통신(HBC/BCC) 회로 논문 50편. 모든 수치에 쪽 번호가 붙어 있고, 공개 라이선스 논문은 클릭하면 원문의 그 쪽이 열린다.
+> 인체 통신(HBC/BCC) 회로 논문 52편. 모든 수치에 쪽 번호가 붙어 있고, 공개 라이선스 논문은 클릭하면 원문의 그 쪽이 열린다.
 
-- [PriorMap 열기: 비교표 · Pareto 지도 · 근거 PDF](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc)
+- [PriorMap 열기: 비교표 · Pareto 지도 · 근거 PDF](https://proton0902.github.io/PriorMap/)
 - [[metrics/energy-per-bit]] — 지표 정의
 - [[log]] — 작업 일지
 
@@ -84,6 +84,8 @@ type: index
 - [[papers/sen-tbe2021]] — Advanced Biophysical Model to Capture Channel Variability for EQS Capacitive HBC (IEEE TBME 2021)
 - [[papers/bae-jssc2022]] — Neural implant BC power+data (JSSC 2022)
 - [[papers/bkim-esscirc2022]] — Adaptive DFE HBC TRX (ESSCIRC 2022)
+- [[papers/bkim-vlsi2017]] — DFE BCC TRX 150 Mb/s (VLSI 2017)
+- [[papers/je-vlsi2019]] — GC-BCC TRX for bionic arms (VLSI 2019)
 - [[papers/sen-isscc2022]] — Adiabatic CPPM TRX (ISSCC 2022)
 - [[papers/sen-jssc2022]] — EQS Res-HBC (JSSC 2022)
 - [[papers/yoo-vlsi2023]] — Wireless Body-Area Network Transceiver ICs with Concurrent Body-Coupled Powering and Communication using Single Electrode (VLSI Symposium 2023)
