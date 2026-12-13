@@ -125,6 +125,13 @@
     "fig": "7",
     "caption": "Experimental setup for BCC receiver IC including proposed CDR circuit …",
     "term": ""
+   },
+   {
+    "id": "je-vlsi2019",
+    "page": 2,
+    "fig": "4",
+    "caption": "Half-rate bang-bang CDR circuit for BRZ decoding at RX.",
+    "term": ""
    }
   ]
  },
@@ -153,6 +160,13 @@
     "page": 2,
     "fig": "30.7.3",
     "caption": "RX structure and schematics of the equalizer and CRC circuits.",
+    "term": ""
+   },
+   {
+    "id": "bkim-vlsi2017",
+    "page": 2,
+    "fig": "3",
+    "caption": "Overall architecture of the proposed BCC (a) TX and (b) RX",
     "term": ""
    }
   ]

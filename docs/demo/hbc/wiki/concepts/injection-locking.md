@@ -10,6 +10,7 @@ tags: [concept]
 - [[papers/hjyoo-jssc2016]] : Dual-band full-duplex (JSSC 2016) · 42.5 µW 초재생 송수신기
 - [[papers/hjyoo-jssc2019]] : Capsule endoscope BCC (JSSC 2019) · 주입 잠금 링 발진기로 펄스를 다듬는 송신기
 - [[papers/je-tmtt2014b]] : A Reference-Less Injection-Locked Clock-Recovery Scheme for Multilevel-Signaling-Based Wideband BCC Receivers (IEEE TMTT 2014) · 기준 클록 없는 주입 잠금 클록 복원
+- [[papers/je-vlsi2019]] : GC-BCC TRX for bionic arms (VLSI 2019) · 50 MHz → 100 MHz 부고조파 주입 잠금 링 발진기(SILRO)
 
 ## 관련 개념
 - [[concepts/cdr]]

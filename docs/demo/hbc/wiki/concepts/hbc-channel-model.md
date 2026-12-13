@@ -16,3 +16,4 @@ tags: [concept]
 - [[papers/sen-tbe2021]] : Advanced Biophysical Model to Capture Channel Variability for EQS Capacitive HBC (IEEE TBME 2021)
 - [[papers/sen-tbe2025b]] : Effect of nearby Metals on Electro-Quasistatic Human Body Communication (IEEE TBME 2025)
 - [[papers/sen-tcas2020]] : Toward Understanding the Return Path Capacitance in Capacitive Human Body Communication (IEEE TCAS-II 2020)
+- [[papers/je-vlsi2019]] : GC-BCC TRX for bionic arms (VLSI 2019) · 갈바닉 채널에 100 Ω 종단으로 대역 100 MHz 이상 (Fig.1)
