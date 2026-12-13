@@ -211,7 +211,7 @@ body.embed .home{height:100vh;height:100dvh}
   <div id="graph" role="img" aria-label="위키 페이지 연결 그래프"></div>
   <div class="ov ov-title" id="ovTitle"></div>
   <div class="ov ov-tools" id="ovTools">
-    <button class="btn small" id="yearBtn" type="button" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치">연도 흐름</button>
+    <button class="btn small" id="yearBtn" type="button" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치. 위쪽 개념은 그 개념을 처음 쓴 논문의 연도에 놓입니다">연도 흐름</button>
     <button class="btn small" id="fitBtn" type="button" title="원래 연결 지도로 돌아가 전체를 한 화면에 보기">전체 보기</button>
   </div>
   <div class="ov ov-legend" id="legend"></div>
@@ -535,7 +535,7 @@ function focusSet(){
 }
 /* year mode: a fixed timeline. One column per year that has papers (empty years are skipped),
    papers stacked inside their column, concepts on a row above, groups and other pages on a row below. */
-var YEAR_W = 190, ROW_H = 44;
+var YEAR_W = 230, ROW_H = 44;
 function yearCols(){ var ys = {}; G.nodes.forEach(function(n){ if (n.year) ys[n.year]=1; }); return Object.keys(ys).map(Number).sort(function(a,b){ return a-b; }); }
 function colX(i, nCols){ return (i - (nCols-1)/2) * YEAR_W; }
 function layoutYears(){
@@ -546,14 +546,25 @@ function layoutYears(){
     maxStack = Math.max(maxStack, list.length);
     list.forEach(function(n, j){ n.fx = colX(i, nC); n.fy = (j - (list.length-1)/2) * ROW_H; });
   });
-  var top = -(maxStack/2 + 1.6) * ROW_H, bottom = (maxStack/2 + 1.6) * ROW_H;
-  var up = G.nodes.filter(function(n){ return !n.year && n.folder==="concepts"; });
-  var down = G.nodes.filter(function(n){ return !n.year && n.folder!=="concepts"; });
-  [[up, top], [down, bottom]].forEach(function(pair){
-    var list = pair[0], span = Math.max(1, nC-1) * YEAR_W;
-    list.forEach(function(n, j){ n.fx = list.length>1 ? -span/2 + span * j/(list.length-1) : 0; n.fy = pair[1] + (j%2 ? ROW_H*0.7 : 0) * (pair[1]<0 ? -1 : 1); });
+  var top = -(maxStack/2 + 1.2) * ROW_H, bottom = (maxStack/2 + 1.2) * ROW_H;
+  // concepts (up) and groups/metrics (down) sit in the column of the earliest paper they link to,
+  // so reading left to right shows when each idea first appeared in this folder
+  function firstYear(n){ var y = 9999; (G.adj[n.id] ? Array.from(G.adj[n.id]) : []).forEach(function(k){ var m = G.byId[k]; if (m && m.year && m.year < y) y = m.year; }); return y; }
+  var STEP = ROW_H*1.0, upMax = 0;
+  [["up", function(n){ return !n.year && n.folder==="concepts"; }], ["down", function(n){ return !n.year && n.folder!=="concepts"; }]].forEach(function(pair){
+    var byCol = {};
+    G.nodes.filter(pair[1]).forEach(function(n){
+      var fy = firstYear(n), ci = cols.indexOf(fy); if (ci < 0) ci = fy===9999 ? nC-1 : cols.filter(function(c){ return c < fy; }).length;
+      n.firstYear = fy===9999 ? null : fy; (byCol[ci] = byCol[ci] || []).push(n);
+    });
+    Object.keys(byCol).forEach(function(ci){
+      var list = byCol[ci].sort(function(a,b){ return (a.title).localeCompare(b.title, "ko"); });
+      list.forEach(function(n, j){ n.fx = colX(+ci, nC); n.fy = pair[0]==="up" ? top - j*STEP : bottom + j*STEP; });
+      if (pair[0]==="up") upMax = Math.max(upMax, list.length);
+    });
   });
-  G.yearCols = cols; G.yearTop = top - ROW_H*1.6;
+  top = top - Math.max(0, upMax-1)*STEP;
+  G.yearCols = cols; G.yearTop = top - ROW_H*1.4;
 }
 function clearYears(){ G.nodes.forEach(function(n){ n.fx = undefined; n.fy = undefined; }); }
 function yearForce(){ var f = function(){}; f.initialize = function(){}; return f; }
@@ -573,7 +584,7 @@ function drawNode(n, ctx, scale){
     var size = yearMode && !fs ? Math.max(10/scale, 2.2) : Math.max(11/scale, 2.2);
     ctx.font = (n.id===selId||n.id===hoverId ? "700 " : "500 ") + size + 'px "Noto Sans KR", sans-serif';
     ctx.textAlign = "center"; ctx.textBaseline = "top";
-    var label = yearMode && !fs ? (n.title.length>18 ? n.title.slice(0,17)+"…" : n.title) : shortLabel(n.title), y = n.y + r + 2/scale;
+    var label = yearMode && !fs ? (n.title.length>14 ? n.title.slice(0,13)+"…" : n.title) : shortLabel(n.title), y = n.y + r + 2/scale;
     ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(label, n.x, y);
     ctx.fillStyle = CSS["--text"]; ctx.fillText(label, n.x, y);
   }
