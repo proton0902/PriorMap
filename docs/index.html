@@ -268,7 +268,14 @@ table.fom td .cite{font-weight:700}
 @media (max-width:700px){#whyDlg .figs,#whyDlg .does{grid-template-columns:1fr}}
 .hero p.flip{margin-top:8px;color:#fff;border-left:3px solid #f2a0ac;padding-left:10px;font-size:14px}
 .about{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);margin:0 0 16px;padding:14px 18px}
-.about h2{margin:0 0 8px;font-size:19px}
+.about h2{margin:0;font-size:19px;display:inline}
+.about summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+.about summary::-webkit-details-marker{display:none}
+.about .tog{margin-left:auto;font-size:13px;color:var(--accent);font-weight:700;border:1px solid var(--accent);padding:3px 10px}
+.about .tog::after{content:"접기 ▲"}
+.about:not([open]) .tog::after{content:"펼치기 ▼"}
+.about:not([open]){padding:10px 18px}
+.about[open] summary{margin-bottom:8px}
 .about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .about .cols div{background:var(--bg);padding:10px 12px;font-size:14.5px;line-height:1.6}
 .about .cols b.k{display:block;color:var(--accent);font-size:15px;margin-bottom:2px}
@@ -305,15 +312,15 @@ table.fom td .cite{font-weight:700}
   <section id="left">
     <!-- MAP -->
     <div data-panel="map">
-      <section class="about" aria-label="PriorMap 소개">
-        <h2>PriorMap은 무엇인가요?</h2>
+      <details class="about" id="about" open>
+        <summary><h2>PriorMap은 무엇인가요?</h2><span class="tog"></span></summary>
         <div class="cols">
           <div><b class="k">문제</b>반도체 칩을 연구하는 사람은 새 칩을 발표할 때, 이미 발표된 칩 수십 개와 성능을 한 표로 비교해야 합니다. 그런데 논문마다 성능을 재는 기준이 달라, 수십 편을 직접 읽고 맞추는 데 며칠이 걸리고 실수하기 쉽습니다.</div>
           <div><b class="k">방법</b>학교 <b>ChatGPT Edu</b>의 AI 에이전트 <b>Codex</b>가 논문 PDF를 읽고, 숫자 하나하나에 <b>원문 쪽 번호</b>를 붙여 정리합니다. 이 사이트는 그 숫자를 지도와 표로 그립니다.</div>
           <div><b class="k">검증</b>화면의 어떤 숫자든 누르면, 오른쪽 <b>근거 화면</b>에 그 숫자가 적힌 원문 쪽이 형광펜과 함께 열립니다. AI가 정리한 숫자를 사람이 바로 확인할 수 있습니다.</div>
         </div>
         <p class="foot">예시 데이터: <b>인체 통신</b>(사람 몸을 전선처럼 써서 웨어러블 기기끼리 데이터를 주고받는 기술) 칩 논문 50편. <button class="helpLink" type="button" data-help="terms">처음 보는 용어 풀이</button></p>
-      </section>
+      </details>
       <div class="hero">
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
         <h1 id="title">Pareto Frontier와 Research Gap: 아직 연구되지 않은 설계 영역은 어디인가?</h1>
@@ -881,6 +888,10 @@ async function renderPV(){
   $("pvMsg").textContent = msg;
   if (first) sc.scrollTop = Math.max(0, first.offsetTop - sc.clientHeight/3); else sc.scrollTop = 0;
 }
+(function(){ var a = document.getElementById("about"); if (!a) return;
+  try { if (localStorage.getItem("pm-about")==="closed") a.open = false; } catch(e){}
+  a.addEventListener("toggle", function(){ try { localStorage.setItem("pm-about", a.open ? "open" : "closed"); } catch(e){} });
+})();
 function introPane(){
   $("evBody").innerHTML = '<div class="evEmpty" id="evIntro"><h3>이곳은 근거 화면입니다</h3><p>왼쪽 지도의 점이나 표의 숫자를 누르면, 그 숫자가 적힌 <b>논문 원문 쪽</b>이 여기에 열리고 해당 글자에 <b>노란 형광펜</b>이 칠해집니다.</p><p>누구나 읽을 수 있는 공개 논문(Open Access)만 원문을 보여 주고, 구독 논문은 숫자·쪽 번호·논문 주소(DOI)만 보여 줍니다.</p><p><a href="#" id="tryEv">한번 눌러 보기: 칩의 송신 전력 18 µW가 적힌 곳 (7쪽)</a></p><p class="small"><b>둘러보는 순서</b>: 1~6번 탭에서 예시를 보고, 7번 탭에서 내 논문으로 직접 만들어 볼 수 있습니다.</p></div>';
   var t = $("tryEv"); if (t) t.onclick = function(e){ e.preventDefault(); openEvidence("yoo-jssc2024", 7, "power_uW"); };
