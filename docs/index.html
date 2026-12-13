@@ -198,7 +198,7 @@ table.fom tr.sel td{background:var(--info-soft)}
 .qa h1{font-size:18px}
 .qa a.ev{background:var(--accent-soft);border-radius:5px;padding:0 4px;text-decoration:none;font-size:.92em}
 /* evidence pane */
-#evHead{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+#evHead{padding:14px 16px 10px;border-bottom:1px solid var(--line);max-height:44vh;overflow:auto}
 #evHead .t{font-weight:700;line-height:1.4;font-size:16px}
 #evHead .c{font-weight:700;font-size:18px;color:var(--accent)}
 #evHead .m{color:var(--muted);font-size:14px;margin-top:2px}
@@ -267,6 +267,19 @@ table.fom td .cite{font-weight:700}
 #whyDlg form{margin-top:14px;text-align:right}
 @media (max-width:700px){#whyDlg .figs,#whyDlg .does{grid-template-columns:1fr}}
 .hero p.flip{margin-top:8px;color:#fff;border-left:3px solid #f2a0ac;padding-left:10px;font-size:14px}
+.about{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--accent);margin:0 0 16px;padding:14px 18px}
+.about h2{margin:0 0 8px;font-size:19px}
+.about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.about .cols div{background:var(--bg);padding:10px 12px;font-size:14.5px;line-height:1.6}
+.about .cols b.k{display:block;color:var(--accent);font-size:15px;margin-bottom:2px}
+.about .foot{margin:10px 0 0;font-size:14px;color:var(--muted)}
+@media (max-width:760px){.about .cols{grid-template-columns:1fr}}
+.evLabel{background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.04em;padding:6px 16px;display:flex;gap:8px;align-items:center}
+.evLabel .dot{width:9px;height:9px;border-radius:50%;background:var(--hl)}
+.evNow{background:var(--hl-soft);border-bottom:1px solid var(--hl);padding:8px 12px;font-size:14px;line-height:1.5}
+.evNow b{color:var(--text)}
+.evNow mark{background:#ffe066;padding:0 4px}
+#evHead .vals button,#evVals button{font-size:14px}
 </style>
 </head>
 <body>
@@ -292,11 +305,20 @@ table.fom td .cite{font-weight:700}
   <section id="left">
     <!-- MAP -->
     <div data-panel="map">
+      <section class="about" aria-label="PriorMap 소개">
+        <h2>PriorMap은 무엇인가요?</h2>
+        <div class="cols">
+          <div><b class="k">문제</b>반도체 칩을 연구하는 사람은 새 칩을 발표할 때, 이미 발표된 칩 수십 개와 성능을 한 표로 비교해야 합니다. 그런데 논문마다 성능을 재는 기준이 달라, 수십 편을 직접 읽고 맞추는 데 며칠이 걸리고 실수하기 쉽습니다.</div>
+          <div><b class="k">방법</b>학교 <b>ChatGPT Edu</b>의 AI 에이전트 <b>Codex</b>가 논문 PDF를 읽고, 숫자 하나하나에 <b>원문 쪽 번호</b>를 붙여 정리합니다. 이 사이트는 그 숫자를 지도와 표로 그립니다.</div>
+          <div><b class="k">검증</b>화면의 어떤 숫자든 누르면, 오른쪽 <b>근거 화면</b>에 그 숫자가 적힌 원문 쪽이 형광펜과 함께 열립니다. AI가 정리한 숫자를 사람이 바로 확인할 수 있습니다.</div>
+        </div>
+        <p class="foot">예시 데이터: <b>인체 통신</b>(사람 몸을 전선처럼 써서 웨어러블 기기끼리 데이터를 주고받는 기술) 칩 논문 50편. <button class="helpLink" type="button" data-help="terms">처음 보는 용어 풀이</button></p>
+      </section>
       <div class="hero">
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
         <h1 id="title">Pareto Frontier와 Research Gap: 아직 연구되지 않은 설계 영역은 어디인가?</h1>
         <p id="lead">점 하나가 논문 하나입니다. 점을 누르면 오른쪽에 그 숫자가 적힌 원문 쪽이 열립니다.</p>
-        <p class="flip">제목의 pJ/b만 비교하면 순위가 뒤집힙니다. T. He et al. (JSSC 2025)의 9.5 pJ/b는 수신기(RX)만 센 값이고, 송신기(TX)끼리 보면 J. Lee et al. (ISSCC 2014)와 같은 31 pJ/b입니다. PriorMap은 이렇게 센 범위를 나눠 그립니다.</p>
+        <p class="flip">제목의 pJ/b(1비트를 보내는 데 드는 에너지, 작을수록 좋음)만 비교하면 순위가 뒤집힙니다. T. He et al. (JSSC 2025)의 9.5 pJ/b는 수신기(RX)만 센 값이고, 송신기(TX)끼리 보면 J. Lee et al. (ISSCC 2014)와 같은 31 pJ/b입니다. PriorMap은 이렇게 센 범위를 나눠 그립니다.</p>
         <button class="whyBtn" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
         <div class="stats" id="stats"></div>
       </div>
@@ -377,7 +399,7 @@ table.fom td .cite{font-weight:700}
     <div data-panel="own" hidden>
       <h1>내 논문으로 PriorMap 만들기</h1>
       <p class="lead">지금까지 본 예시를 내 분야 논문으로 만들 수 있습니다. 네 단계면 됩니다. 이 사이트는 내 폴더를 브라우저 안에서만 읽고 서버로 올리지 않습니다. 논문 정리는 학교 ChatGPT Edu 계정의 Codex(ChatGPT의 코딩 에이전트)가 합니다.</p>
-      <p class="small">바탕 방식: Andrej Karpathy가 공개한 <b>LLM Wiki</b> 방식(AI가 논문을 읽어 서로 연결된 마크다운 위키로 정리)으로 위키를 만들고, PriorMap이 그 위에 숫자 표·Pareto 지도·근거 쪽을 얹습니다.</p>
+      <p class="small">바탕 방식: OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 <b>LLM Wiki</b> 방식(AI가 논문을 읽어 서로 연결된 마크다운 위키로 정리)으로 위키를 만들고, PriorMap이 그 위에 숫자 표·Pareto 지도·근거 쪽을 얹습니다.</p>
       <ol class="ownSteps">
         <li><h3>PriorMap 설치</h3>
           <p>설치 페이지에서 <b>「Codex에게 맡기기」</b>를 고르면 Codex가 알아서 설치합니다. 설치가 끝나면 <code>PriorMap-Wiki</code> 폴더가 생깁니다. 이 폴더가 내 논문 위키입니다.</p>
@@ -461,6 +483,7 @@ table.fom td .cite{font-weight:700}
   </dialog>
   <dialog id="helpDlg"><div id="helpBody"></div><form method="dialog"><button class="btn primary" type="submit">닫기</button></form></dialog>
   <aside id="right">
+    <div class="evLabel"><span class="dot"></span>근거 화면 · 숫자가 적힌 원문을 여기서 확인합니다</div>
     <div id="evHead"><div class="t">근거 보기</div><div class="m">지도의 점, 표의 칸, 답의 쪽 번호를 누르면 여기에 원문이 열립니다.</div><div id="evVals"></div></div>
     <div id="evBody"><div class="evEmpty" id="evIntro"></div></div>
   </aside>
@@ -759,7 +782,7 @@ function openEvidence(id, page, key){
   var url = pdfURLof(r), oa = !!url;
   $("evHead").innerHTML = '<div class="c">'+esc(citeOf(r))+'</div><div class="t">'+esc(r.title||r.short)+'</div><div class="m">'+esc(GROUP_NAME[r.group]||r.group||"")+' 계열 · '+esc(r.venue)+' '+esc(r.year)
     +(r.doi?' · <a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">doi:'+esc(r.doi)+'</a>':'')+'</div>'
-    +(oa ? '<div class="evBanner oa"><b>원문 PDF 공개 · '+esc(r.access||"")+'</b>아래 칸을 누르면 원문의 그 수치에 형광펜이 칠해집니다.</div>'
+    +(oa ? '<div class="evBanner oa"><b>공개 논문 · '+esc(r.access||"")+'</b>아래 숫자를 누르면 원문에서 그 숫자가 적힌 곳에 형광펜이 칠해집니다.</div>'
          : '<div class="evBanner closed"><b>구독 논문: PDF는 공개하지 않습니다</b>여기에는 수치, 쪽 번호, '+(r.doi?'DOI':'서지 정보(DOI 미등록)')+'만 남겨 두었습니다. 원문은 소속 기관 구독으로 '+(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">출판사 페이지</a>':'학회 프로시딩')+'에서 확인하세요.</div>')
     +'<div id="evVals"></div>'
     +(r.note?'<div class="m" style="margin-top:8px">⚠ '+esc(r.note)+'</div>':'');
@@ -802,7 +825,7 @@ function normT(t){ return String(t||"").replace(/\s+/g,"").replace(/[μ]/g,"µ")
 async function showPDF(url, page, term, r){
   var body = $("evBody");
   if (!body.querySelector(".pv")){
-    body.innerHTML = '<div class="pv"><div class="pvBar"><button type="button" id="pvPrev" aria-label="이전 쪽">◀</button><span id="pvNum"></span><button type="button" id="pvNext" aria-label="다음 쪽">▶</button>'
+    body.innerHTML = '<div class="pv"><div class="evNow" id="pvNow"></div><div class="pvBar"><button type="button" id="pvPrev" aria-label="이전 쪽">◀</button><span id="pvNum"></span><button type="button" id="pvNext" aria-label="다음 쪽">▶</button>'
       +'<button type="button" id="pvOut" aria-label="축소">−</button><button type="button" id="pvIn" aria-label="확대">+</button><span class="hlmsg" id="pvMsg"></span><span class="spacer"></span><a id="pvOpen" target="_blank" rel="noopener">원문 새 창</a></div>'
       +'<div class="pvScroll" id="pvScroll"><div class="pvPage" id="pvPage"></div></div></div>';
     $("pvPrev").onclick = function(){ if (PV.page>1){ PV.page--; PV.term=null; renderPV(); } };
@@ -836,6 +859,7 @@ async function renderPV(){
   if (tok !== PV.tok) return;
   box.innerHTML = ""; box.appendChild(cv);
   $("pvNum").textContent = "p."+PV.page+" / "+PV.doc.numPages;
+  var cr = rowById(S.sel); if ($("pvNow")) $("pvNow").innerHTML = '지금 보는 근거: <b>'+esc(cr ? citeOf(cr) : "")+'</b> 논문 원문 <b>'+PV.page+'쪽</b>'+(PV.term ? ' · <mark>노란 형광펜</mark> = 숫자가 적힌 곳' : '');
   var msg = "", first = null;
   if (PV.term){
     var tc = await pg.getTextContent(), full = "", map = [];
@@ -858,7 +882,7 @@ async function renderPV(){
   if (first) sc.scrollTop = Math.max(0, first.offsetTop - sc.clientHeight/3); else sc.scrollTop = 0;
 }
 function introPane(){
-  $("evBody").innerHTML = '<div class="evEmpty" id="evIntro"><h3>처음 오셨나요?</h3><p><b>PriorMap</b>은 회로 논문 50편을 LLM 위키로 정리해 만든 선행연구 지도입니다. 지도와 표의 모든 숫자는 원문 쪽 번호와 이어져 있습니다.</p><p><b>1~6번 탭</b>에서 예시를 둘러보고, <b>7번 탭</b>에서 내 논문으로 직접 만들어 보세요.</p><p>점이나 표의 칸을 누르면 여기에 그 숫자가 적힌 원문 쪽이 열립니다. 공개 라이선스(CC BY 등) 논문만 원문을 보여 주고, 구독 논문은 수치·쪽 번호·DOI만 보여 줍니다.</p><p><a href="#" id="tryEv">한번 눌러 보기: 단일 전극 동시 전력·통신 IC의 TX 전력 18 µW (p.7)</a></p></div>';
+  $("evBody").innerHTML = '<div class="evEmpty" id="evIntro"><h3>이곳은 근거 화면입니다</h3><p>왼쪽 지도의 점이나 표의 숫자를 누르면, 그 숫자가 적힌 <b>논문 원문 쪽</b>이 여기에 열리고 해당 글자에 <b>노란 형광펜</b>이 칠해집니다.</p><p>누구나 읽을 수 있는 공개 논문(Open Access)만 원문을 보여 주고, 구독 논문은 숫자·쪽 번호·논문 주소(DOI)만 보여 줍니다.</p><p><a href="#" id="tryEv">한번 눌러 보기: 칩의 송신 전력 18 µW가 적힌 곳 (7쪽)</a></p><p class="small"><b>둘러보는 순서</b>: 1~6번 탭에서 예시를 보고, 7번 탭에서 내 논문으로 직접 만들어 볼 수 있습니다.</p></div>';
   var t = $("tryEv"); if (t) t.onclick = function(e){ e.preventDefault(); openEvidence("yoo-jssc2024", 7, "power_uW"); };
 }
 
@@ -1064,6 +1088,7 @@ window.addEventListener("message", function(ev){
 });
 var HELP = {
   pareto: '<h3>Pareto frontier (파레토 경계)</h3><p>지금까지 보고된 설계 중 <b>"같은 전송률 이상에서 에너지가 가장 낮은"</b> 점들을 이은 계단 모양의 실선입니다.</p><p>지도에서는 <b>오른쪽 아래로 갈수록 좋은 설계</b>입니다 (더 빠르고, 비트당 에너지가 적음). 실선보다 오른쪽 아래는 이 폴더의 논문 중 아무도 보고하지 않은 영역입니다.</p><p class="small">추정값·상한값(빈 기호)은 실선을 그릴 때 뺍니다.</p>',
+  terms: '<h3>처음 보는 용어 풀이</h3><ul><li><b>ISSCC · JSSC · CICC · OJ-SSCS</b>: 반도체 회로 분야의 대표 국제 학회와 학술지. 새 칩은 주로 여기서 발표됩니다.</li><li><b>Comparison Table (비교표)</b>: 새 칩 논문 끝에 기존 칩들과 성능을 나란히 놓은 표. 심사자가 가장 먼저 보는 부분입니다.</li><li><b>pJ/b (피코줄/비트)</b>: 데이터 1비트를 보내는 데 드는 에너지. 작을수록 배터리가 오래 갑니다.</li><li><b>전송률 (Mb/s)</b>: 1초에 보내는 데이터 양. 클수록 빠릅니다.</li><li><b>TX · RX · TRX</b>: 송신기(보내는 회로), 수신기(받는 회로), 송수신기 전체.</li><li><b>Pareto frontier</b>: "더 빠르면서 에너지도 덜 드는 칩이 없는" 최고 성능 칩들을 이은 선.</li><li><b>Research Gap</b>: 아직 어떤 논문도 달성하지 못한 성능 영역. 새 연구 주제 후보입니다.</li><li><b>FoM (Figure of Merit)</b>: 여러 성능을 하나로 묶은 점수.</li><li><b>Open Access</b>: 누구나 무료로 읽을 수 있게 공개된 논문. 이 사이트는 이런 논문만 원문을 보여 줍니다.</li><li><b>Codex</b>: 학교 ChatGPT Edu 계정으로 쓰는 OpenAI의 AI 에이전트. 내 컴퓨터 폴더의 파일을 읽고 정리합니다.</li><li><b>LLM Wiki</b>: OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 방식. AI가 자료를 한 번 읽어 서로 연결된 문서 모음(위키)으로 쌓아 둡니다.</li></ul>',
   colors: '<h3>비교표 글씨 색 읽는 법</h3><ul><li><span style="color:var(--info)"><b>파란 글씨</b></span>: 논문에 적힌 두 값을 나눠 계산한 값 (예: 전력 ÷ 전송률)</li><li><span style="color:var(--warn)"><b>주황 글씨</b></span>: 숫자가 그림에만 있어 사람이 원문 그림에서 확인해야 하는 칸</li><li><span class="src est" style="display:inline"><b>보라 글씨</b></span>: 칩 측정이 아닌 추정값·상한값</li><li><b>노란 칸 · PDF</b>: 공개 논문(Open Access). 누르면 원문이 열리고 숫자에 형광펜이 칠해집니다</li></ul>',
   gap: '<h3>Research Gap이란?</h3><p>아직 어떤 논문도 보고하지 않은 성능 영역입니다. 예: "50 Mb/s 이상이면서 10 pJ/b 이하인 송신기".</p><p>지도 위 「2 Research Gap 영역」에 원하는 목표(전송률, pJ/b)를 적으면 지도에 점선 상자로 그려집니다. 판정은 두 가지뿐입니다.</p><ul><li><b>Research Gap</b>: 폴더의 논문과 그 논문들이 인용한 논문 어디에도 상자 안 설계가 없습니다.</li><li><b>Research Gap 아님</b>: 상자 안에 이미 보고된 설계가 있습니다. 폴더 밖 인용 논문(회색 ◇)이 들어 있어도 Research Gap이 아닙니다. 예시 데이터가 이 경우입니다.</li></ul><p class="small">판정은 폴더에 넣은 논문 범위 안에서만 맞습니다. 또 전송률과 pJ/b만으로는 결합 방식·채널 거리·BER 조건이 다른 설계를 공정하게 비교할 수 없으니, 최종 판단 전에 원문을 확인하세요.</p>',
   iso: '<h3>대각 점선: 등전력선 (Iso-power line)</h3><p>전력 = 비트당 에너지 × 전송률 이므로, 같은 대각선 위의 설계들은 <b>소비 전력이 같습니다</b>. 선마다 1 µW, 1 mW처럼 전력이 적혀 있습니다.</p><p>같은 선 위에서 오른쪽 아래로 갈수록, 같은 전력으로 더 빠르게 보내는 설계입니다.</p>',
