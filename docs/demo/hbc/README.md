@@ -1,11 +1,12 @@
 # PriorMap 예시: HBC(인체 통신) 관련 논문 52편
 
-PriorMap 첫 화면(https://proton0902.github.io/PriorMap/)과 `viewer.html?demo=hbc`가 불러오는 예시입니다.
+PriorMap 사이트(`index.html`)와 Knowledge Graph(`viewer.html?embed=1`)가 불러오는 예시입니다.
 
-- `fom.csv`: 통신 송수신기 논문 24편의 FoM(9개 지표, 216칸). 모든 칸에 원문 쪽 번호(`p.N`, 그림·표 위치)가 붙어 있고, 두 값을 나눠 만든 값은 `계산`, 원문 그림에서 사람이 확인해야 하는 칸은 `확인 필요`로 표시했습니다.
+- `fom.csv`: 통신 송수신기 논문 24편의 FoM(216칸). 값이 있는 칸마다 원문 쪽 번호(`p.N`, 그림·표 위치)가 붙어 있고, 두 값을 나눠 만든 값은 `계산`(지도에 *), 추정·상한값은 `추정`(†), 원문 안에서 값이 엇갈리는 칸은 `확인 필요`(?)로 표시했습니다. 근거 없는 칸은 비웠습니다.
+- `snip.json`, `snip/`: 구독 논문의 숫자가 적힌 줄·그림·표만 잘라 낸 발췌 이미지(183장)와 위치(쪽·단·줄, Fig·Table). 전체 PDF는 싣지 않습니다.
+- `circuits.json`: 회로 기법 찾기 탭의 블록별 그림 위치.
 - `library.json`: 지도에 넣지 않은 나머지 28편(통신 8, 전력 전달·수확 11, 채널·안전·보안 9)의 서지 정보와 주요 수치. 지도에서 뺀 이유(학회판 중복, 회로 블록, 추정값, 다른 매체)는 각 항목의 요약에 적었습니다.
-- `wiki/`: 논문 52편, 개념 28, 연구 그룹 8, 지표 1, 질의응답 4 페이지.
-- `snip/`, `snip.json`: 구독 논문 값마다 숫자가 적힌 줄이나 그림·표 부분만 잘라 낸 발췌 이미지(인용 목적, 출처 표기).
+- `wiki/`: 논문 52편, 개념 28, 연구 그룹 8, 질의응답 4 페이지.
 - `pdf/`: 공개 라이선스로 재배포가 허용된 논문만 원문을 담았습니다.
   - `yoo-jssc2024.pdf`: J. Li, Y. Dong, L. Lin, J. S. Y. Tan, J. Y. Fong, J. Yoo, "Concurrent Body-Coupled Powering and Communication ICs With a Single Electrode," IEEE JSSC, 2024. doi:10.1109/JSSC.2024.3353386. CC BY 4.0.
   - `yoo-tbiocas2020.pdf`: J. Li, Y. Dong, J. H. Park, L. Lin, T. Tang, J. Yoo, "Body-Area Powering With Human Body-Coupled Power Transmission and Energy Harvesting ICs," IEEE TBioCAS, 2020. doi:10.1109/TBCAS.2020.3039191. CC BY-NC-ND 4.0 (수정 없이 비상업 재배포).
