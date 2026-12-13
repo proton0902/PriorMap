@@ -16,12 +16,12 @@ relation: prior-art
 ## 주요 수치 (PriorMap 비교표의 근거)
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 공정 | 40 nm | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:1) |
-| 데이터 전송률 | 100 kb/s | [p.10](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:10) |
-| 에너지/비트 · TX | 180 pJ/b | [계산: 18 µW ÷ 100 kb/s (p.7 Fig.14; p.10)](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:7) |
-| 전력 (TX) | 18 µW | [p.7 Fig.14](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:7) |
-| 반송파/대역 | uplink 1 MHz | [p.4](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:4) |
-| 변조 | OOK uplink | [p.3](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-jssc2024:3) |
+| 공정 | 40 nm | [p.1](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:1) |
+| 데이터 전송률 | 100 kb/s | [p.10](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:10) |
+| 에너지/비트 · TX | 180 pJ/b | [계산: 18 µW ÷ 100 kb/s (p.7 Fig.14; p.10)](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:7) |
+| 전력 (TX) | 18 µW | [p.7 Fig.14](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:7) |
+| 반송파/대역 | uplink 1 MHz | [p.4](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:4) |
+| 변조 | OOK uplink | [p.3](https://proton0902.github.io/PriorMap/#ev=yoo-jssc2024:3) |
 
 `계산`은 논문에 적힌 두 값을 나눠 PriorMap이 만든 값이고, `확인 필요`는 사람이 원문 그림·표에서 확인해야 하는 칸이다.
 

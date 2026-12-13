@@ -19,9 +19,9 @@ tags: [paper, comm]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 전력 | 10 µW 이하 | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026b:1) |
-| 상호 인증 시간 | 80 ms | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026b:1) |
-| 공정 | 65 nm CMOS | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-ojsscs2026b:1) |
+| 전력 | 10 µW 이하 | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026b:1) |
+| 상호 인증 시간 | 80 ms | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026b:1) |
+| 공정 | 65 nm CMOS | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-ojsscs2026b:1) |
 
 ## 관련 페이지
 - [[concepts/hbc-physical-security]]

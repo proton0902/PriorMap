@@ -19,7 +19,7 @@ tags: [paper, channel]
 ## 주요 수치
 | 항목 | 값 | 근거 |
 | --- | --- | --- |
-| 이전 실험의 도청 실패 거리 | 몸 표면 1 cm, 기기 15 cm 밖 | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=sen-scirep2021:1) |
+| 이전 실험의 도청 실패 거리 | 몸 표면 1 cm, 기기 15 cm 밖 | [p.1](https://proton0902.github.io/PriorMap/#ev=sen-scirep2021:1) |
 
 ## 관련 페이지
 - [[concepts/hbc-physical-security]]

@@ -16,7 +16,7 @@ PriorMap 사이트(`index.html`)와 Knowledge Graph(`viewer.html?embed=1`)가 �
   - `sen-scirep2021.pdf`: M. Nath, S. Maity, S. Avlani, S. Weigand, S. Sen, "Inter-body coupling in electro-quasistatic human body communication: theory and analysis of security and interference properties," Scientific Reports 11:4378, 2021. doi:10.1038/s41598-020-79788-9. CC BY 4.0.
   - `sen-ncomeng2025.pdf`: S. Sarkar, Q. Huang, S. Antal, M. Nath, S. Sen, "Body-resonance: transmission line-like wireless links enabling high-speed wearable communication," Communications Engineering, 2025. doi:10.1038/s44172-025-00533-z. CC BY 4.0.
   - `yoo-ojsscs2025.pdf`: J. S. Y. Tan, Z. Li 외, J. Yoo, "A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting," IEEE OJ-SSCS, 2025. doi:10.1109/OJSSCS.2025.3642796. CC BY-NC-ND 4.0 (수정 없이 비상업 재배포).
-- 각 PDF는 원문 그대로이며 고치지 않았습니다. 그 밖의 논문은 구독 논문이거나 재배포 사본이 없어서 PDF를 싣지 않고 수치, 쪽 번호, DOI와 숫자 부분 발췌만 공개합니다.
+- 각 PDF는 원문 그대로이며 고치지 않았습니다. 그 밖의 논문은 구독 논문이거나 재배포 사본이 없어서 PDF 전체를 싣지 않고 수치, 쪽 번호, DOI와 숫자 부분 발췌만 공개합니다.
 - `eval/gold-template.csv`: 정답 세트 검증용 빈 양식(13편 × 7지표). 채우는 방법은 `editions/research/eval/fom-gold/README.md`.
 
-수치는 2026-12-12에 원문 PDF의 텍스트에서 쪽 단위로 추출했고, 2026-12-13에 그림·표 발췌와 대조해 고쳤습니다(VLSI 2017·2019 2편 추가). 1회 실행 결과이며, 사람 정답 세트 채점 대신 모든 칸에 원문 위치를 붙여 누구나 대조할 수 있게 했습니다.
+수치는 2026-12-12에 원문 PDF의 텍스트에서 쪽 단위로 추출했고, 2026-12-13에 원 논문 비교표 8개와 대조해 자체 오류 2건을 고쳤습니다(인용 불일치 7건 발견). 216칸 중 계산 16 · 추정·상한 2 · 확인 필요 4칸은 지도에 * † ? 로 표시되며, 논문에 없는 57칸은 빈칸입니다.
