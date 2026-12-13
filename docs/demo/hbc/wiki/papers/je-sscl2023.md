@@ -25,5 +25,6 @@ tags: [paper, power]
 | 공정 | 180 nm BCD | p.1 |
 
 ## 관련 페이지
+- [[concepts/resonant-tx]]
 - [[concepts/body-coupled-powering]]
 - [[groups/je]] : 소속 연구 그룹

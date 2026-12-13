@@ -212,7 +212,7 @@ body.embed .home{height:100vh;height:100dvh}
   <div class="ov ov-title" id="ovTitle"></div>
   <div class="ov ov-tools" id="ovTools">
     <button class="btn small" id="yearBtn" type="button" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치">연도 흐름</button>
-    <button class="btn small" id="fitBtn" type="button">전체 보기</button>
+    <button class="btn small" id="fitBtn" type="button" title="원래 연결 지도로 돌아가 전체를 한 화면에 보기">전체 보기</button>
   </div>
   <div class="ov ov-legend" id="legend"></div>
   <div class="ov ov-help" id="ovHelp">점을 누르면 미리보기 · 두 번 누르면 페이지 열기 · 휠로 확대</div>
@@ -872,7 +872,17 @@ $("q").addEventListener("focus", function(){ if (this.value.trim()) runSearch(th
 document.addEventListener("click", function(e){ if (!$("searchBox").contains(e.target)) closeResults(); });
 $("results").addEventListener("click", function(e){ if (e.target.closest("a.res")) { closeResults(); } });
 document.addEventListener("keydown", function(e){ if (e.key==="/" && document.activeElement!==$("q") && !$("searchBox").hidden){ e.preventDefault(); $("q").focus(); } });
-$("fitBtn").addEventListener("click", function(){ if (FG) FG.zoomToFit(500, 70); });
+$("fitBtn").addEventListener("click", function(){
+  if (!FG) return;
+  if (yearMode){
+    yearMode = false; $("yearBtn").classList.remove("on"); clearYears(); G.yearCols = null;
+    G.nodes.forEach(function(n){ n.vx = (Math.random()-0.5)*4; n.vy = (Math.random()-0.5)*4; });
+    fitted = false; FG.d3ReheatSimulation();
+    setTimeout(function(){ if (FG && !yearMode) FG.zoomToFit(500, 70); }, 900);
+    return;
+  }
+  FG.zoomToFit(500, 70);
+});
 $("yearBtn").addEventListener("click", function(){
   yearMode = !yearMode; this.classList.toggle("on", yearMode);
   if (yearMode) layoutYears(); else clearYears();

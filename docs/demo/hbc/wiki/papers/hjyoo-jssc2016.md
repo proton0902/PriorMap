@@ -28,6 +28,9 @@ relation: prior-art
 > 제목의 79 pJ/b는 ET 모드 전체 에너지(p.6). 다른 논문은 이 값을 RX 효율로 인용(BodyWire p.2) → 정의 불일치.
 
 ## 관련 페이지
+- [[concepts/injection-locking]]
+- [[concepts/freq-band-choice]]
+- [[concepts/lna]]
 - [[concepts/energy-per-bit-scope]]
 - [[metrics/energy-per-bit]]
 - [[groups/hjyoo]] : 소속 연구 그룹

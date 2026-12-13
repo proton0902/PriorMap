@@ -30,6 +30,8 @@ relation: prior-art
 > 32 pJ/b는 TX만이 아니라 임플란트 IC 전체 기준.
 
 ## 관련 페이지
+- [[concepts/cdr]]
+- [[concepts/rectifier]]
 - [[concepts/energy-per-bit-scope]]
 - [[concepts/carrierless-broadband]]
 - [[concepts/concurrent-bcp-bcc]]

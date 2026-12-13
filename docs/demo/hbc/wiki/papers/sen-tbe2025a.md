@@ -18,6 +18,7 @@ tags: [paper, power]
 
 
 ## 관련 페이지
+- [[concepts/resonant-tx]]
 - [[concepts/body-coupled-powering]]
 - [[concepts/hbc-channel-model]]
 - [[groups/sen]] : 소속 연구 그룹

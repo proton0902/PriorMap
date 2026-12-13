@@ -29,6 +29,8 @@ relation: prior-art
 > 제목 2.2 pJ/b · 초록 TX 0.84 · 본문 0.85 pJ/b로 같은 논문 안에서 값이 다름 → 정의 확인 필요.
 
 ## 관련 페이지
+- [[concepts/ppm-family]]
+- [[concepts/resonant-tx]]
 - [[concepts/energy-per-bit-scope]]
 - [[concepts/adiabatic-resonant-driving]]
 - [[concepts/multi-node-access]]

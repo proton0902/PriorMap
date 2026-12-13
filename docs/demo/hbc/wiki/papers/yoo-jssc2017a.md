@@ -29,6 +29,7 @@ relation: prior-art
 > 보청기 양이(binaural) 링크.
 
 ## 관련 페이지
+- [[concepts/lna]]
 - [[concepts/p-ofdm]]
 - [[metrics/energy-per-bit]]
 - [[groups/yoo]] : 소속 연구 그룹

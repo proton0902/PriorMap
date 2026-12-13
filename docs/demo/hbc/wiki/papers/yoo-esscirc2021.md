@@ -25,5 +25,6 @@ tags: [paper, power]
 | 공정 | 40 nm CMOS | p.1 |
 
 ## 관련 페이지
+- [[concepts/node-adaptation]]
 - [[concepts/body-coupled-powering]]
 - [[groups/yoo]] : 소속 연구 그룹

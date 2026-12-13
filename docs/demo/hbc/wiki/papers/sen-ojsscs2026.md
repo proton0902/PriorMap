@@ -28,6 +28,9 @@ relation: prior-art
 > 제목의 0.7 pJ/b는 프런트엔드만. 클록 생성 포함 4.5 pJ/b.
 
 ## 관련 페이지
+- [[concepts/body-resonance]]
+- [[concepts/integ-rx]]
+- [[concepts/cdr]]
 - [[concepts/energy-per-bit-scope]]
 - [[metrics/energy-per-bit]]
 - [[groups/sen]] : 소속 연구 그룹

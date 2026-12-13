@@ -30,6 +30,7 @@ relation: prior-art
 > 다운링크 200 kb/s (p.1).
 
 ## 관련 페이지
+- [[concepts/rectifier]]
 - [[concepts/carrierless-broadband]]
 - [[concepts/concurrent-bcp-bcc]]
 - [[metrics/energy-per-bit]]

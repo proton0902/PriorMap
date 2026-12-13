@@ -29,6 +29,9 @@ relation: prior-art
 > AES-256 포함 인증 노드.
 
 ## 관련 페이지
+- [[concepts/time-domain-interference]]
+- [[concepts/freq-band-choice]]
+- [[concepts/integ-rx]]
 - [[concepts/eqs-hbc]]
 - [[metrics/energy-per-bit]]
 - [[groups/sen]] : 소속 연구 그룹

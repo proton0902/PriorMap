@@ -30,6 +30,8 @@ relation: prior-art
 > 제목의 63.3 µW는 송수신 전체가 아니라 클록을 포함한 TX 전력입니다 (4.2 pJ/b × 15 Mb/s, p.1). RX는 4 pJ/b 적분형 수신기 (p.1).
 
 ## 관련 페이지
+- [[concepts/ppm-family]]
+- [[concepts/integ-rx]]
 - [[concepts/eqs-hbc]]
 - [[concepts/adiabatic-resonant-driving]]
 - [[metrics/energy-per-bit]]

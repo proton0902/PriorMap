@@ -30,6 +30,9 @@ relation: prior-art
 > TX 3.1 pJ/b는 칩 측정값이 아니라 AWG로 만든 신호에 1 V 송신 전압을 가정해 계산한 추정값입니다 (p.11–12). TRX 6.3 = RX 측정 3.2 + TX 추정 3.1 (p.12).
 
 ## 관련 페이지
+- [[concepts/time-domain-interference]]
+- [[concepts/integ-rx]]
+- [[concepts/cdr]]
 - [[concepts/energy-per-bit-scope]]
 - [[concepts/eqs-hbc]]
 - [[concepts/carrierless-broadband]]

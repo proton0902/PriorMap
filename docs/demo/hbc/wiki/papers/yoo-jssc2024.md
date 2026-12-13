@@ -29,6 +29,7 @@ relation: prior-art
 > 센서 노드 업링크. 같은 전극으로 BCP(40 MHz)와 동시 동작. TX 전력은 그림(Fig.14)에만 있음.
 
 ## 관련 페이지
+- [[concepts/self-interference]]
 - [[concepts/concurrent-bcp-bcc]]
 - [[concepts/body-coupled-powering]]
 - [[concepts/multi-node-access]]

@@ -30,5 +30,8 @@ relation: prior-art
 > IEEE 802.15.6 대응.
 
 ## 관련 페이지
+- [[concepts/double-fsk]]
+- [[concepts/channel-gain-compensation]]
+- [[concepts/lna]]
 - [[metrics/energy-per-bit]]
 - [[groups/hjyoo]] : 소속 연구 그룹

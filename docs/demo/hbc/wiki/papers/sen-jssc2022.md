@@ -31,6 +31,9 @@ relation: prior-art
 > 전력 전달(BCP)과 통신 동시.
 
 ## 관련 페이지
+- [[concepts/channel-gain-compensation]]
+- [[concepts/rectifier]]
+- [[concepts/resonant-tx]]
 - [[concepts/eqs-hbc]]
 - [[concepts/concurrent-bcp-bcc]]
 - [[concepts/body-coupled-powering]]

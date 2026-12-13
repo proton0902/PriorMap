@@ -164,6 +164,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,42%);gap:0;he
 h1{font:700 25px/1.35 "Open Sans","Noto Sans KR",sans-serif;margin:8px 0 10px}
 h2{font-size:18px;margin:22px 0 8px}
 .lead{color:var(--muted);max-width:720px}
+.fomExplain{max-width:820px;margin:10px 0 8px;padding:10px 14px;border-left:4px solid var(--accent);background:var(--accent-soft);color:var(--text);font-size:14px;line-height:1.6}
 .controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0 10px;font-size:14px}
 .controls label{display:inline-flex;align-items:center;gap:6px}
 .controls input[type=number]{width:72px;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
@@ -316,7 +317,7 @@ table.fom td .cite{font-weight:700}
         <summary><h2>PriorMap은 무엇인가요?</h2><span class="tog"></span></summary>
         <div class="cols">
           <div><b class="k">문제</b>반도체 칩을 연구하는 사람은 새 칩을 발표할 때, 이미 발표된 칩 수십 개와 성능을 한 표로 비교해야 합니다. 그런데 논문마다 성능을 재는 기준이 달라, 수십 편을 직접 읽고 맞추는 데 며칠이 걸리고 실수하기 쉽습니다.</div>
-          <div><b class="k">방법</b>학교 <b>ChatGPT Edu</b>의 AI 에이전트 <b>Codex</b>가 논문 PDF를 읽고, 숫자 하나하나에 <b>원문 쪽 번호</b>를 붙여 정리합니다. 이 사이트는 그 숫자를 지도와 표로 그립니다.</div>
+          <div><b class="k">방법</b>PriorMap은 <b>LLM Wiki</b>로 구동됩니다(OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 방식). 학교 <b>ChatGPT Edu</b>의 AI 에이전트 <b>Codex</b>가 논문 PDF를 읽어 서로 연결된 위키로 정리하고, 숫자마다 <b>원문 쪽 번호</b>를 붙입니다. 이 사이트는 그 위키를 지도와 표로 그립니다.</div>
           <div><b class="k">검증</b>화면의 어떤 숫자든 누르면, 오른쪽 <b>근거 화면</b>에 그 숫자가 적힌 원문 쪽이 형광펜과 함께 열립니다. AI가 정리한 숫자를 사람이 바로 확인할 수 있습니다.</div>
         </div>
         <p class="foot">예시 데이터: <b>인체 통신</b>(사람 몸을 전선처럼 써서 웨어러블 기기끼리 데이터를 주고받는 기술) 칩 논문 50편. <button class="helpLink" type="button" data-help="terms">처음 보는 용어 풀이</button></p>
@@ -376,6 +377,7 @@ table.fom td .cite{font-weight:700}
     <div data-panel="table" hidden>
       <h1>Comparison Table: 근거가 달린 비교표</h1>
       <button class="whyBtn light" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
+      <div class="fomExplain"><b>FoM(Figure of Merit, 성능 지수)이란?</b> 칩의 성능은 속도(전송률), 에너지(pJ/b), 전력, 면적처럼 여러 숫자로 나뉩니다. FoM은 이것들을 <b>하나의 점수로 묶은 값</b>이라서 칩끼리 한 줄로 순위를 매길 수 있습니다. 이 표의 대표 FoM은 <b>pJ/b(1비트를 보내는 데 드는 에너지, 작을수록 좋음)</b>입니다. 단, 논문마다 자기 칩이 돋보이는 FoM을 고르기도 하므로, 아래 표는 같은 기준(TX/RX/TRX)끼리 나눠 비교합니다.</div>
       <p class="lead">모든 칸 아래에 원문 쪽 번호가 있습니다. 칸을 누르면 오른쪽에 그 쪽이 열립니다. <button class="helpLink" type="button" data-help="colors">글씨 색 읽는 법</button></p>
       <div class="controls"><div class="legend" id="tLegend" style="margin:0"></div><span class="spacer"></span><button class="btn" id="dlCsv" type="button">CSV 내려받기</button></div>
       <details class="fomBox"><summary><b>맞춤 FoM 만들기</b> <span class="small">ISSCC 비교표처럼 새 지표를 정의해 열로 추가하고 정렬합니다</span></summary>

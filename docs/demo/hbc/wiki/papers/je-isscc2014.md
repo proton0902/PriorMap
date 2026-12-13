@@ -31,6 +31,8 @@ relation: prior-art
 > RX는 9.02 mW (p.1).
 
 ## 관련 페이지
+- [[concepts/walsh-spread-spectrum]]
+- [[concepts/eq]]
 - [[concepts/carrierless-broadband]]
 - [[metrics/energy-per-bit]]
 - [[groups/je]] : 소속 연구 그룹
