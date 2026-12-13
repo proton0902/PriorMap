@@ -1,7 +1,7 @@
 [
 {
 "id": "yoo-sciadv2026",
-"cite": "J. S. Y. Tan et al., Sci. Adv. 2026",
+"cite": "J. S. Y. Tan, Sci. Adv. 2026",
 "cat": "power",
 "title": "SkinECG: An orthogonal remote powering wearable skin-like sensor",
 "venue": "Science Advances",
@@ -31,7 +31,7 @@
 },
 {
 "id": "yoo-ojsscs2025",
-"cite": "J. S. Y. Tan et al., OJ-SSCS 2025",
+"cite": "J. S. Y. Tan, OJ-SSCS 2025",
 "cat": "power",
 "title": "A 0.5 nJ/Conversion Self-Resetting Energy-Autonomous Multi-Node Temperature Sensor With Hybrid Energy Harvesting",
 "venue": "IEEE OJ-SSCS",
@@ -71,7 +71,7 @@
 },
 {
 "id": "yoo-natelec2021",
-"cite": "J. Li et al., Nat. Electron. 2021",
+"cite": "J. Li, Nat. Electron. 2021",
 "cat": "power",
 "title": "Body-coupled power transmission and energy harvesting",
 "venue": "Nature Electronics",
@@ -106,7 +106,7 @@
 },
 {
 "id": "yoo-tbiocas2020",
-"cite": "J. Li et al., TBioCAS 2020",
+"cite": "J. Li, TBioCAS 2020",
 "cat": "power",
 "title": "Body-Area Powering With Human Body-Coupled Power Transmission and Energy Harvesting ICs",
 "venue": "IEEE TBioCAS",
@@ -136,7 +136,7 @@
 },
 {
 "id": "yoo-isscc2020",
-"cite": "J. Li et al., ISSCC 2020",
+"cite": "J. Li, ISSCC 2020",
 "cat": "power",
 "title": "Human-Body-Coupled Power-Delivery and Ambient-Energy-Harvesting ICs for a Full-Body-Area Power Sustainability",
 "venue": "ISSCC",
@@ -161,7 +161,7 @@
 },
 {
 "id": "yoo-esscirc2021",
-"cite": "Y. Dong et al., ESSCIRC 2021",
+"cite": "Y. Dong, ESSCIRC 2021",
 "cat": "power",
 "title": "Body-Coupled Power Transceiver with Node-Specific Body-Area Powering",
 "venue": "ESSCIRC",
@@ -196,7 +196,7 @@
 },
 {
 "id": "yoo-vlsi2023",
-"cite": "J. Li et al., VLSI 2023",
+"cite": "J. Li, VLSI 2023",
 "cat": "comm",
 "title": "Wireless Body-Area Network Transceiver ICs with Concurrent Body-Coupled Powering and Communication using Single Electrode",
 "venue": "VLSI Symposium",
@@ -226,7 +226,7 @@
 },
 {
 "id": "yoo-jssc2014",
-"cite": "N. Desai et al., JSSC 2014",
+"cite": "N. Desai, JSSC 2014",
 "cat": "comm",
 "title": "A Scalable, 2.9 mW, 1 Mb/s e-Textiles Body Area Network Transceiver With Remotely-Powered Nodes and Bi-Directional Data Communication",
 "venue": "JSSC",
@@ -261,7 +261,7 @@
 },
 {
 "id": "hjyoo-jssc2010",
-"cite": "J. Yoo et al., JSSC 2010",
+"cite": "J. Yoo, JSSC 2010",
 "cat": "power",
 "title": "A 5.2 mW Self-Configured Wearable Body Sensor Network Controller and a 12 µW Wirelessly Powered Sensor for a Continuous Health Monitoring System",
 "venue": "JSSC",
@@ -291,7 +291,7 @@
 },
 {
 "id": "hjyoo-isscc2018",
-"cite": "J. Jang et al., ISSCC 2018",
+"cite": "J. Jang, ISSCC 2018",
 "cat": "comm",
 "title": "4-Camera VGA-Resolution Capsule Endoscope with 80Mb/s Body-Channel Communication Transceiver and Sub-cm Range Capsule Localization",
 "venue": "ISSCC",
@@ -311,7 +311,7 @@
 },
 {
 "id": "je-tmtt2014a",
-"cite": "C. K. Ho et al., TMTT 2014",
+"cite": "C. K. Ho, TMTT 2014",
 "cat": "comm",
 "title": "High Bandwidth Efficiency and Low Power Consumption Walsh Code Implementation Methods for Body Channel Communication",
 "venue": "IEEE TMTT",
@@ -346,7 +346,7 @@
 },
 {
 "id": "je-tmtt2014b",
-"cite": "V. V. Kulkarni et al., TMTT 2014",
+"cite": "V. V. Kulkarni, TMTT 2014",
 "cat": "comm",
 "title": "A Reference-Less Injection-Locked Clock-Recovery Scheme for Multilevel-Signaling-Based Wideband BCC Receivers",
 "venue": "IEEE TMTT",
@@ -376,7 +376,7 @@
 },
 {
 "id": "je-sscl2023",
-"cite": "H. Cho et al., SSCL 2023",
+"cite": "H. Cho, SSCL 2023",
 "cat": "power",
 "title": "An Intrabody Power Transfer System With Continuous Maximum Resonant Power Tracking",
 "venue": "IEEE SSC-L",
@@ -411,7 +411,7 @@
 },
 {
 "id": "je-vlsi2024",
-"cite": "H. Cho et al., VLSI 2024",
+"cite": "H. Cho, VLSI 2024",
 "cat": "power",
 "title": "An Intra-Body-Power-Transfer System Energized by an Electromagnetic Energy Harvester for Powering Wearable Sensor Nodes",
 "venue": "VLSI Symposium",
@@ -431,7 +431,7 @@
 },
 {
 "id": "jzhao-tbiocas2019",
-"cite": "J. Zhao et al., TBioCAS 2019",
+"cite": "J. Zhao, TBioCAS 2019",
 "cat": "comm",
 "title": "An Auto Loss Compensation System for Capacitive-Coupled Body Channel Communication",
 "venue": "IEEE TBioCAS",
@@ -451,7 +451,7 @@
 },
 {
 "id": "sen-ojsscs2026b",
-"cite": "L. Ding et al., OJ-SSCS 2026",
+"cite": "L. Ding, OJ-SSCS 2026",
 "cat": "comm",
 "title": "e-NFC: A Hardware-Enforced Mutual Authentication Architecture for ULP Wearables Using Capacitive EQS-HBC",
 "venue": "IEEE OJ-SSCS",
@@ -481,7 +481,7 @@
 },
 {
 "id": "sen-natelec2023",
-"cite": "B. Chatterjee et al., Nat. Electron. 2023",
+"cite": "B. Chatterjee, Nat. Electron. 2023",
 "cat": "comm",
 "title": "Biphasic quasistatic brain communication for energy-efficient wireless neural implants",
 "venue": "Nature Electronics",
@@ -511,7 +511,7 @@
 },
 {
 "id": "sen-ncomeng2025",
-"cite": "S. Sarkar et al., Commun. Eng. 2025",
+"cite": "S. Sarkar, Commun. Eng. 2025",
 "cat": "channel",
 "title": "Body-resonance: transmission line-like wireless links enabling high-speed wearable communication",
 "venue": "Communications Engineering",
@@ -536,7 +536,7 @@
 },
 {
 "id": "sen-arxiv2024",
-"cite": "A. Datta et al., arXiv 2024",
+"cite": "A. Datta, arXiv 2024",
 "cat": "power",
 "title": "Step-to-Charge: mW-scale power transfer to on-body devices for long channel (>1m) with EQS Resonant Human Body Powering",
 "venue": "arXiv",
@@ -556,7 +556,7 @@
 },
 {
 "id": "sen-tbe2025a",
-"cite": "L. Ding et al., TBME 2025",
+"cite": "L. Ding, TBME 2025",
 "cat": "power",
 "title": "Biophysical Modeling of Capacitive Electro-Quasistatic Human Body Powering",
 "venue": "IEEE TBME",
@@ -570,7 +570,7 @@
 },
 {
 "id": "sen-scirep2019",
-"cite": "D. Das et al., Sci. Rep. 2019",
+"cite": "D. Das, Sci. Rep. 2019",
 "cat": "channel",
 "title": "Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication",
 "venue": "Scientific Reports",
@@ -595,7 +595,7 @@
 },
 {
 "id": "sen-scirep2021",
-"cite": "M. Nath et al., Sci. Rep. 2021",
+"cite": "M. Nath, Sci. Rep. 2021",
 "cat": "channel",
 "title": "Inter-body coupling in electro-quasistatic human body communication: theory and analysis of security and interference properties",
 "venue": "Scientific Reports",
@@ -615,7 +615,7 @@
 },
 {
 "id": "sen-tbe2019",
-"cite": "S. Maity et al., TBME 2019",
+"cite": "S. Maity, TBME 2019",
 "cat": "channel",
 "title": "Bio-Physical Modeling, Characterization, and Optimization of Electro-Quasistatic Human Body Communication",
 "venue": "IEEE TBME",
@@ -635,7 +635,7 @@
 },
 {
 "id": "sen-tbe2020",
-"cite": "S. Maity et al., TBME 2020",
+"cite": "S. Maity, TBME 2020",
 "cat": "channel",
 "title": "On the Safety of Human Body Communication",
 "venue": "IEEE TBME",
@@ -649,7 +649,7 @@
 },
 {
 "id": "sen-tbe2021",
-"cite": "A. Datta et al., TBME 2021",
+"cite": "A. Datta, TBME 2021",
 "cat": "channel",
 "title": "Advanced Biophysical Model to Capture Channel Variability for EQS Capacitive HBC",
 "venue": "IEEE TBME",
@@ -663,7 +663,7 @@
 },
 {
 "id": "sen-tbe2025b",
-"cite": "S. Sarkar et al., TBME 2025",
+"cite": "S. Sarkar, TBME 2025",
 "cat": "channel",
 "title": "Effect of nearby Metals on Electro-Quasistatic Human Body Communication",
 "venue": "IEEE TBME",
@@ -688,7 +688,7 @@
 },
 {
 "id": "sen-tcas2020",
-"cite": "M. Nath et al., TCAS-II 2020",
+"cite": "M. Nath, TCAS-II 2020",
 "cat": "channel",
 "title": "Toward Understanding the Return Path Capacitance in Capacitive Human Body Communication",
 "venue": "IEEE TCAS-II",
@@ -708,7 +708,7 @@
 },
 {
 "id": "sen-toap2025",
-"cite": "Q. Huang et al., TAP 2025",
+"cite": "Q. Huang, TAP 2025",
 "cat": "channel",
 "title": "Enhancing Physical Security of Body Resonance Human Body Communication",
 "venue": "IEEE TAP",
