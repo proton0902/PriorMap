@@ -1,0 +1,766 @@
+{
+"yoo-jssc2024": {
+"process_nm": {
+"img": null,
+"loc": "p.1 · 왼쪽 단 23번째 줄",
+"how": "text",
+"term": "40-nm1"
+},
+"rate_bps": {
+"img": null,
+"loc": "p.10 · 왼쪽 단 11번째 줄",
+"how": "text",
+"term": "100kb/s"
+},
+"e_tx": {
+"img": null,
+"loc": "p.7 · Fig.14",
+"how": "fig",
+"term": "Fig.14."
+},
+"power_uW": {
+"img": null,
+"loc": "p.7 · Fig.14",
+"how": "fig",
+"term": "Fig.14."
+},
+"modulation": {
+"img": null,
+"loc": "p.3 · 왼쪽 단 19번째 줄",
+"how": "text",
+"term": "OOKdata"
+}
+},
+"yoo-jssc2017b": {
+"process_nm": {
+"img": "yoo-jssc2017b__process_nm.png",
+"loc": "p.1 · 왼쪽 단 29번째 줄",
+"how": "text",
+"term": "65-nmC"
+},
+"rate_bps": {
+"img": "yoo-jssc2017b__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 28번째 줄",
+"how": "text",
+"term": "2Mbps"
+},
+"e_tx": {
+"img": "yoo-jssc2017b__e_tx.png",
+"loc": "p.10 · Fig.25",
+"how": "fig",
+"term": "Fig.25."
+},
+"e_rx": {
+"img": "yoo-jssc2017b__e_rx.png",
+"loc": "p.10 · Fig.25",
+"how": "fig",
+"term": "Fig.25."
+},
+"power_uW": {
+"img": "yoo-jssc2017b__power_uW.png",
+"loc": "p.10 · Fig.25",
+"how": "fig",
+"term": "Fig.25."
+},
+"modulation": {
+"img": "yoo-jssc2017b__modulation.png",
+"loc": "p.1 · 왼쪽 단 10번째 줄",
+"how": "text",
+"term": "P-OFDM)TRX"
+},
+"area_mm2": {
+"img": "yoo-jssc2017b__area_mm2.png",
+"loc": "p.1 · 왼쪽 단 28번째 줄",
+"how": "text",
+"term": "0.54mm2T"
+}
+},
+"yoo-jssc2017a": {
+"process_nm": {
+"img": "yoo-jssc2017a__process_nm.png",
+"loc": "p.1 · 왼쪽 단 5번째 줄",
+"how": "text",
+"term": "65nmCM"
+},
+"rate_bps": {
+"img": "yoo-jssc2017a__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 25번째 줄",
+"how": "text",
+"term": "1Mbps"
+},
+"e_trx": {
+"img": "yoo-jssc2017a__e_trx.png",
+"loc": "p.1 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "1.4mW.I"
+},
+"power_uW": {
+"img": "yoo-jssc2017a__power_uW.png",
+"loc": "p.1 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "1.4mW.I"
+},
+"modulation": {
+"img": "yoo-jssc2017a__modulation.png",
+"loc": "p.1 · 왼쪽 단 9번째 줄",
+"how": "text",
+"term": "P-OFDM)tra"
+},
+"area_mm2": {
+"img": "yoo-jssc2017a__area_mm2.png",
+"loc": "p.1 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "2.13mm2w"
+}
+},
+"yoo-cicc2025": {
+"process_nm": {
+"img": "yoo-cicc2025__process_nm.png",
+"loc": "p.1 · 오른쪽 단 15번째 줄",
+"how": "text",
+"term": "180nmpr"
+},
+"e_trx": {
+"img": "yoo-cicc2025__e_trx.png",
+"loc": "p.1 · 오른쪽 단 46번째 줄",
+"how": "text",
+"term": "91µW,t"
+},
+"power_uW": {
+"img": "yoo-cicc2025__power_uW.png",
+"loc": "p.1 · 오른쪽 단 46번째 줄",
+"how": "text",
+"term": "91µW,t"
+},
+"modulation": {
+"img": "yoo-cicc2025__modulation.png",
+"loc": "p.2 · 왼쪽 단 53번째 줄",
+"how": "text",
+"term": "OOKCMex"
+}
+},
+"hjyoo-jssc2012": {
+"process_nm": {
+"img": "hjyoo-jssc2012__process_nm.png",
+"loc": "p.1 · 왼쪽 단 7번째 줄",
+"how": "text",
+"term": "0.18-mCM"
+},
+"rate_bps": {
+"img": "hjyoo-jssc2012__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 23번째 줄",
+"how": "text",
+"term": "10Mb/s"
+},
+"e_tx": {
+"img": "hjyoo-jssc2012__e_tx.png",
+"loc": "p.1 · 왼쪽 단 24번째 줄",
+"how": "text",
+"term": "0.2nJpe"
+},
+"e_rx": {
+"img": "hjyoo-jssc2012__e_rx.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "0.24-nJ/"
+},
+"power_uW": {
+"img": "hjyoo-jssc2012__power_uW.png",
+"loc": "p.1 · 왼쪽 단 22번째 줄",
+"how": "text",
+"term": "2mW,r"
+},
+"modulation": {
+"img": "hjyoo-jssc2012__modulation.png",
+"loc": "p.1 · 오른쪽 단 3번째 줄",
+"how": "text",
+"term": "Double-FSKModu"
+}
+},
+"hjyoo-jssc2016": {
+"process_nm": {
+"img": "hjyoo-jssc2016__process_nm.png",
+"loc": "p.1 · 왼쪽 단 9번째 줄",
+"how": "text",
+"term": "65nmCM"
+},
+"rate_bps": {
+"img": "hjyoo-jssc2016__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "80Mb/s"
+},
+"e_trx": {
+"img": "hjyoo-jssc2016__e_trx.png",
+"loc": "p.6 · 왼쪽 단 1번째 줄",
+"how": "text",
+"term": "79pJ/b"
+},
+"carrier": {
+"img": "hjyoo-jssc2016__carrier.png",
+"loc": "p.1 · 왼쪽 단 6번째 줄",
+"how": "text",
+"term": "160MHzd"
+},
+"modulation": {
+"img": "hjyoo-jssc2016__modulation.png",
+"loc": "p.1 · 왼쪽 단 15번째 줄",
+"how": "text",
+"term": "BPSKrece"
+}
+},
+"hjyoo-jssc2019": {
+"process_nm": {
+"img": "hjyoo-jssc2019__process_nm.png",
+"loc": "p.1 · 왼쪽 단 15번째 줄",
+"how": "text",
+"term": "65-nmC"
+},
+"rate_bps": {
+"img": "hjyoo-jssc2019__rate_bps.png",
+"loc": "p.4 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "80Mb/s"
+},
+"e_tx": {
+"img": "hjyoo-jssc2019__e_tx.png",
+"loc": "p.1 · 왼쪽 단 18번째 줄",
+"how": "text",
+"term": "1mW),"
+},
+"power_uW": {
+"img": "hjyoo-jssc2019__power_uW.png",
+"loc": "p.1 · 왼쪽 단 18번째 줄",
+"how": "text",
+"term": "1mW),"
+},
+"carrier": {
+"img": "hjyoo-jssc2019__carrier.png",
+"loc": "p.4 · 오른쪽 단 17번째 줄",
+"how": "text",
+"term": "160MHz("
+},
+"modulation": {
+"img": "hjyoo-jssc2019__modulation.png",
+"loc": "p.4 · 왼쪽 단 21번째 줄",
+"how": "text",
+"term": "QPSKmodu"
+}
+},
+"je-isscc2014": {
+"process_nm": {
+"img": "je-isscc2014__process_nm.png",
+"loc": "p.1 · 오른쪽 단 37번째 줄",
+"how": "text",
+"term": "65nmCM"
+},
+"rate_bps": {
+"img": "je-isscc2014__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "60Mb/s"
+},
+"e_tx": {
+"img": "je-isscc2014__e_tx.png",
+"loc": "p.1 · 왼쪽 단 3번째 줄",
+"how": "text",
+"term": "31pJ/b"
+},
+"e_rx": {
+"img": "je-isscc2014__e_rx.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "150pJ/b"
+},
+"power_uW": {
+"img": "je-isscc2014__power_uW.png",
+"loc": "p.1 · 오른쪽 단 40번째 줄",
+"how": "text",
+"term": "1.85mWan"
+},
+"modulation": {
+"img": "je-isscc2014__modulation.png",
+"loc": "p.1 · 왼쪽 단 30번째 줄",
+"how": "text",
+"term": "3-leveldire"
+}
+},
+"je-jssc2026": {
+"process_nm": {
+"img": "je-jssc2026__process_nm.png",
+"loc": "p.8 · 왼쪽 단 34번째 줄",
+"how": "text",
+"term": "180-nmC"
+},
+"rate_bps": {
+"img": "je-jssc2026__rate_bps.png",
+"loc": "p.1 · 오른쪽 단 9번째 줄",
+"how": "text",
+"term": "1Mbps"
+},
+"e_rx": {
+"img": "je-jssc2026__e_rx.png",
+"loc": "p.1 · 왼쪽 단 31번째 줄",
+"how": "text",
+"term": "0.495nJ/b"
+}
+},
+"bae-jssc2022": {
+"process_nm": {
+"img": "bae-jssc2022__process_nm.png",
+"loc": "p.1 · 왼쪽 단 35번째 줄",
+"how": "text",
+"term": "0.11-µmC"
+},
+"rate_bps": {
+"img": "bae-jssc2022__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 47번째 줄",
+"how": "text",
+"term": "20.48Mb/s"
+},
+"power_uW": {
+"img": "bae-jssc2022__power_uW.png",
+"loc": "p.1 · 왼쪽 단 49번째 줄",
+"how": "text",
+"term": "644µW,r"
+},
+"carrier": {
+"img": "bae-jssc2022__carrier.png",
+"loc": "p.2 · 오른쪽 단 35번째 줄",
+"how": "text",
+"term": "40.96MHz,"
+},
+"modulation": {
+"img": "bae-jssc2022__modulation.png",
+"loc": "p.1 · 왼쪽 단 45번째 줄",
+"how": "text",
+"term": "direct-digitalsign"
+},
+"area_mm2": {
+"img": "bae-jssc2022__area_mm2.png",
+"loc": "p.1 · 왼쪽 단 39번째 줄",
+"how": "text",
+"term": "4mm2,"
+}
+},
+"bae-asscc2021": {
+"process_nm": {
+"img": "bae-asscc2021__process_nm.png",
+"loc": "p.1 · 오른쪽 단 25번째 줄",
+"how": "text",
+"term": "180nmpr"
+},
+"rate_bps": {
+"img": "bae-asscc2021__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "10Mbps"
+},
+"e_tx": {
+"img": "bae-asscc2021__e_tx.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "46-pJ/"
+},
+"e_rx": {
+"img": "bae-asscc2021__e_rx.png",
+"loc": "p.1 · 오른쪽 단 34번째 줄",
+"how": "text",
+"term": "0.47nJ/b"
+},
+"power_uW": {
+"img": "bae-asscc2021__power_uW.png",
+"loc": "p.1 · 오른쪽 단 33번째 줄",
+"how": "text",
+"term": "460µWin"
+},
+"modulation": {
+"img": "bae-asscc2021__modulation.png",
+"loc": "p.1 · 왼쪽 단 113번째 줄",
+"how": "text",
+"term": "pulseswit"
+}
+},
+"bkim-esscirc2022": {
+"process_nm": {
+"img": "bkim-esscirc2022__process_nm.png",
+"loc": "p.1 · 오른쪽 단 2번째 줄",
+"how": "text",
+"term": "28nmCM"
+},
+"rate_bps": {
+"img": "bkim-esscirc2022__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 1번째 줄",
+"how": "text",
+"term": "50Mb/s"
+},
+"e_tx": {
+"img": "bkim-esscirc2022__e_tx.png",
+"loc": "p.4 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"e_rx": {
+"img": "bkim-esscirc2022__e_rx.png",
+"loc": "p.4 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"e_trx": {
+"img": "bkim-esscirc2022__e_trx.png",
+"loc": "p.4 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"power_uW": {
+"img": "bkim-esscirc2022__power_uW.png",
+"loc": "p.4 · 왼쪽 단 39번째 줄",
+"how": "text",
+"term": "5.1mW(1"
+},
+"modulation": {
+"img": "bkim-esscirc2022__modulation.png",
+"loc": "p.1 · 왼쪽 단 31번째 줄",
+"how": "text",
+"term": "NRZ)sig"
+},
+"area_mm2": {
+"img": "bkim-esscirc2022__area_mm2.png",
+"loc": "p.4 · 왼쪽 단 40번째 줄",
+"how": "text",
+"term": "0.036mm2."
+}
+},
+"jzhao-jssc2025": {
+"process_nm": {
+"img": "jzhao-jssc2025__process_nm.png",
+"loc": "p.1 · 왼쪽 단 21번째 줄",
+"how": "text",
+"term": "180-nmC"
+},
+"rate_bps": {
+"img": "jzhao-jssc2025__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 4번째 줄",
+"how": "text",
+"term": "40-Mbp"
+},
+"e_tx": {
+"img": "jzhao-jssc2025__e_tx.png",
+"loc": "p.8 · 왼쪽 단 22번째 줄",
+"how": "text",
+"term": "1242µWwi"
+},
+"e_rx": {
+"img": "jzhao-jssc2025__e_rx.png",
+"loc": "p.1 · 왼쪽 단 4번째 줄",
+"how": "text",
+"term": "9.5-pJ/"
+},
+"power_uW": {
+"img": "jzhao-jssc2025__power_uW.png",
+"loc": "p.8 · 왼쪽 단 22번째 줄",
+"how": "text",
+"term": "1242µWwi"
+},
+"modulation": {
+"img": "jzhao-jssc2025__modulation.png",
+"loc": "p.1 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "PAM-4modu"
+}
+},
+"sen-jssc2019": {
+"process_nm": {
+"img": "sen-jssc2019__process_nm.png",
+"loc": "p.1 · 왼쪽 단 26번째 줄",
+"how": "text",
+"term": "65-nmt"
+},
+"rate_bps": {
+"img": "sen-jssc2019__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "30-Mb/"
+},
+"e_tx": {
+"img": "sen-jssc2019__e_tx.png",
+"loc": "p.12 · 왼쪽 단 16번째 줄",
+"how": "text",
+"term": "3.1pJ/b"
+},
+"e_rx": {
+"img": "sen-jssc2019__e_rx.png",
+"loc": "p.11 · 오른쪽 단 25번째 줄",
+"how": "text",
+"term": "3.27pJ/b"
+},
+"e_trx": {
+"img": "sen-jssc2019__e_trx.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "6.3-pJ/"
+}
+},
+"sen-isscc2022": {
+"process_nm": {
+"img": "sen-isscc2022__process_nm.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "65nm63"
+},
+"rate_bps": {
+"img": "sen-isscc2022__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "15Mbps"
+},
+"e_tx": {
+"img": "sen-isscc2022__e_tx.png",
+"loc": "p.1 · 왼쪽 단 61번째 줄",
+"how": "text",
+"term": "4.2pJ/b"
+},
+"e_rx": {
+"img": "sen-isscc2022__e_rx.png",
+"loc": "p.1 · 왼쪽 단 70번째 줄",
+"how": "text",
+"term": "4pJ/b"
+},
+"power_uW": {
+"img": "sen-isscc2022__power_uW.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "63.3µW15"
+},
+"modulation": {
+"img": "sen-isscc2022__modulation.png",
+"loc": "p.1 · 왼쪽 단 50번째 줄",
+"how": "text",
+"term": "CPPM),wh"
+}
+},
+"sen-jssc2021": {
+"process_nm": {
+"img": "sen-jssc2021__process_nm.png",
+"loc": "p.8 · 왼쪽 단 10번째 줄",
+"how": "text",
+"term": "65-nmt"
+},
+"rate_bps": {
+"img": "sen-jssc2021__rate_bps.png",
+"loc": "p.1 · 오른쪽 단 2번째 줄",
+"how": "text",
+"term": "1–10-"
+},
+"e_trx": {
+"img": "sen-jssc2021__e_trx.png",
+"loc": "p.1 · 왼쪽 단 3번째 줄",
+"how": "text",
+"term": "415-nW1"
+},
+"power_uW": {
+"img": "sen-jssc2021__power_uW.png",
+"loc": "p.1 · 왼쪽 단 3번째 줄",
+"how": "text",
+"term": "415-nW1"
+}
+},
+"sen-jssc2022": {
+"process_nm": {
+"img": "sen-jssc2022__process_nm.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "65-nmE"
+},
+"rate_bps": {
+"img": "sen-jssc2022__rate_bps.png",
+"loc": "p.10 · 오른쪽 단 2번째 줄",
+"how": "text",
+"term": "20-kbp"
+},
+"e_tx": {
+"img": "sen-jssc2022__e_tx.png",
+"loc": "p.10 · 오른쪽 단 17번째 줄",
+"how": "text",
+"term": "2.19-µWp"
+},
+"e_rx": {
+"img": "sen-jssc2022__e_rx.png",
+"loc": "p.10 · 오른쪽 단 2번째 줄",
+"how": "text",
+"term": "20-kbp"
+},
+"power_uW": {
+"img": "sen-jssc2022__power_uW.png",
+"loc": "p.10 · 오른쪽 단 17번째 줄",
+"how": "text",
+"term": "2.19-µWp"
+},
+"area_mm2": {
+"img": "sen-jssc2022__area_mm2.png",
+"loc": "p.9 · 오른쪽 단 7번째 줄",
+"how": "text",
+"term": "0.13mm2i"
+}
+},
+"sen-cicc2026": {
+"process_nm": {
+"img": "sen-cicc2026__process_nm.png",
+"loc": "p.1 · 왼쪽 단 23번째 줄",
+"how": "text",
+"term": "65nm,a"
+},
+"rate_bps": {
+"img": "sen-cicc2026__rate_bps.png",
+"loc": "p.3 · 오른쪽 단 57번째 줄",
+"how": "text",
+"term": "10Mbps"
+},
+"e_tx": {
+"img": "sen-cicc2026__e_tx.png",
+"loc": "p.3 · 오른쪽 단 20번째 줄",
+"how": "text",
+"term": "31.1pJ/b"
+},
+"modulation": {
+"img": "sen-cicc2026__modulation.png",
+"loc": "p.1 · 오른쪽 단 41번째 줄",
+"how": "text",
+"term": "OOKModu"
+},
+"area_mm2": {
+"img": "sen-cicc2026__area_mm2.png",
+"loc": "p.2 · 오른쪽 단 7번째 줄",
+"how": "text",
+"term": "0.008mm2I"
+}
+},
+"sen-ojsscs2026": {
+"process_nm": {
+"img": null,
+"loc": "p.1 · 오른쪽 단 6번째 줄",
+"how": "text",
+"term": "65nmCM"
+},
+"rate_bps": {
+"img": null,
+"loc": "p.1 · 왼쪽 단 5번째 줄",
+"how": "text",
+"term": "50Mbps"
+},
+"e_rx": {
+"img": null,
+"loc": "p.1 · 오른쪽 단 18번째 줄",
+"how": "text",
+"term": "4.5pJ/b"
+},
+"area_mm2": {
+"img": null,
+"loc": "p.1 · 왼쪽 단 20번째 줄",
+"how": "text",
+"term": "0.04mm2."
+}
+},
+"saligane-cicc2026": {
+"process_nm": {
+"img": "saligane-cicc2026__process_nm.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "16nm2."
+},
+"rate_bps": {
+"img": "saligane-cicc2026__rate_bps.png",
+"loc": "p.1 · 오른쪽 단 3번째 줄",
+"how": "text",
+"term": "15Mbps"
+},
+"e_tx": {
+"img": "saligane-cicc2026__e_tx.png",
+"loc": "p.1 · 왼쪽 단 11번째 줄",
+"how": "text",
+"term": "0.84pJ/b"
+},
+"e_rx": {
+"img": "saligane-cicc2026__e_rx.png",
+"loc": "p.1 · 왼쪽 단 12번째 줄",
+"how": "text",
+"term": "3.2pJ/b"
+},
+"modulation": {
+"img": "saligane-cicc2026__modulation.png",
+"loc": "p.1 · 왼쪽 단 14번째 줄",
+"how": "text",
+"term": "DMPPM),op"
+}
+},
+"hjyoo-jssc2020": {
+"process_nm": {
+"img": "hjyoo-jssc2020__process_nm.png",
+"loc": "p.5 · Table I",
+"how": "table",
+"term": "TABLEI"
+},
+"rate_bps": {
+"img": "hjyoo-jssc2020__rate_bps.png",
+"loc": "p.5 · Table I",
+"how": "table",
+"term": "TABLEI"
+},
+"e_trx": {
+"img": "hjyoo-jssc2020__e_trx.png",
+"loc": "p.5 · Table I",
+"how": "table",
+"term": "TABLEI"
+},
+"power_uW": {
+"img": "hjyoo-jssc2020__power_uW.png",
+"loc": "p.5 · Table I",
+"how": "table",
+"term": "TABLEI"
+},
+"carrier": {
+"img": "hjyoo-jssc2020__carrier.png",
+"loc": "p.4 · 왼쪽 단 11번째 줄",
+"how": "text",
+"term": "168-MHz"
+},
+"modulation": {
+"img": "hjyoo-jssc2020__modulation.png",
+"loc": "p.1 · 왼쪽 단 15번째 줄",
+"how": "text",
+"term": "QPSKmodu"
+}
+},
+"je-vlsi2025": {
+"process_nm": {
+"img": "je-vlsi2025__process_nm.png",
+"loc": "p.3 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"rate_bps": {
+"img": "je-vlsi2025__rate_bps.png",
+"loc": "p.1 · 왼쪽 단 17번째 줄",
+"how": "text",
+"term": "8Mbps"
+},
+"e_tx": {
+"img": "je-vlsi2025__e_tx.png",
+"loc": "p.3 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"e_rx": {
+"img": "je-vlsi2025__e_rx.png",
+"loc": "p.3 · Table I",
+"how": "table",
+"term": "TABLE"
+},
+"modulation": {
+"img": "je-vlsi2025__modulation.png",
+"loc": "p.1 · 왼쪽 단 2번째 줄",
+"how": "text",
+"term": "16-QAM-bas"
+}
+}
+}

@@ -215,6 +215,8 @@ table.fom tr.sel td{background:var(--info-soft)}
 #evBody{flex:1;min-height:0;position:relative}
 #evBody iframe{width:100%;height:100%;border:0;background:#525659}
 .evEmpty{padding:28px 22px;color:var(--muted)}
+.evSnip{padding:16px}.evSnip img{max-width:100%;border:1px solid var(--line);background:#fff;display:block;margin:8px 0}.snipHead{font-size:14px}
+#evVals .loc{font-size:11.5px;color:var(--info);margin-left:4px;white-space:nowrap}
 .evEmpty h3{color:var(--text);margin:0 0 8px;font-size:16px}
 .evEmpty .big{font-size:40px;font-weight:700;color:var(--text);line-height:1;margin:14px 0 4px}
 .steps{counter-reset:s;list-style:none;padding:0}
@@ -785,22 +787,25 @@ $("dlCsv").onclick = function(){
 var FIELDS = [["process_nm","공정"," nm"],["rate_bps","전송률",""],["e_tx","TX(송신기)"," pJ/b"],["e_rx","RX(수신기)"," pJ/b"],["e_trx","TRX·시스템"," pJ/b"],["power_uW","전력",""],["modulation","변조",""],["carrier","반송파",""],["area_mm2","면적"," mm²"]];
 function rowById(id){ return S.rows.filter(function(r){ return r.id===id; })[0] || (S.extra||{})[id]; }
 var HL = {};   // highlights.json: id -> field -> text to mark
+var SNIP = {}; // snip.json: id -> field -> {loc, img}
 function openEvidence(id, page, key){
   var r = rowById(id); if (!r) return;
   if (!page && r.facts && r.facts.length) page = r.facts[0].page;
   S.sel = id; drawMap(); drawTable();
   if (location.hash !== "#ev="+id+":"+(page||"")) history.replaceState(null,"","#ev="+id+":"+(page||""));
   var url = pdfURLof(r), oa = !!url;
+  if (!oa && !key && SNIP[id]){ for (var fi=0; fi<FIELDS.length; fi++){ var sk=SNIP[id][FIELDS[fi][0]]; if (r[FIELDS[fi][0]] && sk && sk.img){ key = FIELDS[fi][0]; break; } } }
   $("evHead").innerHTML = '<div class="c">'+esc(citeOf(r))+'</div><div class="t">'+esc(r.title||r.short)+'</div><div class="m">'+esc(GROUP_NAME[r.group]||r.group||"")+' 계열 · '+esc(r.venue)+' '+esc(r.year)
     +(r.doi?' · <a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">doi:'+esc(r.doi)+'</a>':'')+'</div>'
     +(oa ? '<div class="evBanner oa"><b>공개 논문 · '+esc(r.access||"")+'</b>아래 숫자를 누르면 원문에서 그 숫자가 적힌 곳에 형광펜이 칠해집니다.</div>'
-         : '<div class="evBanner closed"><b>구독 논문: PDF는 공개하지 않습니다</b>여기에는 수치, 쪽 번호, '+(r.doi?'DOI':'서지 정보(DOI 미등록)')+'만 남겨 두었습니다. 원문은 소속 기관 구독으로 '+(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">출판사 페이지</a>':'학회 프로시딩')+'에서 확인하세요.</div>')
+         : '<div class="evBanner closed"><b>구독 논문: 전체 PDF는 공개하지 않습니다</b>아래 숫자를 누르면 그 숫자가 적힌 원문 부분만 잘라 보여 줍니다. 전체 원문은 소속 기관 구독으로 '+(r.doi?'<a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">출판사 페이지</a>':'학회 프로시딩')+'에서 확인하세요.</div>')
     +'<div id="evVals"></div>'
     +(r.note?'<div class="m" style="margin-top:8px">⚠ '+esc(r.note)+'</div>':'');
   var vals = $("evVals");
   function chip(label, shown, s, k, pg){
     var b = document.createElement("button"); b.type="button"; if (oa) b.classList.add("oa");
-    b.innerHTML = label+' <b>'+esc(shown)+'</b> <span class="src '+srcClass(s)+'" style="display:inline">'+esc(s)+'</span>'+(oa?'<span class="pdfb">PDF</span>':'');
+    var lc = SNIP[id] && SNIP[id][k] ? SNIP[id][k].loc : '';
+    b.innerHTML = label+' <b>'+esc(shown)+'</b> <span class="src '+srcClass(s)+'" style="display:inline">'+esc(s)+'</span>'+(lc?' <span class="loc">'+esc(lc)+'</span>':'')+(oa?'<span class="pdfb">PDF</span>':'');
     if (key===k) b.classList.add("on");
     b.onclick = function(){ openEvidence(id, pg, k); };
     vals.appendChild(b);
@@ -817,7 +822,12 @@ function openEvidence(id, page, key){
   if (oa){
     var term = key && HL[id] ? HL[id][key] : null;
     if (!term && key){ var f2 = (r.facts||[]).filter(function(f){ return f.k===key; })[0]; if (f2) term = f2.v; }
-    showPDF(url, page||1, term, r);
+    PV.key = key; showPDF(url, page||1, term, r);
+  } else if (key && SNIP[id] && SNIP[id][key] && SNIP[id][key].img){
+    var sn = SNIP[id][key];
+    body.innerHTML = '<div class="evSnip"><div class="snipHead">원문 발췌 · <b>'+esc(sn.loc)+'</b>'+(sn.how==='text'?' · <mark>노란 상자</mark> = 숫자가 적힌 곳':'')+'</div>'
+      + '<img src="'+S.base+'snip/'+esc(sn.img)+'" alt="원문 '+esc(sn.loc)+' 발췌">'
+      + '<p class="small">구독 논문이라 전체 PDF는 공개하지 않고, 숫자가 적힌 부분만 인용 목적으로 잘라 보여 줍니다. © '+esc(citeOf(r))+(r.doi?' · <a href="https://doi.org/'+esc(r.doi)+'" target="_blank" rel="noopener">출판사 페이지</a>':'')+'</p></div>';
   } else {
     body.innerHTML = '<div class="evEmpty"><h3>원문은 여기서 열지 않습니다</h3>'
       + '<div class="big">'+(page? "p."+page : "쪽 정보 없음")+'</div><div>이 값이 적힌 위치</div>'
@@ -870,7 +880,7 @@ async function renderPV(){
   if (tok !== PV.tok) return;
   box.innerHTML = ""; box.appendChild(cv);
   $("pvNum").textContent = "p."+PV.page+" / "+PV.doc.numPages;
-  var cr = rowById(S.sel); if ($("pvNow")) $("pvNow").innerHTML = '지금 보는 근거: <b>'+esc(cr ? citeOf(cr) : "")+'</b> 논문 원문 <b>'+PV.page+'쪽</b>'+(PV.term ? ' · <mark>노란 형광펜</mark> = 숫자가 적힌 곳' : '');
+  var cr = rowById(S.sel); if ($("pvNow")) $("pvNow").innerHTML = '지금 보는 근거: <b>'+esc(cr ? citeOf(cr) : "")+'</b> 논문 원문 <b>'+PV.page+'쪽</b>'+(PV.term ? ' · <mark>노란 형광펜</mark> = 숫자가 적힌 곳' : '')+(PV.key && SNIP[S.sel] && SNIP[S.sel][PV.key] ? ' · <span style="color:var(--info)">'+esc(SNIP[S.sel][PV.key].loc)+'</span>' : '');
   var msg = "", first = null;
   if (PV.term){
     var tc = await pg.getTextContent(), full = "", map = [];
@@ -1189,6 +1199,7 @@ async function loadDemo(){
     S.lib = lib; S.extra = {};
     lib.forEach(function(e){ e.facts = (e.nums||[]).map(function(n,i){ return {k:"f"+i, label:n.label, v:n.v, page:pageOf(n.src)||1, src:n.src}; }); S.extra[e.id] = e; });
     try { HL = await (await fetch(S.base+"highlights.json")).json(); } catch(e){ HL = {}; }
+    try { SNIP = await (await fetch(S.base+"snip.json")).json(); } catch(e){ SNIP = {}; }
     try { S.cited = await (await fetch(S.base+"cited.json", {cache:"no-cache"})).json(); } catch(e){ S.cited = []; }
     try { S.circ = await (await fetch(S.base+"circuits.json", {cache:"no-cache"})).json(); $("nCirc").textContent = S.circ.length; } catch(e){ S.circ = []; }
     setRows(rows); loadQA(); drawStats(); drawList();
