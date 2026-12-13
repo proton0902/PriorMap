@@ -24,5 +24,6 @@ tags: [paper, power]
 | 공정 | 40 nm 1P8M CMOS | [p.1](https://proton0902.github.io/llm-wiki-kit-ChatGPT-Edu/priormap.html?demo=hbc#ev=yoo-tbiocas2020:1) |
 
 ## 관련 페이지
+- [[concepts/rectifier]]
 - [[concepts/body-coupled-powering]]
 - [[groups/yoo]] : 소속 연구 그룹

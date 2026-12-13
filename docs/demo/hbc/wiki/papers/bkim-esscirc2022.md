@@ -32,6 +32,8 @@ relation: prior-art
 > 움직이는 몸(0.75 cycle/s) 채널에서 측정.
 
 ## 관련 페이지
+- [[concepts/cdr]]
+- [[concepts/eq]]
 - [[concepts/carrierless-broadband]]
 - [[metrics/energy-per-bit]]
 - [[groups/bkim]] : 소속 연구 그룹

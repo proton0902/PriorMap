@@ -29,6 +29,8 @@ relation: prior-art
 > 전송률 200 kb/s–2 Mb/s 가변. pJ/b는 최대 전송률 기준 계산값.
 
 ## 관련 페이지
+- [[concepts/freq-band-choice]]
+- [[concepts/lna]]
 - [[concepts/p-ofdm]]
 - [[metrics/energy-per-bit]]
 - [[groups/yoo]] : 소속 연구 그룹

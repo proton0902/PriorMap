@@ -27,6 +27,9 @@ relation: prior-art
 > 4노드 TDMA 업링크.
 
 ## 관련 페이지
+- [[concepts/channel-gain-compensation]]
+- [[concepts/exg-coexistence]]
+- [[concepts/lna]]
 - [[concepts/multi-node-access]]
 - [[metrics/energy-per-bit]]
 - [[groups/je]] : 소속 연구 그룹

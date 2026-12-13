@@ -24,5 +24,8 @@ tags: [paper, comm]
 | 공정 | 65 nm CMOS | p.1 |
 
 ## 관련 페이지
+- [[concepts/walsh-spread-spectrum]]
+- [[concepts/injection-locking]]
+- [[concepts/cdr]]
 - [[concepts/carrierless-broadband]]
 - [[groups/je]] : 소속 연구 그룹

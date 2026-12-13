@@ -22,5 +22,6 @@ tags: [paper, comm]
 | 보상 대상 역방향 경로 손실 | 최대 −40 dB | p.1 |
 
 ## 관련 페이지
+- [[concepts/channel-gain-compensation]]
 - [[concepts/hbc-channel-model]]
 - [[groups/jzhao]] : 소속 연구 그룹

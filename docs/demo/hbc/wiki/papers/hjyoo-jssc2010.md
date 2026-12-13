@@ -24,5 +24,6 @@ tags: [paper, power]
 | 컨트롤러 전력 | 5.2 mW | p.1 |
 
 ## 관련 페이지
+- [[concepts/rectifier]]
 - [[concepts/body-coupled-powering]]
 - [[groups/hjyoo]] : 소속 연구 그룹

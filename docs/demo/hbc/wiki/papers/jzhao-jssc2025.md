@@ -30,6 +30,8 @@ relation: prior-art
 > 제목의 9.5 pJ/b는 RX만의 값.
 
 ## 관련 페이지
+- [[concepts/multilevel-mod]]
+- [[concepts/eq]]
 - [[concepts/energy-per-bit-scope]]
 - [[concepts/carrierless-broadband]]
 - [[metrics/energy-per-bit]]

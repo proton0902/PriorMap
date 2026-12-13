@@ -29,5 +29,6 @@ relation: prior-art
 > TX 12.5 pJ/b는 "<1 mW"에서 나눈 상한입니다. 학회판(ISSCC'18 p.1)은 TX 0.8–1.7 mW와 22 pJ/b로 보고 → 지도에서는 빈 기호로 표시하고 Pareto frontier 계산에서 뺍니다.
 
 ## 관련 페이지
+- [[concepts/injection-locking]]
 - [[metrics/energy-per-bit]]
 - [[groups/hjyoo]] : 소속 연구 그룹

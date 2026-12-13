@@ -28,5 +28,6 @@ relation: prior-art
 > p.4 "표준 모드 최대 1.313 Mb/s, ET 모드 21·84 Mb/s, 전체 효율 3.8 nJ/b와 136 pJ/b"를 표준/ET 모드 순서로 읽음. 별도 저전력 RX는 31 µW, 240 kb/s, 0.13 nJ/b (p.7).
 
 ## 관련 페이지
+- [[concepts/lna]]
 - [[metrics/energy-per-bit]]
 - [[groups/hjyoo]] : 소속 연구 그룹

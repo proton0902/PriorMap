@@ -29,5 +29,6 @@ relation: prior-art
 > 182 pJ/b는 ECG 프런트엔드·DC-DC를 포함한 시스템 전력 91 µW를 비교표의 최대 전송률 500 kb/s로 나눈 값입니다. 측정 그림은 100 kb/s 기준이라 (p.2) 이 점은 낙관적입니다. SUSTech Jiamin Li 그룹과 공동(Yoo 공저).
 
 ## 관련 페이지
+- [[concepts/exg-coexistence]]
 - [[metrics/energy-per-bit]]
 - [[groups/yoo]] : 소속 연구 그룹

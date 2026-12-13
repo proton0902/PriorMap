@@ -16,7 +16,7 @@ type: index
 - [[answers/Q4-공정과-송신-에너지]]
 
 ## 개념
-- [[concepts/energy-per-bit-scope]] — pJ/b는 어디까지 센 값인가
+- [[concepts/energy-per-bit-scope]] — 비트당 에너지의 측정 범위 (TX·RX·TRX)
 - [[concepts/eqs-hbc]] — 전기준정적 HBC (EQS-HBC)
 - [[concepts/carrierless-broadband]] — 반송파 없는 광대역 전송
 - [[concepts/adiabatic-resonant-driving]] — 단열·공진 구동
@@ -26,6 +26,24 @@ type: index
 - [[concepts/hbc-channel-model]] — 인체 채널 모델·측정
 - [[concepts/hbc-physical-security]] — HBC 물리적 보안
 - [[concepts/p-ofdm]] — 의사 OFDM (P-OFDM)
+- [[concepts/walsh-spread-spectrum]] — Walsh 코드 확산 스펙트럼
+- [[concepts/double-fsk]] — 이중 FSK 변조
+- [[concepts/ppm-family]] — 펄스 위치 변조 (CPPM·DMPPM)
+- [[concepts/time-domain-interference]] — 시간 영역 간섭 제거
+- [[concepts/injection-locking]] — 주입 잠금·초재생 회로
+- [[concepts/channel-gain-compensation]] — 채널 이득 보상
+- [[concepts/self-interference]] — 자기 간섭 제거·접지 분리
+- [[concepts/exg-coexistence]] — 생체신호 측정과 통신의 공존
+- [[concepts/body-resonance]] — 신체 공진 HBC (BR-HBC)
+- [[concepts/freq-band-choice]] — 동작 주파수 선택
+- [[concepts/multilevel-mod]] — 다치 변조 (16-QAM·PAM-4)
+- [[concepts/node-adaptation]] — 노드별 전력·주파수 적응
+- [[concepts/lna]] — 저잡음 증폭기 (LNA)
+- [[concepts/integ-rx]] — 적분형 수신기
+- [[concepts/cdr]] — 클록·데이터 복원 (CDR)
+- [[concepts/eq]] — 등화기 (Equalizer·DFE)
+- [[concepts/rectifier]] — 정류기 (Rectifier)
+- [[concepts/resonant-tx]] — 공진 구동·인덕터
 
 ## 연구 그룹
 - [[groups/yoo]] — Jerald Yoo 계열

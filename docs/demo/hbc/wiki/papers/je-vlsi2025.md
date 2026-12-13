@@ -28,5 +28,8 @@ relation: prior-art
 > 채널 손실이 크면 OOK 2 Mb/s로 바꿈 (p.1, p.3 표). 같은 그룹 JSSC 2026(S.-I. Cheon)과 이어지는 다중 노드 ExG 시스템.
 
 ## 관련 페이지
+- [[concepts/exg-coexistence]]
+- [[concepts/multilevel-mod]]
+- [[concepts/multi-node-access]]
 - [[metrics/energy-per-bit]]
 - [[groups/je]] : 소속 연구 그룹
