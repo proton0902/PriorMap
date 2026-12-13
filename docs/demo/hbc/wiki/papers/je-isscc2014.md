@@ -21,7 +21,7 @@ relation: prior-art
 | 에너지/비트 · TX | 31 pJ/b | p.1 |
 | 에너지/비트 · RX | 150 pJ/b | p.1 |
 | 전력 (TX) | 1850 µW | p.1 |
-| 반송파/대역 | carrierless (40–80 MHz 대역) | p.1 |
+| 반송파/대역 | carrierless (40–80 MHz 대역) | Y. Jeon, VLSI 2019 p.2 Fig.8 비교표 (원문 본문엔 대역 숫자 없음) |
 | 변조 | 3-level Walsh code | p.1 |
 | 면적 | 0.072 mm² | p.1 (TX 0.24×0.3) |
 
