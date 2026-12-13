@@ -1,6 +1,6 @@
 [
  {
-  "cite": "J.-H. Lee et al., VLSI 2017",
+  "cite": "J.-H. Lee, VLSI 2017",
   "title": "A 16.6-pJ/b 150-Mb/s Body Channel Communication Transceiver with Decision Feedback Equalization Improving >200% Area Efficiency",
   "rate_bps": 150000000.0,
   "e_tx": 3.3,
@@ -9,10 +9,10 @@
   "coupling": "정전 결합 (capacitive), 20 cm, 움직임 없음",
   "via": "bkim-esscirc2022",
   "page": 4,
-  "note": "J. Ko et al., ESSCIRC 2022의 p.4 비교표와 참고문헌 [1]에서 읽은 값"
+  "note": "J. Ko, ESSCIRC 2022의 p.4 비교표와 참고문헌 [1]에서 읽은 값"
  },
  {
-  "cite": "Y. Jeon et al., VLSI 2019",
+  "cite": "Y. Jeon, VLSI 2019",
   "title": "A 100Mb/s Galvanically-Coupled Body-Channel-Communication Transceiver with 4.75pJ/b TX and 26.8pJ/b RX for Bionic Arms",
   "rate_bps": 100000000.0,
   "e_tx": 4.75,
@@ -21,6 +21,6 @@
   "coupling": "갈바닉 결합 (galvanic), 수 cm, 움직임 없음",
   "via": "bkim-esscirc2022",
   "page": 4,
-  "note": "J. Ko et al., ESSCIRC 2022의 p.4 비교표와 참고문헌 [7]에서 읽은 값. B. Chatterjee 외 CICC 2026 참고문헌 [14]에도 인용"
+  "note": "J. Ko, ESSCIRC 2022의 p.4 비교표와 참고문헌 [7]에서 읽은 값. B. Chatterjee 외 CICC 2026 참고문헌 [14]에도 인용"
  }
 ]
