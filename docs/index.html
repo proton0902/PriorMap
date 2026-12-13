@@ -907,7 +907,7 @@ async function renderPV(){
   a.addEventListener("toggle", function(){ try { localStorage.setItem("pm-about", a.open ? "open" : "closed"); } catch(e){} });
 })();
 function introPane(){
-  $("evBody").innerHTML = '<div class="evEmpty" id="evIntro"><h3>이곳은 근거 화면입니다</h3><p>왼쪽 지도의 점이나 표의 숫자를 누르면, 그 숫자가 적힌 <b>논문 원문 쪽</b>이 여기에 열리고 해당 글자에 <b>노란 형광펜</b>이 칠해집니다.</p><p>누구나 읽을 수 있는 공개 논문(Open Access)만 원문을 보여 주고, 구독 논문은 숫자·쪽 번호·논문 주소(DOI)만 보여 줍니다.</p><p><a href="#" id="tryEv">한번 눌러 보기: 칩의 송신 전력 18 µW가 적힌 곳 (7쪽)</a></p><p class="small"><b>둘러보는 순서</b>: 1~6번 탭에서 예시를 보고, 7번 탭에서 내 논문으로 직접 만들어 볼 수 있습니다.</p></div>';
+  $("evBody").innerHTML = '<div class="evEmpty" id="evIntro"><h3>이곳은 근거 화면입니다</h3><p>왼쪽 지도의 점이나 표의 숫자를 누르면, 그 숫자가 적힌 <b>논문 원문 쪽</b>이 여기에 열리고 해당 글자에 <b>노란 형광펜</b>이 칠해집니다.</p><p>누구나 읽을 수 있는 공개 논문(Open Access)만 원문을 보여 주고, 구독 논문은 숫자가 적힌 부분만 잘라 보여 줍니다.</p><p><a href="#" id="tryEv">한번 눌러 보기: 칩의 송신 전력 18 µW가 적힌 곳 (7쪽)</a></p><p class="small"><b>둘러보는 순서</b>: 1~6번 탭에서 예시를 보고, 7번 탭에서 내 논문으로 직접 만들어 볼 수 있습니다.</p></div>';
   var t = $("tryEv"); if (t) t.onclick = function(e){ e.preventDefault(); openEvidence("yoo-jssc2024", 7, "power_uW"); };
 }
 
