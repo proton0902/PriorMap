@@ -340,6 +340,11 @@ body.isHome main, body.isHome nav.tabs{display:none}
 .hm-foot{margin:18px 0 0;font-size:12.5px;color:var(--muted)}
 nav.tabs a.homeTab{color:#fff;text-decoration:none;padding:13px 16px 11px;font:600 15px/1.2 "Open Sans","Noto Sans KR",sans-serif;white-space:nowrap;border-bottom:4px solid transparent;opacity:.85;display:flex;align-items:center}
 nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
+.mapNotes{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.mapNotes h3{margin:0 0 8px;font-size:16px}
+.mapNotes .legend{margin:0 0 8px}
+.mapNotes .boxKey{margin:8px 0}
+.flipEx{background:var(--surface-2);border-left:4px solid var(--accent);padding:8px 12px}
 </style>
 </head>
 <body class="isHome">
@@ -480,19 +485,11 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
         <div class="kicker">Prior-Art Survey · Human Body Communication ICs</div>
         <h1 id="title">Pareto Frontier와 Research Gap: 이 논문들 중 아무도 보고하지 않은 설계 영역은 어디인가?</h1>
         <p id="lead">점 하나가 논문 하나입니다. 점을 누르면 오른쪽에 그 숫자가 적힌 원문 쪽이 열립니다.</p>
-        <p class="flip">제목의 pJ/b(1비트를 보내는 데 드는 에너지, 작을수록 좋음)만 비교하면 순위가 뒤집힙니다. T. He (JSSC 2025)의 9.5 pJ/b는 수신기(RX)만 센 값이고, 송신기(TX)끼리 보면 J. Lee (ISSCC 2014)와 같은 31 pJ/b입니다. PriorMap은 이렇게 센 범위를 나눠 그립니다.</p>
         <button class="whyBtn" type="button" data-why><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 5h2v2H5zM9 9h2v2H9zM7 6h4M5 10h2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>왜 회로 설계에 필요한가? 칩 그림으로 보기</button>
         <div class="stats" id="stats"></div>
       </div>
-      <div class="helpRow"><span class="small">처음이라면:</span>
-        <button class="helpLink" type="button" data-help="pareto">Pareto frontier란?</button>
-        <button class="helpLink" type="button" data-help="gap">Research Gap이란?</button>
-        <button class="helpLink" type="button" data-help="iso">대각 점선(등전력선)이란?</button>
-        <button class="helpLink" type="button" data-help="marks">점 옆 * · † 표시란?</button>
-      </div>
       <div class="scopeBar">
         <div class="h"><span class="step">1</span>에너지 범위 고르기: 무엇을 센 pJ/b인가</div>
-        <p>논문마다 pJ/b를 센 범위가 달라 <b>섞지 않고 나눠서</b> 그립니다. 같은 범위끼리만 비교하세요.</p>
         <div class="seg">
           <span class="chip" data-scope="tx" role="button" tabindex="0"><svg width="13" height="13"><circle cx="6.5" cy="6.5" r="5.5" fill="currentColor"/></svg>TX <small>(송신기만)</small></span>
           <span class="chip off" data-scope="rx" role="button" tabindex="0"><svg width="13" height="13"><rect x="1" y="1" width="11" height="11" fill="currentColor"/></svg>RX <small>(수신기만)</small></span>
@@ -503,11 +500,20 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
         <label>전송률 ≥ <input type="number" id="gapR" value="50" min="0.001" step="any"> Mb/s</label>
         <label>비트당 에너지 ≤ <input type="number" id="gapE" value="1" min="0.01" step="any"> pJ/b</label>
       </div>
-      <div class="boxKey small"><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1" stroke="var(--gap)" stroke-width="1.5" stroke-dasharray="4 3"/></svg><b>점선 상자</b> = 내가 위에 적은 목표 영역 (Research Gap인지 판정하는 곳)</span><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--ok)" fill-opacity=".22" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3"/></svg><b>초록 상자</b> = Research Gap 확인 (상자 안에 보고된 설계가 없음)</span><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1"/></svg><b>옅은 음영</b> = Pareto frontier(실선 계단) 너머, 이 논문들 중 아직 어떤 칩도 도달하지 못한 영역</span></div>
-      <div class="legend" id="legend"></div>
-      <div class="controls" style="margin:4px 0 6px"><label class="small" id="citedCtl"><input type="checkbox" id="showCited" checked> 폴더에 없지만 폴더 논문의 비교표에 인용된 논문도 보기 (회색 ◇)</label><span class="small" style="margin-left:12px">점 옆 <b class="supk">*</b> 계산값 (논문의 두 숫자를 나눔) · <b class="supk">†</b> 추정·상한값 · <b class="supk">?</b> 원문 확인 필요. 모두 Pareto frontier 계산에 포함합니다</span></div>
       <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto 지도"></svg><div id="tip" hidden></div></div>
       <div class="gapLine" id="gapLine"><div id="gapSum"></div><div id="gapBox"></div><div id="scopeBox" class="small"></div></div>
+      <section class="mapNotes" aria-label="지도 읽는 법">
+        <h3>지도 읽는 법</h3>
+        <div class="legend" id="legend"></div>
+        <div class="controls" style="margin:4px 0 6px"><label class="small" id="citedCtl"><input type="checkbox" id="showCited" checked> 폴더에 없지만 폴더 논문의 비교표에 인용된 논문도 보기 (회색 ◇)</label><span class="small" style="margin-left:12px">점 옆 <b class="supk">*</b> 계산값 (논문의 두 숫자를 나눔) · <b class="supk">†</b> 추정·상한값 · <b class="supk">?</b> 원문 확인 필요. 모두 Pareto frontier 계산에 포함합니다</span></div>
+        <div class="boxKey small"><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1" stroke="var(--gap)" stroke-width="1.5" stroke-dasharray="4 3"/></svg><b>점선 상자</b> = 내가 위에 적은 목표 영역 (Research Gap인지 판정하는 곳)</span><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--ok)" fill-opacity=".22" stroke="var(--ok)" stroke-width="2" stroke-dasharray="4 3"/></svg><b>초록 상자</b> = Research Gap 확인 (상자 안에 보고된 설계가 없음)</span><span><svg width="26" height="14" aria-hidden="true"><rect x="1" y="1" width="24" height="12" fill="var(--gap)" fill-opacity=".1"/></svg><b>옅은 음영</b> = Pareto frontier(실선 계단) 너머, 이 논문들 중 아직 어떤 칩도 도달하지 못한 영역</span></div>
+        <div class="helpRow"><span class="small">처음이라면:</span>
+        <button class="helpLink" type="button" data-help="pareto">Pareto frontier란?</button>
+        <button class="helpLink" type="button" data-help="gap">Research Gap이란?</button>
+        <button class="helpLink" type="button" data-help="iso">대각 점선(등전력선)이란?</button>
+        <button class="helpLink" type="button" data-help="marks">점 옆 * · † 표시란?</button>
+      </div>
+      </section>
     </div>
 
     <!-- CIRCUIT FINDER -->
@@ -602,7 +608,8 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
 
   <dialog id="whyDlg" aria-labelledby="whyH">
     <h3 id="whyH">왜 회로 설계에 필요한가?</h3>
-    <p>ISSCC·JSSC 같은 Solid-State Circuits 논문은 마지막에 <b>Comparison Table</b>로 "내 칩이 기존 칩보다 어디가 나은가"를 보입니다. 그런데 회로 논문의 숫자는 <b>칩의 어느 블록까지 셌는지</b>에 따라 같은 칩도 몇 배씩 달라집니다. 선행연구 조사에서 가장 시간이 드는 일이 이 범위를 원문에서 하나하나 확인하는 일입니다.</p>
+    <p>ISSCC·JSSC 같은 Solid-State Circuits 논문은 마지막에 <b>Comparison Table</b>로 "내 칩이 기존 칩보다 어디가 나은가"를 보입니다. 그런데 회로 논문의 숫자는 <b>칩의 어느 블록까지 셌는지</b>에 따라 같은 칩도 몇 배씩 달라집니다. 선행연구 조사에서 가장 시간이 드는 일이 이 범위를 원문에서 하나하나 확인하는 일입니다.</p></p>
+    <p class="flipEx"><b>예시</b> 제목의 pJ/b(1비트를 보내는 데 드는 에너지, 작을수록 좋음)만 비교하면 순위가 뒤집힙니다. T. He (JSSC 2025)의 9.5 pJ/b는 수신기(RX)만 센 값이고, 송신기(TX)끼리 보면 J. Lee (ISSCC 2014)와 같은 31 pJ/b입니다. PriorMap은 이렇게 센 범위를 나눠 그립니다.</p>
     <h4>송수신기 블록과 FoM이 세는 범위</h4>
     <svg class="bd" viewBox="0 0 860 250" role="img" aria-label="인체 통신 송수신기 블록도와 각 FoM이 세는 범위">
   <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
