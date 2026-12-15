@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PriorMap: One-Shot Circuit Survey · 반도체 회로 논문 선행연구 지도</title>
+<title>PriorMap: AI가 원문 쪽까지 짚어 주는 반도체 회로 선행연구 지도</title>
 <meta name="description" content="회로 논문 비교표와 Pareto 지도의 모든 칸을 원문 PDF의 해당 쪽과 나란히 보여 주는 선행연구 지도">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,7 +305,8 @@ body.isHome #home{display:block}
 body.isHome main, body.isHome nav.tabs{display:none}
 #home{background:var(--surface)}
 .hm{max-width:1120px;margin:0 auto;padding:44px 28px 56px}
-.hm-kicker{font:700 13px/1 "Open Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hm-kicker{font:700 13.5px/1.4 "Noto Sans KR","Open Sans",sans-serif;color:var(--muted)}
+@media (min-width:701px){ .hm-kicker{display:none} }
 .hm-title{font:700 clamp(28px,4.2vw,44px)/1.28 "Noto Sans KR","Open Sans",sans-serif;margin:12px 0 14px;letter-spacing:-.02em}
 .hm-title em{font-style:normal;color:var(--accent)}
 .hm-flow{font-size:clamp(15px,1.8vw,18.5px);font-weight:700;color:var(--info);margin:0 0 26px}
@@ -346,7 +347,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
 <header>
   <div class="util"><a href="https://github.com/proton0902/PriorMap" target="_blank" rel="noopener">GitHub</a><span class="spacer"></span><span>회로 논문 비교표의 모든 숫자를 원문 쪽까지</span></div>
   <div class="bar">
-    <a class="brand" href="#/home"><span class="mark">PM</span><span><b>PriorMap<span class="sub"> : One-Shot Circuit Survey</span></b><small>반도체 회로 논문 선행연구 지도 · 논문 폴더 하나로 한 번에</small></span></a>
+    <a class="brand" href="#/home"><span class="mark">PM</span><span><b>PriorMap<span class="sub"> : AI가 원문 쪽까지 짚어 주는 반도체 회로 선행연구 지도</span></b><small>논문 폴더 하나로 한 번에 · 숫자마다 원문 쪽 근거</small></span></a>
     <span class="spacer"></span>
     <span class="flag" id="flag" hidden></span>
   </div>
@@ -364,7 +365,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
 
 <section id="home" aria-label="처음 화면">
   <div class="hm">
-    <div class="hm-kicker">PriorMap · One-Shot Circuit Survey</div>
+    <div class="hm-kicker">PriorMap · AI가 원문 쪽까지 짚어 주는 반도체 회로 선행연구 지도</div>
     <h1 class="hm-title">논문 폴더를 넣으면,<br><em>숫자마다 원문 쪽</em>이 달린 선행연구 지도로</h1>
     <p class="hm-flow">논문 PDF 넣기<span class="ar">→</span>Codex가 위키로 정리<span class="ar">→</span>숫자마다 원문 쪽 연결<span class="ar">→</span>지도 · 비교표 · 그래프</p>
 
