@@ -22,7 +22,7 @@ description: PriorMap 예시 자료(인체 통신 HBC Open Access 논문, 기본
    네트워크 접근 승인을 요청받으면 사용자에게 무엇을 받는지 말하고 승인을 받는다.
 3. Python이 없으면 `examples/<세트>.tsv`의 각 행(저장폴더, 파일명, 원본URL)을 읽어 같은 일을 한다. Windows는 `Invoke-WebRequest -UseBasicParsing <URL> -OutFile <경로>`, macOS·Linux는 `curl -fsSL -o <경로> <URL>`. 받은 파일의 저자·원본·라이선스를 `예시 자료 출처.md`에 덧붙인다.
 4. 결과를 알린다: 새로 받음 / 이미 있음 / 실패 개수. 실패한 것은 다시 실행하면 이어서 받는다.
-5. 다음 단계를 안내한다: `$wiki-ingest raw/papers` 다음은 `$wiki-map`(숫자 표와 Pareto 지도). 8편이면 "4편씩 나눠서"를 권한다.
+5. 다음 단계를 안내한다: `$wiki-ingest raw/papers` 다음은 `$wiki-map`(숫자 표와 Pareto Frontier). 8편이면 "4편씩 나눠서"를 권한다.
 6. `wiki/log.md`에 `- 날짜 | examples | 세트이름 | N개 받음` 추가.
 
 ## 지키는 것
