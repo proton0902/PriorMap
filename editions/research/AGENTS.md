@@ -2,7 +2,7 @@
 
 > **처음 보는 분께: 이 파일이 하는 일 (사람용 요약)**
 >
-> - **무엇인가**: ChatGPT Edu의 Codex가 작업을 시작할 때마다 먼저 읽는 **규칙 파일**입니다. Codex는 이 규칙대로 논문 PDF 폴더를 읽어 위키를 만들고, 숫자마다 원문 위치(쪽·단·줄, 그림·표 번호)가 달린 **숫자 표**를 만듭니다. PriorMap 사이트는 이 표로 반도체 회로 선행연구 지도(Pareto 지도, Comparison Table)를 그립니다.
+> - **무엇인가**: ChatGPT Edu의 Codex가 작업을 시작할 때마다 먼저 읽는 **규칙 파일**입니다. Codex는 이 규칙대로 논문 PDF 폴더를 읽어 위키를 만들고, 숫자마다 원문 위치(쪽·단·줄, 그림·표 번호)가 달린 **숫자 표**를 만듭니다. PriorMap 사이트는 이 표로 반도체 회로 선행연구 지도(Pareto Map, Comparison Table)를 그립니다.
 > - **왜 좋은가**: AI가 숫자를 지어내거나 서로 다른 것을 잰 값을 섞지 못하게 막습니다. 원문에 없는 값은 빈칸, 두 숫자로 계산한 값은 `*`, 추정·상한값은 `†`, 원문 안에서 엇갈리는 값은 `?`로 표시하므로 **사람은 표시된 칸만 다시 보면 됩니다.** 나머지 숫자도 누르면 원문의 그 자리가 바로 열립니다.
 > - **어떻게 쓰나**: 설치하면 위키 폴더에 이 파일이 들어갑니다. Codex에서 그 폴더를 열고 `$wiki-setup`(분야·지표 정하기) → `$wiki-ingest`(논문 읽기) → `$wiki-map`(숫자 표 만들기)을 차례로 입력한 뒤, PriorMap 사이트의 「7. 내 논문으로 만들기」에서 폴더를 연결합니다.
 
@@ -10,7 +10,7 @@
 flowchart LR
   A["논문 PDF<br/>raw/papers/"] -- "$wiki-ingest" --> B["논문별 위키 페이지<br/>wiki/papers/"]
   B -- "$wiki-map" --> C["원문 위치가 달린 숫자 표<br/>wiki/metrics/fom.csv"]
-  C --> D["PriorMap 사이트<br/>Pareto 지도 · Comparison Table"]
+  C --> D["PriorMap 사이트<br/>Pareto Map · Comparison Table"]
   D -- "숫자 클릭" --> E["원문의 그 쪽·줄"]
 ```
 

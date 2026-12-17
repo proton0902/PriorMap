@@ -5,7 +5,7 @@ type: index
 
 > 인체 통신(HBC/BCC) 회로 논문 52편. 모든 수치에 쪽 번호가 붙어 있고, 공개 라이선스 논문은 클릭하면 원문의 그 쪽이 열린다.
 
-- [PriorMap 열기: 비교표 · Pareto 지도 · 근거 PDF](https://proton0902.github.io/PriorMap/)
+- [PriorMap 열기: 비교표 · Pareto Map · 근거 PDF](https://proton0902.github.io/PriorMap/)
 - [[metrics/energy-per-bit]] — 지표 정의
 - [[log]] — 작업 일지
 
