@@ -229,6 +229,11 @@ table.fom tr.sel td{background:var(--info-soft)}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 12px 36px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-text);font-size:13px;display:grid;place-items:center;font-weight:700}
+.kgBar{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:18px 0 10px}
+.kgBar .k{margin-right:auto;font-size:14px;color:var(--muted)}
+.kgBtn{border:2px solid var(--accent);background:var(--surface);color:var(--accent);font:700 16px/1.2 "Noto Sans KR",sans-serif;padding:10px 20px;cursor:pointer}
+.kgBtn.on{background:var(--accent);color:#fff}
+.kgBtn:hover{box-shadow:0 2px 8px rgba(0,0,0,.15)}
 #graphFrame{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 .small{font-size:13px;color:var(--muted)}
 /* "원문 바로 확인 가능" marking */
@@ -559,6 +564,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
         <li><b>연결이 곧 지식입니다.</b> "채널 이득 보상"을 누르면 네 그룹이 각자 다른 방식으로 푼 논문들이 한눈에 보입니다. 사람이 몇 주 걸려 머릿속에 그리던 지도를 바로 펼쳐 볼 수 있습니다.</li>
         <li><b>연구실의 자산으로 남습니다.</b> 모든 페이지는 평범한 문서 파일(Markdown)이라 Obsidian에서 바로 열리고, 선배가 졸업해도 선행연구 정리가 사라지지 않습니다. 숫자마다 원문 쪽이 붙어 있어 후배도 바로 검증할 수 있습니다.</li></ul></div>
       <p class="small" id="graphOwn" hidden>내 위키의 Knowledge Graph는 Obsidian에서 위키 폴더를 열고 그래프 보기(Ctrl+G)로 보세요.</p>
+      <div class="kgBar" id="kgBar"><span class="k">보기 방식</span><button type="button" class="kgBtn" id="kgYear" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치">연도 흐름</button><button type="button" class="kgBtn" id="kgFit" title="원래 연결 지도로 돌아가 전체를 한 화면에 보기">전체 보기</button></div>
       <iframe id="graphFrame" title="위키 지식 그래프" loading="lazy"></iframe>
     </div>
 
@@ -1274,6 +1280,12 @@ function route(){
   goHome();
 }
 window.addEventListener("hashchange", route);
+/* Knowledge Graph view buttons live above the graph and drive the embedded viewer's own buttons */
+function kgInner(id){ try { return $("graphFrame").contentWindow.document.getElementById(id); } catch(e){ return null; } }
+function kgSync(){ var y = kgInner("yearBtn"); $("kgYear").hidden = !y || y.hidden; $("kgYear").classList.toggle("on", !!(y && y.classList.contains("on"))); }
+$("kgYear").addEventListener("click", function(){ var b = kgInner("yearBtn"); if (b) b.click(); setTimeout(kgSync, 60); });
+$("kgFit").addEventListener("click", function(){ var b = kgInner("fitBtn"); if (b) b.click(); setTimeout(kgSync, 60); });
+$("graphFrame").addEventListener("load", function(){ [300, 1000, 2500].forEach(function(t){ setTimeout(kgSync, t); }); });
 window.addEventListener("message", function(ev){
   if (ev.origin!==location.origin || !ev.data || ev.data.priormap!=="evidence") return;
   if (rowById(ev.data.id)){ setTab("map"); openEvidence(ev.data.id); var ep=$("evHead"); if (ep && ep.scrollIntoView) ep.scrollIntoView({behavior:"smooth", block:"start"}); }
@@ -1311,7 +1323,7 @@ function loadOwnRows(rows, label){
   S.demo = false; S.extra = {}; S.cited = []; S.circ = []; history.replaceState(null,"",location.pathname);
   $("flag").hidden = false; $("flag").textContent = "내 위키 · 논문 "+rows.length+"편";
   $("title").textContent = "내 분야의 Research Gap은 어디인가";
-  $("graphFrame").removeAttribute("src"); $("graphFrame").hidden = true; $("graphOwn").hidden = false;
+  $("graphFrame").removeAttribute("src"); $("graphFrame").hidden = true; $("kgBar").hidden = true; $("graphOwn").hidden = false;
   setRows(rows);
   $("nCirc").textContent = ""; $("cfBar").innerHTML = ""; $("cfLead").textContent = ""; $("cfList").innerHTML = '<p class="small">회로 기법 목록은 예시 위키에만 미리 만들어 두었습니다. 내 위키에서는 Codex에게 "LNA를 쓴 논문과 그림 쪽 찾아줘"라고 물어보세요.</p>';
   $("ownStatus").textContent = label+"에서 "+rows.length+"편을 읽었습니다 ("+new Date().toLocaleTimeString()+").";
