@@ -185,7 +185,12 @@ h2{font-size:18px;margin:22px 0 8px}
 #map{width:100%;height:auto;display:block}
 #map text{fill:var(--muted);font-size:11px}
 #map .lbl{fill:var(--text);font-size:10.5px;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round}
-#map .lbl.sel{font-weight:700;font-size:12px}
+#map .lbl.sel{font-weight:700;font-size:12.5px;fill:var(--accent);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+#map .selRing{fill:var(--accent);fill-opacity:.16;stroke:var(--accent);stroke-width:2.5}
+#map .selPulse{fill:none;stroke:var(--accent);stroke-width:2.5;animation:pmPulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pmPulse{from{transform:scale(.7);opacity:.95}to{transform:scale(2);opacity:0}}
+@media (prefers-reduced-motion:reduce){#map .selPulse{animation:none;opacity:.5}}
+#map .pt:hover{filter:drop-shadow(0 0 3px var(--accent))}
 #map .pt{cursor:pointer}
 #tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 4px 18px rgba(0,0,0,.12);max-width:300px;z-index:5}
 .callout{border:1px solid var(--line);border-left:4px solid var(--gap);background:var(--info-soft);border-radius:0;padding:10px 14px;margin:12px 0;font-size:14px}
@@ -829,7 +834,8 @@ function drawMap(){
   });
   pts.forEach(function(p, i){
     var x=sx(p.rate), y=sy(p.e), s=6;
-    h.push('<g class="pt" data-i="'+i+'">'+(pdfURLof(p.r)?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+hlc+'" stroke-width="3"/>':'')+shape(p.scope,x,y,s)+' fill="'+colorOf(p.r.group)+'" stroke="'+surf+'" stroke-width="2"/>'+(p.m?'<text class="sup" x="'+(x+6)+'" y="'+(y-5)+'">'+p.m+'</text>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/></g>');
+    var isSel = p.r.id===S.sel;
+    h.push('<g class="pt" data-i="'+i+'">'+(isSel?'<circle class="selPulse" cx="'+x+'" cy="'+y+'" r="14"/><circle class="selRing" cx="'+x+'" cy="'+y+'" r="15"/>':'')+(pdfURLof(p.r)?'<circle cx="'+x+'" cy="'+y+'" r="11" fill="none" stroke="'+hlc+'" stroke-width="3"/>':'')+shape(p.scope,x,y,s)+' fill="'+colorOf(p.r.group)+'" stroke="'+surf+'" stroke-width="2"/>'+(p.m?'<text class="sup" x="'+(x+6)+'" y="'+(y-5)+'">'+p.m+'</text>':'')+'<circle cx="'+x+'" cy="'+y+'" r="13" fill="transparent"/></g>');
   });
   h.push(placeLabels(pts.concat(cpts.map(function(p){ return {r:{id:"cited-"+p.ci, cite:p.c.cite+" (인용만)"}, scope:p.scope, rate:p.rate, e:p.e}; })), front, axis));
   svg.innerHTML = h.join("");
@@ -873,7 +879,7 @@ function placeLabels(pts, front, lineColor){
   order.forEach(function(p){
     var key = p.r.id; if (seen[key] && p.r.id!==S.sel) {} seen[key]=1;
     var txt = citeOf(p.r)+(S.scopes.rx||S.scopes.trx ? " ("+SCOPE_LABEL[p.scope]+")" : "");
-    var sel = p.r.id===S.sel, w = txt.length*(sel?6.4:CW)+4, x=sx(p.rate), y=sy(p.e);
+    var sel = p.r.id===S.sel; if (sel) txt += " · 원문 보는 중 →"; var w = txt.length*(sel?6.6:CW)+4, x=sx(p.rate), y=sy(p.e);
     var cands = [], best=null, bestA=Infinity;
     [[10,-6],[10,12],[-10,-6],[-10,12],[0,-12],[0,22]].forEach(function(d){ cands.push({dx:d[0],dy:d[1],lead:false}); });
     [26,40,56,74].forEach(function(rad){ for (var a=0;a<12;a++){ var t=-Math.PI/2+a*Math.PI/6; cands.push({dx:Math.cos(t)*rad, dy:Math.sin(t)*rad+4, lead:true}); } });
@@ -957,11 +963,11 @@ var FIELDS = [["process_nm","공정"," nm"],["rate_bps","전송률",""],["e_tx",
 function rowById(id){ return S.rows.filter(function(r){ return r.id===id; })[0] || (S.extra||{})[id]; }
 var HL = {};   // highlights.json: id -> field -> text to mark
 var SNIP = {}; // snip.json: id -> field -> {loc, img}
-function openEvidence(id, page, key){
+function openEvidence(id, page, key, quiet){
   var r = rowById(id); if (!r) return;
   if (!page && r.facts && r.facts.length) page = r.facts[0].page;
   S.sel = id; drawMap(); drawTable();
-  if (location.hash !== "#ev="+id+":"+(page||"")) history.replaceState(null,"","#ev="+id+":"+(page||""));
+  if (!quiet && location.hash !== "#ev="+id+":"+(page||"")) history.replaceState(null,"","#ev="+id+":"+(page||""));
   var url = pdfURLof(r), oa = !!url;
   if (!oa && !key && SNIP[id]){ for (var fi=0; fi<FIELDS.length; fi++){ var sk=SNIP[id][FIELDS[fi][0]]; if (r[FIELDS[fi][0]] && sk && sk.img){ key = FIELDS[fi][0]; break; } } }
   if (!oa && !key && SNIP[id] && r.facts){ for (var fj=0; fj<r.facts.length; fj++){ var sf=SNIP[id][r.facts[fj].k]; if (sf && sf.img){ key = r.facts[fj].k; if (!page) page = r.facts[fj].page; break; } } }
@@ -1392,7 +1398,10 @@ async function loadDemo(){
 }
 introPane();
 if (location.protocol==="file:"){ $("gapLine").open = true; $("gapBox").innerHTML = "이 파일을 직접 열면 예시를 불러올 수 없습니다. 인터넷 주소로 열거나 「7. 내 논문으로 만들기」에서 내 위키 폴더를 연결하세요."; setTab("own"); }
-else { route(); loadDemo().then(route); }
+else { route(); loadDemo().then(route).then(function(){
+  // default example: one point already selected so people see that points open the original page
+  if (S.demo && !S.sel && rowById("yoo-jssc2017b")) openEvidence("yoo-jssc2017b", 10, "e_tx", true);
+}); }
 </script>
 </body>
 </html>
