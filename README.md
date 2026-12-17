@@ -34,7 +34,7 @@ ISSCC·JSSC 같은 반도체 회로 학회·학술지 논문의 Comparison Table
 
 | 탭 | 보는 것 |
 | --- | --- |
-| 1. Pareto Map · Research Gap | 전송률 대 pJ/b 지도. 가장 좋은 칩들을 잇는 **Pareto frontier(실선)**, 내가 노리는 영역을 그리면 그 안에 보고된 설계가 없을 때 초록색 **"✓ Research Gap 확인"** |
+| 1. Pareto Frontier · Research Gap | 전송률 대 pJ/b 지도. 가장 좋은 칩들을 잇는 **Pareto frontier(실선)**, 내가 노리는 영역을 그리면 그 안에 보고된 설계가 없을 때 초록색 **"✓ Research Gap 확인"** |
 | 2. Comparison Table | 24편을 한 기준(TX 송신기 · RX 수신기 · TRX 전체)으로 맞춘 비교표, 맞춤 FoM 정렬 |
 | 3. Knowledge Graph | 논문 52 · 개념 28 · 연구 그룹 8이 서로 연결된 그래프 |
 | 4. 회로 기법 찾기 | 회로 블록(등화기, 클록 복원 등)별로 논문 그림 찾기 |

@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PriorMap: AI가 원문 쪽까지 짚어 주는 반도체 회로 선행연구 지도</title>
-<meta name="description" content="회로 논문 비교표와 Pareto Map의 모든 칸을 원문 PDF의 해당 쪽과 나란히 보여 주는 선행연구 지도">
+<meta name="description" content="회로 논문 비교표와 Pareto Frontier의 모든 칸을 원문 PDF의 해당 쪽과 나란히 보여 주는 선행연구 지도">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
   </div>
   <nav class="tabs" id="tabs" aria-label="보기 선택">
     <a class="homeTab" href="#/home" title="처음 화면으로">⌂ 처음</a>
-    <button data-tab="map" class="on"><span class="no">1.</span> Pareto Map · Research Gap</button>
+    <button data-tab="map" class="on"><span class="no">1.</span> Pareto Frontier · Research Gap</button>
     <button data-tab="table"><span class="no">2.</span> Comparison Table <span class="n" id="nTable"></span></button>
     <button data-tab="graph"><span class="no">3.</span> Knowledge Graph</button>
     <button data-tab="circ"><span class="no">4.</span> 회로 기법 찾기 <span class="n" id="nCirc"></span></button>
@@ -375,7 +375,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
     <p class="hm-flow">논문 PDF 넣기<span class="ar">→</span>Codex가 위키로 정리<span class="ar">→</span>숫자마다 원문 쪽 연결<span class="ar">→</span>지도 · 비교표 · 그래프</p>
 
     <figure class="hm-dia">
-      <svg viewBox="0 0 1000 290" role="img" aria-label="논문 PDF 폴더를 Codex가 LLM Wiki로 정리하고, 그 위키에서 Pareto Map, Comparison Table, Knowledge Graph를 만드는 흐름도">
+      <svg viewBox="0 0 1000 290" role="img" aria-label="논문 PDF 폴더를 Codex가 LLM Wiki로 정리하고, 그 위키에서 Pareto Frontier, Comparison Table, Knowledge Graph를 만드는 흐름도">
         <defs>
           <marker id="hmArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
         </defs>
@@ -421,7 +421,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
         <!-- outputs -->
         <a href="#/map"><rect class="ob" x="700" y="39" width="286" height="62" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
           <rect x="700" y="39" width="40" height="62" fill="var(--band)"/><text x="720" y="77" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">1</text>
-          <text x="754" y="66" font-size="16" font-weight="700">Pareto Map · Research Gap</text><text x="754" y="88" font-size="12.5" class="mu">아무도 가지 않은 성능 영역 찾기</text></a>
+          <text x="754" y="66" font-size="16" font-weight="700">Pareto Frontier · Research Gap</text><text x="754" y="88" font-size="12.5" class="mu">아무도 가지 않은 성능 영역 찾기</text></a>
         <a href="#/table"><rect class="ob" x="700" y="119" width="286" height="62" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
           <rect x="700" y="119" width="40" height="62" fill="var(--band)"/><text x="720" y="157" text-anchor="middle" font-size="18" font-weight="700" style="fill:#fff">2</text>
           <text x="754" y="146" font-size="16" font-weight="700">Comparison Table</text><text x="754" y="168" font-size="12.5" class="mu">모든 칸에 원문 쪽 번호</text></a>
@@ -435,11 +435,11 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
     <h2 class="hm-h2">세 가지로 보기 <small>카드를 누르면 예시 화면으로 들어갑니다</small></h2>
     <div class="hm-cards">
       <a class="hm-card" href="#/map">
-        <div class="im"><img src="img/home-map.jpg" alt="Pareto Map: 전송률과 비트당 에너지 위에 논문이 점으로 찍히고, 실선 너머에 Research Gap 상자가 표시된 화면" loading="lazy"></div>
-        <div class="bd"><h3><span class="no">1</span>Pareto Map · Research Gap</h3>
+        <div class="im"><img src="img/home-map.jpg" alt="Pareto Frontier: 전송률과 비트당 에너지 위에 논문이 점으로 찍히고, 실선 너머에 Research Gap 상자가 표시된 화면" loading="lazy"></div>
+        <div class="bd"><h3><span class="no">1</span>Pareto Frontier · Research Gap</h3>
           <span class="q">아무도 보고하지 않은 성능 영역은?</span>
           <p>점 하나가 논문 하나. 최고 성능선 너머의 빈 영역이 다음 연구 주제 후보입니다.</p>
-          <span class="go">Pareto Map 열기 →</span></div>
+          <span class="go">Pareto Frontier 열기 →</span></div>
       </a>
       <a class="hm-card" href="#/table">
         <div class="im"><img src="img/home-table.jpg" alt="Comparison Table: 논문별 공정, 전송률, pJ/b 칸 아래에 원문 쪽 번호가 붙은 비교표" loading="lazy"></div>
@@ -500,7 +500,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
         <label>전송률 ≥ <input type="number" id="gapR" value="50" min="0.001" step="any"> Mb/s</label>
         <label>비트당 에너지 ≤ <input type="number" id="gapE" value="1" min="0.01" step="any"> pJ/b</label>
       </div>
-      <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto Map"></svg><div id="tip" hidden></div></div>
+      <div id="mapWrap"><svg id="map" viewBox="0 0 760 500" role="img" aria-label="전송률 대 비트당 에너지 Pareto Frontier"></svg><div id="tip" hidden></div></div>
       <div class="gapLine" id="gapLine"><div id="gapSum"></div><div id="gapBox"></div><div id="scopeBox" class="small"></div></div>
       <section class="mapNotes" aria-label="지도 읽는 법">
         <h3>지도 읽는 법</h3>
@@ -574,7 +574,7 @@ nav.tabs a.homeTab:hover{opacity:1;border-bottom-color:rgba(255,255,255,.6)}
     <div data-panel="own" hidden>
       <h1>내 논문으로 PriorMap 만들기</h1>
       <p class="lead">지금까지 본 예시를 내 분야 논문으로 만들 수 있습니다. 네 단계면 됩니다. 이 사이트는 내 폴더를 브라우저 안에서만 읽고 서버로 올리지 않습니다. 논문 정리는 학교 ChatGPT Edu 계정의 Codex(ChatGPT의 코딩 에이전트)가 합니다.</p>
-      <p class="small">바탕 방식: OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 <b>LLM Wiki</b> 방식(AI가 논문을 읽어 서로 연결된 마크다운 위키로 정리)으로 위키를 만들고, PriorMap이 그 위에 숫자 표·Pareto Map·근거 쪽을 얹습니다.</p>
+      <p class="small">바탕 방식: OpenAI 공동창업자 Andrej Karpathy가 2026년 4월 공개한 <b>LLM Wiki</b> 방식(AI가 논문을 읽어 서로 연결된 마크다운 위키로 정리)으로 위키를 만들고, PriorMap이 그 위에 숫자 표·Pareto Frontier·근거 쪽을 얹습니다.</p>
       <ol class="ownSteps">
         <li><h3>PriorMap 설치</h3>
           <p>설치 페이지에서 <b>「Codex에게 맡기기」</b>를 고르면 Codex가 알아서 설치합니다. 설치가 끝나면 <code>PriorMap-Wiki</code> 폴더가 생깁니다. 이 폴더가 내 논문 위키입니다.</p>

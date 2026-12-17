@@ -2,7 +2,7 @@
 #
 #   irm https://raw.githubusercontent.com/proton0902/PriorMap/main/install.ps1 | iex
 #
-# PriorMap은 Karpathy의 LLM Wiki 방식으로 논문을 위키로 정리하고, 그 위에 비교표·Pareto Map를 그립니다.
+# PriorMap은 Karpathy의 LLM Wiki 방식으로 논문을 위키로 정리하고, 그 위에 비교표·Pareto Frontier를 그립니다.
 # 환경 변수로 미리 정할 수 있음:  $env:LLM_WIKI_EDITION = "research" (기본값)
 #                                 $env:LLM_WIKI_DIR = "D:\MyWiki"
 #                                 $env:LLM_WIKI_OBSIDIAN = "yes" | "no"       (Obsidian 설치·등록)
@@ -71,7 +71,7 @@ function Find-Obsidian {
     Where-Object { Test-Path $_ } | Select-Object -First 1
 }
 
-Write-Host "`nPriorMap 설치를 시작합니다. (논문 위키 + 비교표·Pareto Map)"
+Write-Host "`nPriorMap 설치를 시작합니다. (논문 위키 + 비교표·Pareto Frontier)"
 # 학습용(study)은 숨은 옵션으로만 남겨 둔다. 기본은 연구자용.
 if (-not $Edition) { $Edition = "research" }
 if ($Edition -notin @("research", "study")) { Fail "판 이름은 research 또는 study 입니다."; return }
@@ -294,7 +294,7 @@ $Obs
      `$wiki-ingest    $Ingest
   4. Obsidian에서 결과 보기: 왼쪽 wiki 폴더 → index.md, Ctrl+G 로 그래프 뷰
   5. 선행연구 지도 만들기: `$wiki-map 을 입력한 뒤, 아래 사이트 7번 탭에서 위키 폴더를 연결하면
-     비교표·Pareto Map·원문 쪽이 내 논문으로 그려집니다.  https://proton0902.github.io/PriorMap/
+     비교표·Pareto Frontier·원문 쪽이 내 논문으로 그려집니다.  https://proton0902.github.io/PriorMap/
      그 밖에: $Use
      $AskEx
   자료 추가: $Put
