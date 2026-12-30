@@ -1,0 +1,6 @@
+# 예시 자료: 인체 통신(HBC) Open Access 논문 3편. PriorMap 예시 지도에 쓴 논문과 같습니다.
+# 설치 스크립트가 PriorMap 사이트에서 사용자 PC로 내려받습니다. 각 논문의 라이선스를 따르세요.
+# 형식: 저장폴더<TAB>파일명<TAB>원본URL<TAB>제목<TAB>저자·출처<TAB>라이선스
+raw/papers	yoo-jssc2024.pdf	https://proton0902.github.io/PriorMap/demo/hbc/pdf/yoo-jssc2024.pdf	Concurrent Body-Coupled Powering and Communication ICs With a Single Electrode	J. Li et al., IEEE JSSC 2024 (doi:10.1109/JSSC.2024.3353386)	CC BY 4.0 (출판사 Open Access 원본 그대로)
+raw/papers	yoo-tbiocas2020.pdf	https://proton0902.github.io/PriorMap/demo/hbc/pdf/yoo-tbiocas2020.pdf	Body-Area Powering With Human Body-Coupled Power Transmission and Energy Harvesting ICs	J. Li et al., IEEE TBioCAS 2020 (doi:10.1109/TBCAS.2020.3039191)	CC BY-NC-ND 4.0 (출판사 Open Access 원본 그대로)
+raw/papers	sen-scirep2019.pdf	https://proton0902.github.io/PriorMap/demo/hbc/pdf/sen-scirep2019.pdf	Enabling Covert Body Area Network using Electro-Quasistatic Human Body Communication	D. Das et al., Scientific Reports 2019 (doi:10.1038/s41598-018-38303-x)	CC BY 4.0 (출판사 Open Access 원본 그대로)

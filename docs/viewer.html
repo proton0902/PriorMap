@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PriorMap · Knowledge Graph</title>
+<meta name="description" content="내 PC의 LLM Wiki 폴더를 지식 그래프로 보는 읽기 전용 뷰어. 파일은 PC 밖으로 나가지 않습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f6f2; --surface:#ffffff; --surface-2:#efede6; --text:#1d1c1a; --muted:#625f58;
+  --line:#dcd8cd; --accent:#2f5d50; --accent-soft:#dde9e4; --accent-text:#ffffff;
+  --code-bg:#f0eee8; --warn:#8a5a00; --warn-soft:#fbefd6; --bad:#a33a2b; --bad-soft:#f8e3df;
+  --info:#2f5d8a; --info-soft:#e1ebf5; --canvas:#fbfaf7; --edge:#cfcabd;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#151716; --surface:#1d201f; --surface-2:#262a28; --text:#ebeae6; --muted:#a6a39b;
+    --line:#343835; --accent:#7fbfa9; --accent-soft:#233531; --accent-text:#0f1412;
+    --code-bg:#262a28; --warn:#f0c063; --warn-soft:#3a2f17; --bad:#f08f80; --bad-soft:#3d221e;
+    --info:#8fb8e3; --info-soft:#1e2a37; --canvas:#121413; --edge:#3a3f3c;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#151716; --surface:#1d201f; --surface-2:#262a28; --text:#ebeae6; --muted:#a6a39b;
+  --line:#343835; --accent:#7fbfa9; --accent-soft:#233531; --accent-text:#0f1412;
+  --code-bg:#262a28; --warn:#f0c063; --warn-soft:#3a2f17; --bad:#f08f80; --bad-soft:#3d221e;
+  --info:#8fb8e3; --info-soft:#1e2a37; --canvas:#121413; --edge:#3a3f3c;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 "Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--accent)}
+code,pre,kbd{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+button{font:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;text-decoration:none;font-weight:500;border:1px solid var(--line);color:var(--text);background:var(--surface);cursor:pointer;font-size:16.5px}
+.btn.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.btn.small{padding:5px 10px;font-size:14.5px;border-radius:8px;white-space:nowrap}
+.btn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .bar{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px}
+.brand{font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400}
+.spacer{flex:1}
+.vault{font-size:14.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:24vw}
+.demo-flag{font-size:13.5px;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);font-weight:500;white-space:nowrap}
+.searchbox{position:relative;width:min(340px,34vw)}
+.search{width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:15.5px}
+.results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.12);max-height:60vh;overflow:auto;z-index:40;padding:4px}
+.res{display:block;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text)}
+.res:hover,.res.sel{background:var(--surface-2)}
+.res .t{font-weight:500;font-size:15.5px;display:flex;gap:8px;align-items:center}
+.res .s{font-size:14px;color:var(--muted);line-height:1.5}
+.res .none{font-size:14.5px;color:var(--muted);padding:6px}
+mark{background:var(--warn-soft);color:inherit;padding:0 1px;border-radius:2px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+
+/* landing */
+.landing{max-width:720px;margin:0 auto;padding:56px 16px}
+.landing h1{font-size:clamp(28px,5vw,40px);line-height:1.25;margin:0 0 12px}
+.landing .lead{color:var(--muted);font-size:17px;margin:0}
+.landing .actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}
+.hint{font-size:15.5px;color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;font-size:15.5px;color:var(--muted)}
+.trust span::before{content:"✓";color:var(--accent);font-weight:700;margin-right:6px}
+.preview{margin-top:28px;height:380px;border:1px solid var(--line);border-radius:16px;background:var(--canvas);position:relative;overflow:hidden;cursor:pointer}
+.preview #pgraph{position:absolute;inset:0}
+.preview .cap{position:absolute;left:14px;bottom:10px;font-size:14.5px;color:var(--muted);background:color-mix(in srgb,var(--canvas) 85%,transparent);padding:2px 8px;border-radius:8px}
+.err{background:var(--bad-soft);color:var(--text);border-left:4px solid var(--bad);padding:10px 14px;border-radius:8px;font-size:15.5px;margin-top:12px}
+
+/* graph home */
+.home{position:relative;height:calc(100vh - 57px);height:calc(100dvh - 57px);background:var(--canvas);overflow:hidden}
+#graph{position:absolute;inset:0}
+.ov{position:absolute;z-index:5;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px}
+.ov-title{top:16px;left:16px;padding:12px 16px;max-width:min(420px,calc(100% - 32px))}
+.ov-title h1{font-size:20px;line-height:1.3;margin:0}
+.ov-title .nums{display:flex;gap:14px;margin-top:6px;font-size:14.5px;color:var(--muted);flex-wrap:wrap}
+.ov-title .nums b{color:var(--text);font-size:16.5px;margin-right:3px}
+.ov-title .due{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:500;color:var(--bad);text-decoration:none}
+.ov-legend{left:16px;bottom:16px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:4px;max-width:calc(100% - 32px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;border:1px solid transparent;background:none;color:var(--text);font-size:14.5px;cursor:pointer}
+.chip:hover{background:var(--surface-2)}
+.chip.off{color:var(--muted);text-decoration:line-through}
+.chip.off .dot{opacity:.3}
+.chip .n{color:var(--muted);font-family:"JetBrains Mono",monospace;font-size:13.5px}
+.ov-tools{top:16px;right:16px;padding:6px;display:flex;gap:6px}
+.ov-help{right:16px;bottom:16px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.ov-empty{top:50%;left:50%;transform:translate(-50%,-50%);padding:20px 24px;max-width:440px;text-align:center}
+.ov-empty h2{font-size:18px;margin:0 0 6px}
+.ov-empty p{margin:0;color:var(--muted);font-size:16px}
+.panel{position:absolute;z-index:6;top:16px;right:16px;bottom:16px;width:min(360px,calc(100% - 32px));background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.12);display:flex;flex-direction:column;overflow:hidden}
+.panel .ph{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.panel .kind{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+.panel h2{font-size:19px;line-height:1.35;margin:4px 0 6px}
+.panel .x{position:absolute;top:10px;right:10px;border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;padding:4px 8px;border-radius:8px}
+.panel .x:hover{background:var(--surface-2)}
+.panel .pb{padding:12px 18px;overflow:auto;flex:1}
+.panel .sum{font-size:16px;line-height:1.65;margin:0 0 14px}
+.panel h3{font-size:14.5px;color:var(--muted);font-weight:500;margin:0 0 6px}
+.nb{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--text);padding:5px 8px;border-radius:8px;cursor:pointer;font-size:15.5px}
+.nb:hover{background:var(--surface-2)}
+.nb span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.panel .pf{padding:12px 18px;border-top:1px solid var(--line)}
+.panel .pf .btn{width:100%;justify-content:center}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:13.5px;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.badge.private{background:var(--bad-soft);color:var(--bad);font-weight:500}
+.badge.m-learning{background:var(--warn-soft);color:var(--warn)} .badge.m-mastered{background:var(--accent-soft);color:var(--accent)}
+
+/* page */
+.pagewrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:40px;max-width:1180px;margin:0 auto;padding:24px clamp(16px,4vw,40px) 64px}
+.crumb{font-size:14.5px;color:var(--muted);margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumb a{text-decoration:none}
+.crumb code{font-size:13.5px}
+.pagewrap .badges{margin:0 0 16px}
+.md{font-size:16px}
+.md h1{font-size:clamp(24px,4vw,30px);line-height:1.3;margin:0 0 14px}
+.md h2{font-size:20px;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.md h3{font-size:17px;margin:20px 0 6px}
+.md code{background:var(--code-bg);padding:.1em .35em;border-radius:4px;font-size:.88em}
+.md pre{background:var(--code-bg);padding:12px 14px;border-radius:10px;overflow:auto;font-size:14.5px}
+.md pre code{background:none;padding:0}
+.md table{border-collapse:collapse;font-size:15.5px;margin:12px 0;display:block;overflow-x:auto;max-width:100%}
+.md th,.md td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.md th{background:var(--surface-2)}
+.md blockquote{margin:12px 0;padding:8px 14px;border-left:4px solid var(--line);color:var(--muted);background:var(--surface);border-radius:0 8px 8px 0}
+.md blockquote p{margin:4px 0}
+.md blockquote.callout{color:var(--text)}
+.md .callout-title{font-weight:700;display:block;margin-bottom:2px}
+.md blockquote.c-warning,.md blockquote.c-caution{border-left-color:var(--warn);background:var(--warn-soft)}
+.md blockquote.c-danger,.md blockquote.c-bug{border-left-color:var(--bad);background:var(--bad-soft)}
+.md blockquote.c-note,.md blockquote.c-info,.md blockquote.c-abstract{border-left-color:var(--info);background:var(--info-soft)}
+.md blockquote.c-tip,.md blockquote.c-success{border-left-color:var(--accent);background:var(--accent-soft)}
+.md img{max-width:100%}
+.md a.wl{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
+.md a.wl.missing{color:var(--bad);border-bottom-style:dashed}
+.rail{position:sticky;top:76px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:15.5px;margin:0 0 8px;color:var(--muted);font-weight:500;display:flex;justify-content:space-between}
+#local{height:260px;width:100%;border-radius:10px;background:var(--canvas);overflow:hidden;position:relative}
+.bl a{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;text-decoration:none;color:var(--text);font-size:15.5px}
+.bl a:hover{background:var(--surface-2)}
+.bl a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pagefoot{font-size:14.5px;color:var(--muted);margin:0}
+
+@media (max-width:1280px){
+  .ov-help{display:none}
+}
+@media (max-width:600px){
+  #demoFlag,#themeBtn{display:none}
+  .btn.small{padding:5px 8px}
+  .searchbox{min-width:0}
+  .ov-tools{top:auto;bottom:120px}
+}
+@media (max-width:900px){
+  .pagewrap{grid-template-columns:1fr}
+  .rail{position:static}
+  .vault,.brand span,.ov-help{display:none}
+  header.top .bar{gap:6px;padding:0 10px}
+  .searchbox{width:auto;flex:1}
+  .panel{top:auto;height:55%;left:8px;right:8px;bottom:8px;width:auto}
+}
+/* embed mode: PriorMap shows only the graph */
+body.embed header.top,body.embed .ov-title,body.embed #landing,body.embed #ovTools{display:none!important}
+body.embed .home{height:100vh;height:100dvh}
+</style>
+</head>
+<body>
+<script>var EMBED=/[?&]embed=1\b/.test(location.search); if (EMBED) document.body.classList.add("embed"); else location.replace("./");</script>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="./">LLM Wiki <span>뷰어</span></a>
+    <span class="vault" id="vaultName"></span>
+    <span class="demo-flag" id="demoFlag" hidden></span>
+    <span class="spacer"></span>
+    <div class="searchbox" id="searchBox" hidden>
+      <input class="search" id="q" type="search" placeholder="페이지 찾기 (제목·본문)" autocomplete="off" aria-label="위키 검색">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <a class="btn small" id="graphBtn" href="#/" hidden>그래프</a>
+    <a class="btn small" id="indexBtn" href="#/index" hidden>목차</a>
+    <button class="btn small" id="reloadBtn" type="button" hidden title="폴더를 다시 읽어 Codex가 바꾼 내용을 반영">새로고침</button>
+    <button class="btn small" id="closeBtn" type="button" hidden>닫기</button>
+    <button class="btn small" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">테마</button>
+  </div>
+</header>
+
+<div id="landing" class="landing">
+  <h1>내 위키를<br>지식 그래프로 보기</h1>
+  <p class="lead">Codex가 만든 위키 폴더를 고르면 논문, 개념, 질문이 서로 어떻게 이어져 있는지 한 장의 그래프로 펼쳐집니다. 설치할 것이 없습니다.</p>
+  <div class="actions">
+    <button class="btn primary" id="openBtn" type="button">위키 폴더 열기</button>
+    <button class="btn" id="resumeBtn" type="button" hidden></button>
+    <button class="btn" id="demoHBtn" type="button">예시 보기: 논문 52편 (PriorMap)</button>
+    <input type="file" id="dirInput" webkitdirectory directory multiple hidden>
+  </div>
+  <p class="hint">설치할 때 만든 폴더(예: <code>PriorMap-Wiki</code>)를 고르세요.<a href="#" id="demoBtn" hidden></a></p>
+  <div id="loadErr"></div>
+  <div class="trust"><span>파일은 PC 밖으로 나가지 않습니다</span><span>읽기 전용</span><span><code>wiki/</code> 폴더의 마크다운만 읽습니다</span></div>
+  <div class="preview" id="preview" hidden title="눌러서 예시 위키 열기"><div id="pgraph"></div><span class="cap">예시: HBC 논문 52편으로 만든 위키의 연결 그래프 · 눌러서 열기</span></div>
+</div>
+
+<div id="home" class="home" hidden>
+  <div id="graph" role="img" aria-label="위키 페이지 연결 그래프"></div>
+  <div class="ov ov-title" id="ovTitle"></div>
+  <div class="ov ov-tools" id="ovTools">
+    <button class="btn small" id="yearBtn" type="button" hidden title="논문을 발표 연도 순서로 왼쪽에서 오른쪽으로 배치. 위쪽 개념은 그 개념을 처음 쓴 논문의 연도에 놓입니다">연도 흐름</button>
+    <button class="btn small" id="fitBtn" type="button" title="원래 연결 지도로 돌아가 전체를 한 화면에 보기">전체 보기</button>
+  </div>
+  <div class="ov ov-legend" id="legend"></div>
+  <div class="ov ov-help" id="ovHelp">점을 누르면 미리보기 · 두 번 누르면 페이지 열기 · 휠로 확대</div>
+  <div class="ov ov-empty" id="ovEmpty" hidden></div>
+  <aside class="panel" id="panel" hidden></aside>
+</div>
+
+<div id="pageView" hidden></div>
+
+<script src="vendor/marked-12.0.2.min.js"></script>
+<script src="vendor/purify-3.1.6.min.js"></script>
+<script src="vendor/force-graph-1.52.1.min.js"></script>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var W = { files:new Map(), name:"", handle:null, demo:false, edition:"study", backlinks:new Map(), missing:[] };
+
+/* ---------- small utils ---------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function addDays(n){ var d=new Date(); d.setDate(d.getDate()+n); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+
+var FOLDER_LABEL = { "p-map":"논문: 지도·비교표", "p-comm":"논문: 통신 (지도 밖)", "p-power":"논문: 전력 전달·수확", "p-channel":"논문: 채널·안전·보안",
+  "":"기본 페이지", courses:"과목", lectures:"강의", chapters:"교재 장", concepts:"개념", problems:"문제 풀이",
+  review:"복습", answers:"저장한 답변", papers:"논문", metrics:"지표", groups:"연구 그룹",
+  questions:"열린 질문", ideas:"내 아이디어"
+};
+var FOLDER_ORDER = ["","courses","lectures","chapters","papers","p-map","p-comm","p-power","p-channel","concepts","metrics","groups","questions","ideas","problems","review","answers"];
+
+/* ---------- parsing ---------- */
+function parseFM(text){
+  var m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/.exec(text), fm = {};
+  if (!m) return { fm:fm, body:text };
+  m[1].split(/\r?\n/).forEach(function(line){
+    var mm = /^([A-Za-z_][\w-]*):\s*(.*)$/.exec(line); if (!mm) return;
+    var v = mm[2].replace(/\s+#.*$/,"").trim();
+    if (/^\[.*\]$/.test(v)) v = v.slice(1,-1).split(",").map(function(x){ return x.trim().replace(/^["']|["']$/g,""); }).filter(Boolean);
+    else v = v.replace(/^["']|["']$/g,"");
+    fm[mm[1]] = v;
+  });
+  return { fm:fm, body:text.slice(m[0].length) };
+}
+function addFile(path, text, mtime){
+  var key = path.replace(/\.md$/i,"");
+  var p = parseFM(text);
+  var h1 = /^#\s+(.+)$/m.exec(p.body);
+  var parts = key.split("/");
+  W.files.set(key, { key:key, name:parts[parts.length-1], folder:parts.length>1?parts[0]:"", title:h1?h1[1].trim():parts[parts.length-1],
+                     text:text, body:p.body, fm:p.fm, mtime:mtime||0 });
+}
+function resolve(target, fromKey){
+  var t = String(target).split("|")[0].split("#")[0].trim().replace(/\\/g,"/").replace(/\.md$/i,"").replace(/^\.?\/?(wiki\/)?/,"");
+  if (!t) return fromKey || null;
+  if (W.files.has(t)) return t;
+  if (fromKey && fromKey.indexOf("/")>0){
+    var rel = fromKey.split("/").slice(0,-1).concat(t.split("/")), out=[];
+    rel.forEach(function(s){ if (s==="..") out.pop(); else if (s && s!==".") out.push(s); });
+    if (W.files.has(out.join("/"))) return out.join("/");
+  }
+  var base = t.split("/").pop().toLowerCase(), hit=null;
+  W.files.forEach(function(f,k){ if (!hit && f.name.toLowerCase()===base) hit=k; });
+  return hit;
+}
+function linksIn(body){
+  var out=[], re=/\[\[([^\]\n]+)\]\]/g, m;
+  var stripped = body.replace(/```[\s\S]*?```/g,"").replace(/`[^`\n]*`/g,"");
+  while ((m=re.exec(stripped))) out.push(m[1]);
+  return out;
+}
+function buildIndex(){
+  W.backlinks = new Map(); W.missing = [];
+  W.files.forEach(function(f,k){
+    linksIn(f.text).forEach(function(l){
+      var r = resolve(l,k);
+      if (r){ if(!W.backlinks.has(r)) W.backlinks.set(r,new Set()); if (r!==k) W.backlinks.get(r).add(k); }
+      else W.missing.push({ from:k, target:l.split("|")[0] });
+    });
+  });
+  var has = function(fd){ var y=false; W.files.forEach(function(f){ if(f.folder===fd) y=true; }); return y; };
+  W.edition = (has("papers")||W.files.has("my-research")) && !has("courses") ? "research" : "study";
+}
+
+var OWN = /[?&]own=/.test(location.search);
+/* ---------- markdown ---------- */
+var currentKey = null;
+marked.use({ gfm:true, breaks:false, extensions:[{
+  name:"wikilink", level:"inline",
+  start:function(src){ var i=src.indexOf("[["); return i<0?undefined:i; },
+  tokenizer:function(src){ var m=/^!?\[\[([^\]\n]+)\]\]/.exec(src); if (m) return { type:"wikilink", raw:m[0], target:m[1] }; },
+  renderer:function(tok){
+    var parts = tok.target.split("|"), r = resolve(parts[0], currentKey);
+    var label = parts[1] ? parts[1].trim() : (r && W.files.get(r) ? W.files.get(r).title : (parts[0].split("#")[0].split("/").pop() || parts[0]).trim());
+    if (r) return '<a class="wl" href="#/'+encodeURI(r)+'">'+esc(label)+'</a>';
+    return '<a class="wl missing" title="아직 없는 페이지" href="#/'+encodeURI(parts[0].trim())+'">'+esc(label)+'</a>';
+  }
+}]});
+function renderMD(body, key){
+  currentKey = key;
+  var html = DOMPurify.sanitize(marked.parse(body), { FORBID_TAGS:["style","form","input","iframe"], FORBID_ATTR:["style"] });
+  var box = document.createElement("div"); box.className="md"; box.innerHTML = html;
+  box.querySelectorAll("blockquote").forEach(function(bq){
+    var p = bq.querySelector("p"); if (!p) return;
+    var m = /^\s*\[!(\w+)\][+-]?\s*([^\n]*)/.exec(p.textContent); if (!m) return;
+    var type = m[1].toLowerCase();
+    bq.classList.add("callout","c-"+type);
+    var first = p.firstChild;
+    if (first && first.nodeType===3){
+      var nl = first.nodeValue.indexOf("\n");
+      var titleText = (nl>=0 ? first.nodeValue.slice(0,nl) : first.nodeValue).replace(/^\s*\[!\w+\][+-]?\s*/,"");
+      first.nodeValue = nl>=0 ? first.nodeValue.slice(nl+1) : "";
+      var t = document.createElement("span"); t.className="callout-title"; t.textContent = titleText || m[1];
+      p.insertBefore(t, p.firstChild);
+    }
+  });
+  box.querySelectorAll("a[href]").forEach(function(a){
+    var h = a.getAttribute("href");
+    if (/^(https?:|mailto:)/i.test(h)){ a.target="_blank"; a.rel="noopener noreferrer"; return; }
+    if (h.charAt(0)==="#") return;
+    var r = resolve(decodeURI(h), key);
+    if (r) a.setAttribute("href","#/"+encodeURI(r)); else { a.classList.add("wl","missing"); a.removeAttribute("href"); }
+  });
+  box.querySelectorAll("img").forEach(function(img){ var s=img.getAttribute("src")||""; if (!/^(https?:|data:)/.test(s)) img.replaceWith(document.createTextNode("[그림: "+(img.alt||s)+"]")); });
+  return box;
+}
+function inlineMD(s, key){ currentKey = key; return DOMPurify.sanitize(marked.parseInline(s)); }
+
+/* ---------- loading ---------- */
+async function walk(dir, prefix, out){
+  for await (var entry of dir.values()){
+    var name = entry.name;
+    if (entry.kind==="directory"){
+      if (/^(\.|node_modules$)/.test(name)) continue;
+      if (!prefix && name!=="wiki") continue;
+      await walk(entry, prefix+name+"/", out);
+    } else if (/\.md$/i.test(name) && prefix){
+      var f = await entry.getFile(); out.push({ path:prefix+name, file:f });
+    }
+  }
+}
+async function loadFromHandle(handle){
+  var list=[];
+  await walk(handle, "", list);
+  if (!list.length){
+    // maybe the user picked the wiki/ folder itself
+    try { await handle.getFileHandle("index.md"); } catch(e){ throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: PriorMap-Wiki)를 고르세요."); }
+    await walkFlat(handle, "", list);
+    return finishLoad(list.map(function(x){ return { path:x.path, file:x.file }; }), handle.name);
+  }
+  return finishLoad(list.map(function(x){ return { path:x.path.replace(/^wiki\//,""), file:x.file }; }), handle.name);
+}
+async function walkFlat(dir, prefix, out){
+  for await (var entry of dir.values()){
+    if (entry.kind==="directory"){ if (!/^\./.test(entry.name)) await walkFlat(entry, prefix+entry.name+"/", out); }
+    else if (/\.md$/i.test(entry.name)) out.push({ path:prefix+entry.name, file:await entry.getFile() });
+  }
+}
+async function loadFromInput(fileList){
+  var arr = Array.prototype.slice.call(fileList), list=[], root="";
+  arr.forEach(function(f){
+    var rp = f.webkitRelativePath || f.name, segs = rp.split("/");
+    root = root || segs[0];
+    var rest = segs.slice(1);
+    var wi = rest.indexOf("wiki");
+    if (wi===0 && /\.md$/i.test(f.name)) list.push({ path:rest.slice(1).join("/"), file:f });
+  });
+  if (!list.length){
+    var flat = arr.filter(function(f){ return /\.md$/i.test(f.name); });
+    if (flat.some(function(f){ return (f.webkitRelativePath||"").split("/").slice(1).join("/")==="index.md"; }))
+      list = flat.map(function(f){ return { path:(f.webkitRelativePath||f.name).split("/").slice(1).join("/"), file:f }; });
+  }
+  if (!list.length) throw new Error("이 폴더에서 wiki/ 폴더를 찾지 못했습니다. 설치할 때 만든 위키 폴더(예: PriorMap-Wiki)를 고르세요.");
+  return finishLoad(list, root);
+}
+async function finishLoad(list, name){
+  W.files = new Map();
+  for (var i=0;i<list.length;i++){ addFile(list[i].path, await list[i].file.text(), list[i].file.lastModified); }
+  W.name = name; W.demo = false;
+  buildIndex(); showApp();
+}
+
+
+/* ---------- study demo wiki (fictional) ---------- */
+function loadDemo(){
+  var D = {
+"index.md":"---\ntype: index\n---\n# 위키 목차\n\n> 예시 위키입니다. 실제 위키는 `$wiki-ingest`를 할 때마다 Codex가 이 목차를 채웁니다.\n\n## 시작하기\n- [[log]] — 작업 일지\n- [[review/quiz-log]] — 퀴즈 기록과 복습 일정\n\n## 과목\n- [[courses/회로이론]] — 회로이론 (예시)\n\n## 개념 카드\n### 회로이론\n- [[concepts/테브난-등가회로]] — 복잡한 회로를 전압원 하나와 저항 하나로\n- [[concepts/노턴-등가회로]] — 전류원 하나와 저항 하나로\n- [[concepts/중첩의-원리]] — 전원을 하나씩 켜서 더하기\n- [[concepts/최대-전력-전달]] — 부하 저항이 R_th일 때 최대\n\n## 시험 대비·오답노트\n- [[review/회로이론-오답노트]]\n",
+"log.md":"---\ntype: log\n---\n# 작업 일지\n\n- "+addDays(-9)+" | install | LLM Wiki Kit | 템플릿 설치 완료\n- "+addDays(-9)+" | setup | 회로이론 | 과목 허브 생성, 강의계획서 읽음\n- "+addDays(-8)+" | ingest | 회로이론 2주차 | 강의 페이지 1, 개념 카드 1\n- "+addDays(-3)+" | ingest | 회로이론 3주차 | 강의 페이지 1, 개념 카드 3, ⭐ 2곳\n- "+addDays(-3)+" | quiz | 회로이론 3주차 | 5문제 중 3개 정답\n- "+addDays(-1)+" | lint | 전체 | 표기 불일치 1건 수정\n",
+"courses/회로이론.md":"---\ntype: course\ncourse: 회로이론\ntags: [course, circuits]\n---\n# 회로이론\n\n## 한눈에 보기\n- 평가: 중간 35%, 기말 40%, 과제 25% (syllabus p.1)\n- 교재: 예시 교재 3판\n\n## 주차별 강의\n| 주차 | 주제 | 페이지 | 교재 범위 |\n| --- | --- | --- | --- |\n| 2 | 중첩의 원리 | [[lectures/회로이론-w02-중첩]] | ch.4.1–4.3 |\n| 3 | 테브난과 노턴 | [[lectures/회로이론-w03-테브난과노턴]] | ch.4.5–4.8 |\n\n## 시험 범위\n- 중간: 1–7주차 (syllabus p.2)\n\n## 핵심 개념 지도\n- [[concepts/중첩의-원리]] → [[concepts/테브난-등가회로]] → [[concepts/최대-전력-전달]]\n- [[concepts/테브난-등가회로]] ↔ [[concepts/노턴-등가회로]] : 전원 변환으로 서로 바뀜\n",
+"lectures/회로이론-w02-중첩.md":"---\ntype: lecture\ncourse: \"[[courses/회로이론]]\"\nweek: 2\ntags: [lecture, circuits]\n---\n# 2주차: 중첩의 원리\n\n**이번 강의 한 줄 요약**: 선형 회로에서는 전원을 하나씩만 켜고 구한 답을 더하면 된다.\n\n## 핵심 내용\n- 끈 전압원은 단락, 끈 전류원은 개방 (s.5)\n- ⭐ 강조: 전력은 중첩되지 않는다 (s.11)\n\n## 관련 페이지\n- [[concepts/중첩의-원리]]\n",
+"lectures/회로이론-w03-테브난과노턴.md":"---\ntype: lecture\ncourse: \"[[courses/회로이론]]\"\nweek: 3\nsource: raw/lectures/회로이론/week03.pptx\ntags: [lecture, circuits]\n---\n# 3주차: 테브난과 노턴\n\n**이번 강의 한 줄 요약**: 어떤 선형 회로든 단자 두 개에서 보면 전원 하나와 저항 하나로 바꿀 수 있다.\n\n## 학습 목표\n- V_th, R_th, I_N을 구할 수 있다\n- 종속 전원이 있을 때 R_th를 구할 수 있다\n\n## 핵심 내용 (슬라이드 순서대로)\n- 부하를 떼고 개방 전압을 구하면 V_th (s.11)\n- 독립 전원을 끄고 단자에서 본 저항이 R_th (s.12)\n- ⭐ 강조: 종속 전원은 끄지 않고 테스트 전원을 붙인다 (s.14)\n- 단락 전류가 I_N, 그리고 R_th = V_th / I_N (s.22)\n\n> [!note] 교재 표기\n> 교재는 R_th 대신 R_eq를 씁니다 (교재 p.152). 이 위키는 수업 표기를 따릅니다.\n\n## 이해 확인 질문\n1. 종속 전원이 있을 때 전원을 모두 끄면 왜 안 될까?\n2. V_th와 I_N만 알 때 R_th는?\n3. 노턴 회로를 테브난 회로로 바꾸려면?\n\n## 관련 페이지\n- [[concepts/테브난-등가회로]], [[concepts/노턴-등가회로]], [[concepts/최대-전력-전달]]\n",
+"concepts/테브난-등가회로.md":"---\ntype: concept\ncourse: \"[[courses/회로이론]]\"\ntags: [concept, circuits]\nmastery: learning\n---\n# 테브난 등가회로\n\n**한 줄 정의**: 두 단자에서 본 선형 회로를 전압원 V_th와 직렬 저항 R_th로 바꾼 것 ([[lectures/회로이론-w03-테브난과노턴]], s.6)\n\n## 직관적으로 말하면\n- 벽의 콘센트 뒤에 무엇이 있든, 콘센트 입장에서는 \"전지 하나와 저항 하나\"로 보인다. (보충 설명)\n\n## 구하는 순서\n1. 부하를 떼어 낸다 (s.10)\n2. 개방 전압 → V_th (s.11)\n3. 독립 전원을 끄고 본 저항 → R_th (s.12)\n\n## 흔한 실수\n> [!warning] 종속 전원까지 끄기\n> 종속 전원은 끄지 않는다. 테스트 전원을 붙여 V/I로 구한다 (s.14). 퀴즈에서 한 번 틀렸음 → [[review/회로이론-오답노트]]\n\n## 관련\n- [[concepts/노턴-등가회로]] · [[concepts/최대-전력-전달]] · [[concepts/중첩의-원리]]\n",
+"concepts/노턴-등가회로.md":"---\ntype: concept\ncourse: \"[[courses/회로이론]]\"\ntags: [concept, circuits]\nmastery: mastered\n---\n# 노턴 등가회로\n\n**한 줄 정의**: 전류원 I_N과 병렬 저항 R_th로 바꾼 것 ([[lectures/회로이론-w03-테브난과노턴]], s.22)\n\n## 수식\n- I_N = V_th / R_th\n\n## 관련\n- [[concepts/테브난-등가회로]]\n",
+"concepts/중첩의-원리.md":"---\ntype: concept\ncourse: \"[[courses/회로이론]]\"\ntags: [concept, circuits]\nmastery: learning\n---\n# 중첩의 원리\n\n**한 줄 정의**: 선형 회로의 응답은 각 독립 전원이 혼자 있을 때 응답의 합 ([[lectures/회로이론-w02-중첩]], s.3)\n\n## 흔한 실수\n- 전력을 중첩으로 더하기 (s.11)\n",
+"concepts/최대-전력-전달.md":"---\ntype: concept\ncourse: \"[[courses/회로이론]]\"\ntags: [concept, circuits]\nmastery: new\n---\n# 최대 전력 전달\n\n**한 줄 정의**: 부하 저항이 R_th와 같을 때 부하 전력이 최대 ([[lectures/회로이론-w03-테브난과노턴]], s.28)\n\n## 수식\n- P_max = V_th² / (4 R_th)\n\n## 관련\n- [[concepts/테브난-등가회로]]\n",
+"review/quiz-log.md":"---\ntype: review\n---\n# 퀴즈 기록과 복습 일정\n\n| 날짜 | 개념 | 결과 | 연속 정답 | 다음 복습일 |\n| --- | --- | --- | --- | --- |\n| "+addDays(-3)+" | [[concepts/테브난-등가회로]] | 틀림 | 0 | "+addDays(-2)+" |\n| "+addDays(-3)+" | [[concepts/노턴-등가회로]] | 맞음 | 3 | "+addDays(11)+" |\n| "+addDays(-3)+" | [[concepts/중첩의-원리]] | 맞음 | 1 | "+addDays(0)+" |\n| "+addDays(-3)+" | [[concepts/최대-전력-전달]] | 틀림 | 0 | "+addDays(-2)+" |\n",
+"review/회로이론-오답노트.md":"---\ntype: review\ncourse: \"[[courses/회로이론]]\"\n---\n# 회로이론 오답노트\n\n## "+addDays(-3)+" 퀴즈\n| 문제 요약 | 내 답 | 왜 틀렸나 | 올바른 생각 |\n| --- | --- | --- | --- |\n| 종속 전원이 있을 때 R_th | 전원 다 끄고 계산 | 개념 오해 | 테스트 전원을 붙여 V/I ([[concepts/테브난-등가회로]]) |\n"
+  };
+  W.files = new Map();
+  var now = Date.now(), i = 0;
+  Object.keys(D).forEach(function(p){ addFile(p, D[p], now - (i++)*3600e3*7); });
+  W.name = "Study-Wiki (예시)"; W.demo = "study"; W.handle = null;
+  buildIndex(); showApp();
+}
+
+
+/* ---------- research demo: real papers, loaded from demo/research/ ---------- */
+var demoCache = {};
+async function fetchDemoResearch(which){
+  which = which || "research";
+  if (demoCache[which]) return demoCache[which];
+  var base = "demo/"+which+"/";
+  var list = await (await fetch(base+"manifest.json", {cache:"no-cache"})).json();
+  var texts = await Promise.all(list.map(function(p){ return fetch(base+"wiki/"+p.split("/").map(encodeURIComponent).join("/")).then(function(r){ if(!r.ok) throw new Error(p); return r.text(); }); }));
+  return (demoCache[which] = { list:list, texts:texts });
+}
+var PV = null;
+async function initPreview(){
+  if (PV || location.protocol==="file:") return;
+  try {
+    var d = await fetchDemoResearch("hbc");
+    if ($("landing").hidden) return;
+    var saved = W.files; W.files = new Map();
+    d.list.forEach(function(p,i){ addFile(p, d.texts[i], 0); });
+    buildGraph();
+    var data = { nodes:G.nodes.map(function(n){ return { id:n.id, title:n.title, folder:n.folder, deg:n.deg }; }), links:G.links.map(function(l){ return { source:l.source, target:l.target }; }) };
+    var dd = G.nodes.map(function(n){ return n.deg; }).sort(function(a,b){ return b-a; }), thr = dd[Math.min(3, dd.length-1)] || 99;
+    W.files = saved; G = { nodes:[], links:[], byId:{}, adj:{} };
+    $("preview").hidden = false;
+    var el = $("pgraph");
+    PV = ForceGraph()(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
+      .graphData(data).nodeLabel(function(){ return ""; })
+      .nodeCanvasObject(function(n, ctx, scale){
+        var r = radius(n); ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+        ctx.lineWidth = 1.2/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.stroke();
+        if (n.deg >= thr){ ctx.font = "500 "+(11/scale)+'px "Noto Sans KR", sans-serif'; ctx.textAlign="center"; ctx.textBaseline="top"; var lb=shortLabel(n.title); ctx.lineWidth=3/scale; ctx.strokeStyle=CSS["--canvas"]; ctx.strokeText(lb,n.x,n.y+r+2/scale); ctx.fillStyle=CSS["--text"]; ctx.fillText(lb,n.x,n.y+r+2/scale); }
+      })
+      .linkColor(function(){ return CSS["--edge"]; }).linkWidth(0.8)
+      .enableZoomInteraction(false).enablePanInteraction(false).enableNodeDrag(false).enablePointerInteraction(false)
+      .cooldownTicks(250).onEngineStop(function(){ PV && PV.zoomToFit(400, 30); });
+    PV.d3Force("charge").strength(-160);
+    $("preview").onclick = function(){ $("demoHBtn").click(); };
+  } catch(e){ /* preview is optional */ }
+}
+window.LLMWikiViewer = { graph:function(){ return FG; }, select:function(id){   // false when this wiki has no such page
+  var n = id && G.byId[id]; if (id && !n) return false;
+  select(id);
+  if (n && FG && n.x!=null){   // on narrow screens the panel covers the lower half: centre in what is left above it
+    var h = $("graph").clientHeight, top = $("panel").offsetTop, up = top > h*0.3 ? (h-top)/2/FG.zoom() : 0;
+    FG.centerAt(n.x, n.y+up, 600);
+  }
+  return true;
+} };
+function dropPreview(){ if (PV){ PV._destructor && PV._destructor(); PV = null; $("pgraph").innerHTML = ""; } $("preview").hidden = true; }
+/* HBC circuit survey demo (PriorMap): loaded from demo/hbc/ */
+async function loadDemoHBC(){
+  try {
+    var d = await fetchDemoResearch("hbc");
+    W.files = new Map();
+    var now = Date.now();
+    d.list.forEach(function(p,i){ addFile(p, d.texts[i], now - i*3600e3); });
+    W.name = "HBC 회로 선행연구 위키 (PriorMap 예시)"; W.demo = "hbc"; W.handle = null;
+    buildIndex(); showApp();
+  } catch(e){
+    showErr("예시 위키를 불러오지 못했습니다. 인터넷 주소(https://…/viewer.html?demo=hbc)로 열었는지 확인하세요. ("+(e && e.message || e)+")");
+  }
+}
+async function loadDemoResearch(){
+  try {
+    var d = await fetchDemoResearch(), list = d.list, texts = d.texts;
+    W.files = new Map();
+    var now = Date.now();
+    list.forEach(function(p,i){ addFile(p, texts[i], now - i*3600e3); });
+    W.name = "RAG 논문 위키 (예시)"; W.demo = "research"; W.handle = null;
+    buildIndex(); showApp();
+  } catch(e){
+    showErr("예시 위키를 불러오지 못했습니다. 인터넷 주소(https://…/viewer.html?demo=research)로 열었는지 확인하세요. ("+(e && e.message || e)+")");
+  }
+}
+
+/* inside PriorMap with the user's own folder: the parent page has already read wiki/*.md */
+function loadOwn(){
+  var o = null; try { o = parent.PRIORMAP_WIKI; } catch(e){}
+  if (parent===window || !o || !o.files || !o.files.length){ showErr("PriorMap의 「6. 내 분야 논문으로 만들기」에서 위키 폴더를 먼저 연결하세요."); return; }
+  W.files = new Map();
+  o.files.forEach(function(f){ addFile(f.path, f.text, f.mtime); });
+  W.name = o.name; W.demo = false; W.handle = null;
+  buildIndex(); showApp();
+}
+
+/* ---------- colors (validated categorical palette, fixed per folder) ---------- */
+var PAL = { light:["#257de0","#f47230","#00b894","#f2a600","#ee7fac","#008a17","#6a4ce2","#ec4647"],
+            dark: ["#338ced","#e76624","#00a888","#d28e05","#e24d8b","#0aac23","#9887ef","#eb6263"] };
+var SLOT = { papers:1, concepts:2, metrics:3, groups:4, questions:5, answers:6, ideas:7,
+             courses:1, lectures:3, chapters:4, problems:5, review:8 };
+var CSS = {};
+function isDark(){ var t=document.documentElement.getAttribute("data-theme"); return t ? t==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+function readCSS(){ var s=getComputedStyle(document.documentElement); ["--text","--muted","--edge","--accent","--canvas","--surface"].forEach(function(k){ CSS[k]=s.getPropertyValue(k).trim(); }); }
+var CATCOL = { "p-map":["#a6192e","#f07d8c"], "p-comm":["#2f5d8a","#8fb8e3"], "p-power":["#2e7d3a","#7fd18b"], "p-channel":["#6b3fa0","#c9a6f0"] };
+function colorOf(folder){ if (CATCOL[folder]) return CATCOL[folder][isDark()?1:0]; var s=SLOT[folder]; return s ? PAL[isDark()?"dark":"light"][s-1] : (isDark()?"#8d918e":"#9a968c"); }
+function dotHTML(folder){ return '<i class="dot" style="background:'+colorOf(folder)+'"></i>'; }
+
+/* ---------- graph model ---------- */
+var G = { nodes:[], links:[], byId:{}, adj:{} };
+function buildGraph(){
+  var nodes=[], byId={}, links=[], seen={}, adj={};
+  W.files.forEach(function(f,k){
+    if (k==="index" || k==="log") return;
+    if (W.demo==="hbc" && f.folder==="answers") return;
+    var y = parseInt(f.fm.year,10);
+    var fdr = f.folder;
+    if (W.demo==="hbc" && fdr==="papers"){ var tg=String(f.fm.tags||""); fdr = /communication/.test(tg) ? "p-map" : /power/.test(tg) ? "p-power" : /channel/.test(tg) ? "p-channel" : "p-comm"; }
+    byId[k] = { id:k, title:f.title, folder:fdr, year: y>1900 && y<2100 ? y : null, deg:0 };
+    nodes.push(byId[k]); adj[k] = new Set();
+  });
+  W.files.forEach(function(f,k){
+    if (!byId[k]) return;
+    linksIn(f.text).forEach(function(l){
+      var r = resolve(l,k); if (!r || r===k || !byId[r]) return;
+      var a = k<r?k:r, b = k<r?r:k, id = a+"\u0000"+b;
+      if (seen[id]) return; seen[id]=1;
+      links.push({ source:a, target:b }); byId[a].deg++; byId[b].deg++; adj[a].add(b); adj[b].add(a);
+    });
+  });
+  var degs = nodes.map(function(n){ return n.deg; }).sort(function(a,b){ return b-a; });
+  G = { nodes:nodes, links:links, byId:byId, adj:adj, labelDeg: Math.max(3, degs[Math.min(7, degs.length-1)] || 3) };
+}
+function radius(n){ return 3.2 + Math.sqrt(n.deg)*1.9; }
+function shortLabel(t){ return t.length>26 ? t.slice(0,25)+"…" : t; }
+
+/* ---------- main graph ---------- */
+var FG = null, hidden = {}, hoverId = null, selId = null, hits = null, yearMode = false, fitted = false, lastClick = {id:null,t:0};
+function focusId(){ return hoverId && !hits ? hoverId : (selId || null); }
+function focusSet(){
+  var id = focusId();
+  if (id){ var s = new Set(G.adj[id]); s.add(id); return s; }
+  return hits;
+}
+/* year mode: a fixed timeline. One column per year that has papers (empty years are skipped),
+   papers stacked inside their column, concepts on a row above, groups and other pages on a row below. */
+var YEAR_W = 230, ROW_H = 44;
+function yearCols(){ var ys = {}; G.nodes.forEach(function(n){ if (n.year) ys[n.year]=1; }); return Object.keys(ys).map(Number).sort(function(a,b){ return a-b; }); }
+function colX(i, nCols){ return (i - (nCols-1)/2) * YEAR_W; }
+function layoutYears(){
+  var cols = yearCols(), nC = cols.length, maxStack = 1;
+  var byYear = {}; G.nodes.forEach(function(n){ if (n.year) (byYear[n.year] = byYear[n.year] || []).push(n); });
+  cols.forEach(function(y, i){
+    var list = byYear[y].sort(function(a,b){ return (a.folder+a.title).localeCompare(b.folder+b.title, "ko"); });
+    maxStack = Math.max(maxStack, list.length);
+    list.forEach(function(n, j){ n.fx = colX(i, nC); n.fy = (j - (list.length-1)/2) * ROW_H; });
+  });
+  var top = -(maxStack/2 + 1.2) * ROW_H, bottom = (maxStack/2 + 1.2) * ROW_H;
+  // concepts (up) and groups/metrics (down) sit in the column of the earliest paper they link to,
+  // so reading left to right shows when each idea first appeared in this folder
+  function firstYear(n){ var y = 9999; (G.adj[n.id] ? Array.from(G.adj[n.id]) : []).forEach(function(k){ var m = G.byId[k]; if (m && m.year && m.year < y) y = m.year; }); return y; }
+  var STEP = ROW_H*1.0, upMax = 0;
+  [["up", function(n){ return !n.year && n.folder==="concepts"; }], ["down", function(n){ return !n.year && n.folder!=="concepts"; }]].forEach(function(pair){
+    var byCol = {};
+    G.nodes.filter(pair[1]).forEach(function(n){
+      var fy = firstYear(n), ci = cols.indexOf(fy); if (ci < 0) ci = fy===9999 ? nC-1 : cols.filter(function(c){ return c < fy; }).length;
+      n.firstYear = fy===9999 ? null : fy; (byCol[ci] = byCol[ci] || []).push(n);
+    });
+    Object.keys(byCol).forEach(function(ci){
+      var list = byCol[ci].sort(function(a,b){ return (a.title).localeCompare(b.title, "ko"); });
+      list.forEach(function(n, j){ n.fx = colX(+ci, nC); n.fy = pair[0]==="up" ? top - j*STEP : bottom + j*STEP; });
+      if (pair[0]==="up") upMax = Math.max(upMax, list.length);
+    });
+  });
+  top = top - Math.max(0, upMax-1)*STEP;
+  G.yearCols = cols; G.yearTop = top - ROW_H*1.4;
+}
+function clearYears(){ G.nodes.forEach(function(n){ n.fx = undefined; n.fy = undefined; }); }
+function yearForce(){ var f = function(){}; f.initialize = function(){}; return f; }
+function yearRange(){ var c = yearCols(); return c.length ? [c[0], c[c.length-1]] : [9999,0]; }
+function visibleData(){
+  var keep = {}; var nodes = G.nodes.filter(function(n){ if (hidden[n.folder]) return false; keep[n.id]=1; return true; });
+  var links = G.links.filter(function(l){ var s = l.source.id||l.source, t = l.target.id||l.target; return keep[s] && keep[t]; });
+  return { nodes:nodes, links:links };
+}
+function drawNode(n, ctx, scale){
+  var fs = focusSet(), on = !fs || fs.has(n.id), r = radius(n);
+  ctx.globalAlpha = on ? 1 : 0.14;
+  ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+  ctx.lineWidth = (n.id===selId ? 3 : 1.4)/scale; ctx.strokeStyle = n.id===selId ? CSS["--text"] : CSS["--canvas"]; ctx.stroke();
+  var showLabel = fs ? fs.has(n.id) : (scale > (OWN ? 1.1 : 2.2) || (n.deg >= G.labelDeg && scale > 0.9) || (yearMode && (scale > 0.95 || !n.year)));
+  if (showLabel){
+    var size = yearMode && !fs ? Math.max(12/scale, 2.4) : Math.max(13.5/scale, 2.4);
+    ctx.font = (n.id===selId||n.id===hoverId ? "700 " : "500 ") + size + 'px "Noto Sans KR", sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    var label = yearMode && !fs ? (n.title.length>14 ? n.title.slice(0,13)+"…" : n.title) : shortLabel(n.title), y = n.y + r + 2/scale;
+    ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(label, n.x, y);
+    ctx.fillStyle = CSS["--text"]; ctx.fillText(label, n.x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function linkOn(l){ var fs = focusSet(); if (!fs) return null; var s=l.source.id||l.source, t=l.target.id||l.target; var id = focusId(); return id ? (s===id||t===id) : (fs.has(s)&&fs.has(t)); }
+function drawYears(ctx, scale){
+  if (!yearMode || !FG || !G.yearCols) return;
+  var cols = G.yearCols, nC = cols.length;
+  var top = G.yearTop, bot = -G.yearTop;
+  ctx.save();
+  cols.forEach(function(y, i){
+    var x = colX(i, nC);
+    ctx.strokeStyle = CSS["--edge"]; ctx.globalAlpha = 0.6; ctx.lineWidth = 1/scale; ctx.setLineDash([4/scale, 4/scale]);
+    ctx.beginPath(); ctx.moveTo(x, top + 18/scale); ctx.lineTo(x, bot); ctx.stroke();
+    ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.font = "700 " + Math.max(17/scale, 5) + 'px "Noto Sans KR", sans-serif'; ctx.fillStyle = CSS["--muted"]; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText(String(y), x, top);
+  });
+  ctx.restore();
+}
+function mountGraph(){
+  readCSS();
+  var el = $("graph");
+  if (FG){ FG._destructor && FG._destructor(); el.innerHTML = ""; FG = null; }
+  fitted = false; selId = null; hoverId = null; hits = null;
+  FG = ForceGraph()(el)
+    .width(el.clientWidth).height(el.clientHeight)
+    .backgroundColor("rgba(0,0,0,0)")
+    .graphData(visibleData())
+    .nodeId("id").nodeLabel(function(){ return ""; })
+    .nodeCanvasObject(drawNode)
+    .nodePointerAreaPaint(function(n, color, ctx){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, radius(n)+3, 0, 2*Math.PI); ctx.fill(); })
+    .linkColor(function(l){ var o = linkOn(l); return o===true ? CSS["--accent"] : CSS["--edge"]; })
+    .linkWidth(function(l){ return linkOn(l)===true ? 1.8 : 0.8; })
+    .linkVisibility(function(l){ return linkOn(l)!==false; })
+    .autoPauseRedraw(false)
+    .cooldownTicks(300)
+    .onRenderFramePre(drawYears)
+    .onNodeHover(function(n){ hoverId = n ? n.id : null; el.style.cursor = n ? "pointer" : ""; })
+    .onNodeClick(function(n){
+      var t = Date.now();
+      if (lastClick.id===n.id && t-lastClick.t < 400){ if (EMBED){ embedOpen(n.id); return; } location.hash = "#/"+encodeURI(n.id); return; }
+      lastClick = { id:n.id, t:t }; select(n.id);
+    })
+    .onBackgroundClick(function(){ select(null); })
+    .onEngineStop(function(){ if (!fitted){ fitted = true; FG.zoomToFit(500, 80); setTimeout(function(){ if (FG && FG.zoom() > 2.4) FG.zoom(2.4, 300); }, 520); } });
+  el.onmouseleave = function(){ hoverId = null; };
+  FG.d3Force("charge").strength(-160);
+  if (OWN) FG.d3Force("charge").distanceMax(160);   // a small wiki often has separate clusters: keep them close
+  FG.d3Force("link").distance(function(l){ return 40 + 6*Math.sqrt(Math.min(l.source.deg||1, l.target.deg||1)); });
+  FG.d3Force("year", yearForce());
+}
+function select(id){
+  selId = id; hoverId = null;
+  var p = $("panel");
+  if (!id){ p.hidden = true; return; }
+  var f = W.files.get(id), n = G.byId[id]; if (!f || !n){ p.hidden = true; return; }
+  var nb = Array.from(G.adj[id]).map(function(k){ return G.byId[k]; }).filter(Boolean)
+    .sort(function(a,b){ var ia=FOLDER_ORDER.indexOf(a.folder), ib=FOLDER_ORDER.indexOf(b.folder); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || a.title.localeCompare(b.title,"ko"); });
+  p.innerHTML = '<button class="x" type="button" aria-label="닫기">×</button>'+
+    '<div class="ph"><div class="kind">'+dotHTML(n.folder)+esc(FOLDER_LABEL[n.folder]||n.folder||"맨 위")+'</div><h2>'+esc(f.title)+'</h2>'+badgesHTML(f, true)+'</div>'+
+    '<div class="pb">'+(summaryOf(f) ? '<p class="sum">'+summaryOf(f)+'</p>' : '')+
+    '<h3>연결된 페이지 '+nb.length+'</h3>'+nb.map(function(m){ return '<button class="nb" type="button" data-id="'+esc(m.id)+'">'+dotHTML(m.folder)+'<span class="t">'+esc(m.title)+'</span></button>'; }).join("")+'</div>'+
+    (EMBED ? (/^papers\//.test(id) ? '<div class="pf"><button class="btn primary" type="button" id="embedEv">수치와 원문 근거 보기</button></div>' : '')
+           : '<div class="pf"><a class="btn primary" href="#/'+encodeURI(id)+'">페이지 열기</a></div>');
+  p.hidden = false;
+  p.querySelector(".x").onclick = function(){ select(null); };
+  if ($("embedEv")) $("embedEv").onclick = function(){ embedOpen(id); };
+  p.querySelectorAll(".nb").forEach(function(b){
+    b.onclick = function(){ var m = G.byId[b.dataset.id]; select(m.id); if (FG && m.x!=null){ FG.centerAt(m.x, m.y, 600); } };
+    b.onmouseenter = function(){ hoverId = b.dataset.id; }; b.onmouseleave = function(){ hoverId = null; };
+  });
+}
+function summaryOf(f){
+  var m = /\*\*(?:한 줄 요약|정의|한 줄 정의|이번 강의 한 줄 요약)\*\*\s*[:：]\s*(.+)/.exec(f.body), s;
+  if (m) s = m[1];
+  else {
+    var lines = f.body.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(function(l){ return l && !/^(#|>|\||-{3}|```|!\[)/.test(l); });
+    s = lines[0] || "";
+  }
+  if (s.length > 260) s = s.slice(0,258)+"…";
+  return inlineMD(s, f.key);
+}
+function badgesHTML(f, compact){
+  var fm = f.fm, b = [];
+  if (fm.year) b.push('<span class="badge">'+esc(fm.year)+'</span>');
+  if (fm.venue) b.push('<span class="badge">'+esc(fm.venue)+'</span>');
+  if (fm.week) b.push('<span class="badge">'+esc(fm.week)+'주차</span>');
+  if (fm.status) b.push('<span class="badge">'+esc(fm.status)+'</span>');
+  if (fm.mastery){ var ml={new:"새 개념",learning:"공부 중",mastered:"익힘"}[fm.mastery]||fm.mastery; b.push('<span class="badge m-'+esc(fm.mastery)+'">'+esc(ml)+'</span>'); }
+  if (f.folder==="ideas" || f.key==="my-research" || fm.private==="true") b.push('<span class="badge private">비공개</span>');
+  if (!compact) (Array.isArray(fm.tags)?fm.tags:[]).forEach(function(t){ b.push('<span class="badge">#'+esc(t)+'</span>'); });
+  return b.length ? '<div class="badges">'+b.join("")+'</div>' : '';
+}
+function renderLegend(){
+  var counts = {}; G.nodes.forEach(function(n){ counts[n.folder] = (counts[n.folder]||0)+1; });
+  $("legend").innerHTML = folderOrder(Object.keys(counts)).map(function(fd){
+    return '<button class="chip'+(hidden[fd]?' off':'')+'" type="button" data-fd="'+esc(fd)+'" title="눌러서 숨기기/보이기">'+dotHTML(fd)+esc(FOLDER_LABEL[fd]||fd)+' <span class="n">'+counts[fd]+'</span></button>';
+  }).join("");
+  $("legend").querySelectorAll(".chip").forEach(function(c){
+    c.onclick = function(){ var fd = c.dataset.fd; hidden[fd] = !hidden[fd]; c.classList.toggle("off", !!hidden[fd]); if (FG) FG.graphData(visibleData()); };
+  });
+}
+function renderOverlay(){
+  var g = groupFiles(), isStudy = W.edition==="study";
+  var main = isStudy ? [["lectures","강의"],["concepts","개념"]] : [["papers","논문"],["concepts","개념"]];
+  var nums = main.map(function(x){ return '<span><b>'+((g[x[0]]||[]).length)+'</b>'+x[1]+'</span>'; }).join("") +
+    '<span><b>'+G.links.length+'</b>연결</span>';
+  var extra = "";
+  if (isStudy){
+    var q = parseQuizLog(), t = today(), due = q ? q.rows.filter(function(r){ return r.next && r.next<=t; }).length : 0;
+    if (due) extra = '<a class="due" href="#/review/quiz-log">오늘 복습할 개념 '+due+'개 →</a>';
+  }
+  $("ovTitle").innerHTML = '<h1>'+esc(W.name)+'</h1><div class="nums">'+nums+'</div>'+extra;
+  var withYear = G.nodes.filter(function(n){ return n.year; }).length;
+  $("yearBtn").hidden = withYear < 3;
+  $("yearBtn").classList.toggle("on", yearMode);
+  var empty = G.links.length < 2;
+  $("ovEmpty").hidden = !empty;
+  if (empty) $("ovEmpty").innerHTML = '<h2>아직 그래프가 비어 있습니다</h2><p>'+(isStudy ? '<code>raw/lectures/</code>에 강의자료를 넣고' : '<code>raw/papers/</code>에 논문 PDF를 넣고')+' Codex에게 <code>$wiki-ingest</code>를 시키세요. 페이지가 생기고 서로 링크될 때마다 여기에 점과 선이 늘어납니다.</p>';
+}
+function parseQuizLog(){
+  var f = W.files.get("review/quiz-log"); if (!f) return null;
+  var lines = f.body.split(/\r?\n/).filter(function(l){ return /^\s*\|/.test(l); });
+  if (lines.length<2) return { rows:[] };
+  var cells = function(l){ return l.trim().replace(/^\||\|$/g,"").split("|").map(function(c){ return c.trim(); }); };
+  var head = cells(lines[0]);
+  var ic = head.findIndex(function(h){ return /개념/.test(h); }), id = head.findIndex(function(h){ return /다음/.test(h); });
+  if (ic<0 || id<0) return { rows:[] };
+  var latest = new Map();
+  lines.slice(1).forEach(function(l){
+    if (/^\s*\|\s*:?-{2,}/.test(l)) return;
+    var c = cells(l); if (!c[ic]) return;
+    latest.set(c[ic], { concept:c[ic], next:c[id]||"" });
+  });
+  return { rows:Array.from(latest.values()) };
+}
+
+/* ---------- page view with local graph ---------- */
+var LG = null;
+function renderPage(key){
+  var v = $("pageView"), f = W.files.get(key);
+  if (LG){ LG._destructor && LG._destructor(); LG = null; }
+  if (!f){
+    v.innerHTML = '<div class="pagewrap"><div class="md"><h1>'+esc(key.split("/").pop())+'</h1><p>아직 없는 페이지입니다. Codex에게 "'+esc(key.split("/").pop())+' 페이지 만들어줘"라고 하거나 <code>$wiki-lint</code>로 정리하세요.</p><p><a href="#/">그래프로 돌아가기</a></p></div></div>';
+    return;
+  }
+  var obs = W.demo ? "" : '<a href="obsidian://open?vault='+encodeURIComponent(W.name)+'&file='+encodeURIComponent("wiki/"+key)+'">Obsidian에서 열기</a>';
+  v.innerHTML = '<div class="pagewrap"><article><div class="crumb"><a href="#/">← 그래프</a><span>'+dotHTML(f.folder)+' '+esc(FOLDER_LABEL[f.folder]||"맨 위")+'</span><code>wiki/'+esc(key)+'.md</code></div>'+badgesHTML(f,false)+'<div id="mdHost"></div></article><aside class="rail" id="rail"></aside></div>';
+  $("mdHost").appendChild(renderMD(f.body, key));
+  var nb = G.adj[key] ? Array.from(G.adj[key]) : [];
+  var bl = Array.from(W.backlinks.get(key)||[]).filter(function(k){ return k!=="index" && k!=="log"; });
+  var rail = '';
+  if (nb.length) rail += '<div class="card"><h2><span>주변 연결</span><span>'+nb.length+'</span></h2><div id="local"></div></div>';
+  if (bl.length) rail += '<div class="card bl"><h2><span>이 페이지를 가리키는 페이지</span><span>'+bl.length+'</span></h2>'+bl.sort().map(function(k){ var g=W.files.get(k); return '<a href="#/'+encodeURI(k)+'">'+dotHTML(g.folder)+'<span>'+esc(g.title)+'</span></a>'; }).join("")+'</div>';
+  rail += '<p class="pagefoot">읽기 전용입니다. 고치려면 Codex에게 말하세요.'+(obs?' '+obs:'')+'</p>';
+  $("rail").innerHTML = rail;
+  if (nb.length) mountLocal(key, nb);
+}
+function mountLocal(key, nb){
+  var el = $("local"), ids = new Set(nb.concat([key]));
+  var nodes = Array.from(ids).map(function(k){ var n = G.byId[k]; return { id:k, title:n.title, folder:n.folder, deg:n.deg, me:k===key }; });
+  var links = G.links.map(function(l){ return { s:l.source.id||l.source, t:l.target.id||l.target }; })
+    .filter(function(l){ return ids.has(l.s) && ids.has(l.t); }).map(function(l){ return { source:l.s, target:l.t }; });
+  var hov = null;
+  LG = ForceGraph()(el).width(el.clientWidth).height(el.clientHeight).backgroundColor("rgba(0,0,0,0)")
+    .graphData({ nodes:nodes, links:links }).nodeLabel(function(){ return ""; })
+    .nodeCanvasObject(function(n, ctx, scale){
+      var r = n.me ? 7 : 4.5;
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 2*Math.PI); ctx.fillStyle = colorOf(n.folder); ctx.fill();
+      ctx.lineWidth = (n.me?2.5:1.2)/scale; ctx.strokeStyle = n.me ? CSS["--text"] : CSS["--canvas"]; ctx.stroke();
+      if (n.me || n.id===hov || nodes.length <= 9){
+        ctx.font = (n.me?"700 ":"500 ")+Math.max(10.5/scale,2)+'px "Noto Sans KR", sans-serif'; ctx.textAlign="center"; ctx.textBaseline="top";
+        var lb = shortLabel(n.title); ctx.lineWidth = 3/scale; ctx.strokeStyle = CSS["--canvas"]; ctx.strokeText(lb, n.x, n.y+r+2/scale); ctx.fillStyle = CSS["--text"]; ctx.fillText(lb, n.x, n.y+r+2/scale);
+      }
+    })
+    .nodePointerAreaPaint(function(n, color, ctx){ ctx.fillStyle = color; ctx.beginPath(); ctx.arc(n.x, n.y, 8, 0, 2*Math.PI); ctx.fill(); })
+    .linkColor(function(){ return CSS["--edge"]; }).linkWidth(1)
+    .autoPauseRedraw(false).cooldownTicks(150)
+    .onNodeHover(function(n){ hov = n ? n.id : null; el.style.cursor = n && !n.me ? "pointer" : ""; })
+    .onNodeClick(function(n){ if (!n.me) location.hash = "#/"+encodeURI(n.id); })
+    .onEngineStop(function(){ LG && LG.zoomToFit(300, 34); });
+  LG.d3Force("charge").strength(-120);
+}
+
+/* ---------- views & routing ---------- */
+function groupFiles(){
+  var g = {};
+  W.files.forEach(function(f){ (g[f.folder] = g[f.folder] || []).push(f); });
+  return g;
+}
+function folderOrder(keys){
+  return keys.sort(function(a,b){ var ia=FOLDER_ORDER.indexOf(a), ib=FOLDER_ORDER.indexOf(b); ia=ia<0?99:ia; ib=ib<0?99:ib; return ia-ib || a.localeCompare(b); });
+}
+function showApp(){
+  dropPreview();
+  $("landing").hidden = true;
+  ["searchBox","closeBtn","graphBtn"].forEach(function(id){ $(id).hidden = false; });
+  if (W.demo==="hbc") $("closeBtn").hidden = true;
+  $("indexBtn").hidden = !W.files.has("index");
+  $("reloadBtn").hidden = !W.handle;
+  $("demoFlag").hidden = !W.demo;
+  $("demoFlag").textContent = W.demo==="hbc" ? "예시 · HBC 논문 52편" : W.demo==="research" ? "예시 · 실제 논문 24편" : "예시 · 가상 내용";
+  $("vaultName").textContent = W.name;
+  if (EMBED) $("ovHelp").textContent = "점을 누르면 요약 · 논문 점을 두 번 누르면 수치와 원문 근거 · 휠로 확대";
+  document.title = W.name + " · PriorMap";
+  hidden = {}; yearMode = false;
+  buildGraph(); renderLegend(); renderOverlay();
+  $("home").hidden = false; mountGraph();
+  route();
+}
+function embedOpen(id){
+  // inside PriorMap: a paper opens its evidence pane there; other pages just show the preview panel
+  if (/^papers\//.test(id)){ try { parent.postMessage({priormap:"evidence", id:id.replace(/^papers\//,"")}, location.origin); } catch(e){} }
+  else select(id);
+}
+function route(){
+  closeResults();
+  if (EMBED && location.hash.replace(/^#\/?/,"")){ history.replaceState(null,"",location.pathname+location.search); }
+  if ($("landing").hidden===false) return;
+  var h = decodeURI(location.hash.replace(/^#\/?/,""));
+  var onHome = !h;
+  $("home").hidden = !onHome; $("pageView").hidden = onHome;
+  $("graphBtn").classList.toggle("on", onHome);
+  $("indexBtn").classList.toggle("on", h==="index");
+  if (onHome){ if (LG){ LG._destructor && LG._destructor(); LG = null; } $("pageView").innerHTML = ""; resizeGraph(); }
+  else { select(null); renderPage(h); window.scrollTo(0,0); }
+}
+function resizeGraph(){ if (FG && !$("home").hidden){ var el=$("graph"); FG.width(el.clientWidth).height(el.clientHeight); } }
+
+/* ---------- search ---------- */
+var resIdx = 0, resList = [];
+function closeResults(){ $("results").hidden = true; }
+function runSearch(q){
+  var box = $("results");
+  if (selId) select(null);
+  if (!q){ box.hidden = true; hits = null; return; }
+  var terms = q.toLowerCase().split(/\s+/).filter(Boolean), res = [];
+  W.files.forEach(function(f){
+    var hay = (f.title+"\n"+f.body).toLowerCase(), score = 0, ok = true;
+    terms.forEach(function(t){ if (hay.indexOf(t)<0) ok=false; else score += (f.title.toLowerCase().indexOf(t)>=0?10:1); });
+    if (ok) res.push({ f:f, score:score });
+  });
+  res.sort(function(a,b){ return b.score-a.score; });
+  resList = res; resIdx = 0;
+  hits = new Set(res.map(function(r){ return r.f.key; }));
+  var hl = function(s){ var out = esc(s); terms.forEach(function(t){ out = out.replace(new RegExp(esc(t).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"), function(m){ return "<mark>"+m+"</mark>"; }); }); return out; };
+  box.innerHTML = res.length ? res.slice(0,8).map(function(r,i){
+    var body = r.f.body.replace(/\[\[([^\]|]*\|)?([^\]]*)\]\]/g,"$2").replace(/[#*`>|]+/g," ").replace(/-{3,}/g," ").replace(/\s+/g," ").trim(), j = body.toLowerCase().indexOf(terms[0]);
+    var snip = j>=0 ? (j>24?"…":"")+body.slice(Math.max(0,j-24), j+60)+"…" : "";
+    return '<a class="res'+(i===0?' sel':'')+'" href="#/'+encodeURI(r.f.key)+'"><div class="t">'+dotHTML(r.f.folder)+hl(r.f.title)+'</div>'+(snip?'<div class="s">'+hl(snip)+'</div>':'')+'</a>';
+  }).join("") + (res.length>8 ? '<div class="res"><div class="none">그 밖에 '+(res.length-8)+'개. 그래프에 강조 표시했습니다.</div></div>' : '')
+  : '<div class="res"><div class="none">"'+esc(q)+'"가 들어간 페이지가 없습니다. 위키에 없는 내용은 Codex에게 물어보세요.</div></div>';
+  box.hidden = false;
+}
+
+/* ---------- remember folder (Chrome/Edge) ---------- */
+function idb(){ return new Promise(function(res,rej){ var r=indexedDB.open("llmwiki-viewer",1); r.onupgradeneeded=function(){ r.result.createObjectStore("h"); }; r.onsuccess=function(){ res(r.result); }; r.onerror=function(){ rej(r.error); }; }); }
+async function saveHandle(h){ try{ var db=await idb(); db.transaction("h","readwrite").objectStore("h").put(h,"last"); }catch(e){} }
+async function getHandle(){ try{ var db=await idb(); return await new Promise(function(res){ var r=db.transaction("h").objectStore("h").get("last"); r.onsuccess=function(){ res(r.result||null); }; r.onerror=function(){ res(null); }; }); }catch(e){ return null; } }
+
+function showErr(e){ $("loadErr").innerHTML = '<div class="err">'+esc(e && e.message ? e.message : e)+'</div>'; }
+async function openPicker(){
+  $("loadErr").innerHTML = "";
+  if (window.showDirectoryPicker){
+    try {
+      var h = await window.showDirectoryPicker({ id:"llmwiki", mode:"read" });
+      W.handle = h; await loadFromHandle(h); saveHandle(h);
+    } catch(e){ if (e && e.name==="AbortError") return; showErr(e); }
+  } else { $("dirInput").click(); }
+}
+
+/* ---------- events ---------- */
+$("openBtn").addEventListener("click", openPicker);
+$("demoBtn").addEventListener("click", function(e){ e.preventDefault(); history.replaceState(null,"","?demo#/"); loadDemo(); });
+
+$("demoHBtn").addEventListener("click", function(){ history.replaceState(null,"","?demo=hbc#/"); loadDemoHBC(); });
+$("dirInput").addEventListener("change", async function(){ try{ W.handle=null; await loadFromInput(this.files); } catch(e){ showErr(e); } this.value=""; });
+$("reloadBtn").addEventListener("click", async function(){ if (!W.handle) return; var h = location.hash; try{ await loadFromHandle(W.handle); location.hash = h; route(); }catch(e){ alert("다시 읽지 못했습니다: "+(e&&e.message||e)); } });
+$("closeBtn").addEventListener("click", function(){
+  if (FG){ FG._destructor && FG._destructor(); FG = null; $("graph").innerHTML = ""; }
+  W.files=new Map(); W.handle=null; W.demo=false;
+  $("home").hidden=true; $("pageView").hidden=true; $("pageView").innerHTML=""; $("panel").hidden=true; $("landing").hidden=false;
+  ["closeBtn","reloadBtn","demoFlag","searchBox","graphBtn","indexBtn"].forEach(function(id){ $(id).hidden=true; });
+  $("vaultName").textContent=""; document.title="PriorMap · Knowledge Graph"; history.replaceState(null,"",location.pathname); initResume(); initPreview();
+});
+$("q").addEventListener("input", function(){ runSearch(this.value.trim()); });
+$("q").addEventListener("keydown", function(e){
+  var items = $("results").querySelectorAll("a.res");
+  if (e.key==="Escape"){ this.value=""; runSearch(""); this.blur(); return; }
+  if (!items.length) return;
+  if (e.key==="ArrowDown" || e.key==="ArrowUp"){ e.preventDefault(); resIdx = (resIdx + (e.key==="ArrowDown"?1:-1) + items.length) % items.length; items.forEach(function(a,i){ a.classList.toggle("sel", i===resIdx); }); }
+  if (e.key==="Enter"){ e.preventDefault(); location.hash = items[resIdx].getAttribute("href"); this.blur(); }
+});
+$("q").addEventListener("focus", function(){ if (this.value.trim()) runSearch(this.value.trim()); });
+document.addEventListener("click", function(e){ if (!$("searchBox").contains(e.target)) closeResults(); });
+$("results").addEventListener("click", function(e){ if (e.target.closest("a.res")) { closeResults(); } });
+document.addEventListener("keydown", function(e){ if (e.key==="/" && document.activeElement!==$("q") && !$("searchBox").hidden){ e.preventDefault(); $("q").focus(); } });
+$("fitBtn").addEventListener("click", function(){
+  if (!FG) return;
+  if (yearMode){
+    yearMode = false; $("yearBtn").classList.remove("on"); clearYears(); G.yearCols = null;
+    G.nodes.forEach(function(n){ n.vx = (Math.random()-0.5)*4; n.vy = (Math.random()-0.5)*4; });
+    fitted = false; FG.d3ReheatSimulation();
+    setTimeout(function(){ if (FG && !yearMode) FG.zoomToFit(500, 70); }, 900);
+    return;
+  }
+  FG.zoomToFit(500, 70);
+});
+$("yearBtn").addEventListener("click", function(){
+  yearMode = !yearMode; this.classList.toggle("on", yearMode);
+  if (yearMode) layoutYears(); else clearYears();
+  if (FG){ fitted = false; FG.d3ReheatSimulation(); if (yearMode) setTimeout(function(){ if (FG && yearMode) FG.zoomToFit(500, 60); }, 600); }
+});
+$("themeBtn").addEventListener("click", function(){
+  var next = isDark() ? "light" : "dark"; document.documentElement.setAttribute("data-theme", next); store("llmwiki-theme", next);
+  readCSS(); if (!$("home").hidden) renderLegend(); else if (W.files.size) route();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){ readCSS(); if (W.files.size) renderLegend(); });
+window.addEventListener("hashchange", route);
+window.addEventListener("resize", resizeGraph);
+var th = load("llmwiki-theme"); if (th) document.documentElement.setAttribute("data-theme", th);
+readCSS();
+
+async function initResume(){
+  var btn = $("resumeBtn"); btn.hidden = true;
+  if (!window.showDirectoryPicker) return;
+  var h = await getHandle(); if (!h) return;
+  btn.textContent = "지난번 폴더 다시 열기 ("+h.name+")"; btn.hidden = false;
+  btn.onclick = async function(){
+    try {
+      var p = await h.queryPermission({mode:"read"});
+      if (p!=="granted") p = await h.requestPermission({mode:"read"});
+      if (p!=="granted") return;
+      W.handle = h; await loadFromHandle(h);
+    } catch(e){ showErr(e); }
+  };
+}
+initResume();
+if (OWN) loadOwn(); else if (/[?&]demo=hbc\b/.test(location.search)) loadDemoHBC(); else if (/[?&]demo=research\b/.test(location.search)) loadDemoResearch(); else if (/[?&]demo\b/.test(location.search)) loadDemo(); else initPreview();
+})();
+</script>
+</body>
+</html>
